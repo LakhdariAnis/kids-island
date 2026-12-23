@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>جَزِيرَتُنَا</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Baloo;src:url(baloo-arabic.woff2);font-weight:400 800;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Baloo;src:url(baloo-latin.woff2);font-weight:400 800;unicode-range:U+0000-00FF,U+2000-206F}
+/* English letters and numbers: the pixel font. Smaller inside Arabic text, full size as Pixel. */
+@font-face{font-family:Baloo;src:url(pixel-latin.woff2);font-weight:400 800;size-adjust:78%;unicode-range:U+30-39,U+41-5A,U+61-7A}
+@font-face{font-family:Pixel;src:url(pixel-latin.woff2);font-weight:400 800;unicode-range:U+20-7E}
+/* --u = one art pixel on the island (script). --p = one art pixel on this screen: everything on a screen uses one grid. */
+:root{--u:4px;--p:var(--u);--ink:#1b1426;--sun:#ffd433;--fire:#f0921a;--sand:#f3dc9c;--stone:#c3c0cc;--dark:#3b3850}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--dark);color:var(--ink);font:600 22px/1.5 Baloo,"Noto Kufi Arabic",sans-serif;user-select:none;font-variant-ligatures:no-common-ligatures}
+button{font:inherit;color:inherit;border:0;border-radius:0;background:#fff;min-height:56px;padding:4px 24px;font-weight:800;cursor:pointer}
+button,.box,kbd{--e:var(--p);box-shadow:0 calc(-1*var(--e)) var(--ink),0 var(--e) var(--ink),calc(-1*var(--e)) 0 var(--ink),var(--e) 0 var(--ink),inset 0 calc(-1*var(--e)) var(--stone)}
+button:not(:disabled):active{translate:0 var(--e)}
+button:disabled{cursor:default}
+.box{background:#fff}
+.main{background:var(--fire);box-shadow:0 calc(-1*var(--e)) var(--ink),0 var(--e) var(--ink),calc(-1*var(--e)) 0 var(--ink),var(--e) 0 var(--ink),inset 0 calc(-1*var(--e)) #9a6236;font-size:28px;min-height:68px;padding-inline:36px}
+:focus-visible{outline:4px solid var(--sun);outline-offset:var(--p)}
+h1{margin:0;font-size:calc(var(--u)*12);line-height:1.7;font-weight:800}
+.screen{height:100%;position:relative}
+.row{display:flex;gap:calc(var(--u)*7);justify-content:center;flex-wrap:wrap}
+
+.px{display:inline-block;flex:none;width:calc(var(--w)*var(--p));height:calc(var(--h)*var(--p));background-repeat:no-repeat;background-size:calc(var(--w)*var(--n)*var(--p)) 100%;image-rendering:pixelated;pointer-events:none}
+@keyframes frames{to{background-position-x:calc(var(--w)*var(--n)*var(--p)*-1)}}
+.idle{animation:frames 3.6s steps(8) infinite}
+.cheer{animation:frames .7s steps(2) infinite}
+.step{animation:frames .5s steps(4) infinite}
+.bust,.face{animation:none;background-size:calc(40*var(--n)*var(--p)) calc(38*var(--p));background-position:calc(-7*var(--p)) calc(-4*var(--p))}
+.bust{width:calc(26*var(--p));height:calc(29*var(--p))}
+.face{width:calc(26*var(--p));height:calc(20*var(--p))}
+.stars{display:inline-flex;gap:var(--p);vertical-align:middle;direction:ltr}
+
+/* players, wardrobe, levels, result and gift stand in front of the temple wall, all on the big grid */
+.temple{--p:calc(var(--u)*2);background:var(--wall) 0 0/var(--wallw) var(--wallh) no-repeat var(--dark);image-rendering:pixelated;color:var(--ink);height:100%}
+.temple h1,.temple>p{color:#fff}
+.temple button{font-size:calc(var(--u)*7);min-height:calc(var(--u)*15);padding:calc(var(--u)*.5) calc(var(--u)*8)}
+.temple::before,.temple::after{content:"";position:absolute;top:calc(var(--p)*4);width:calc(8*var(--p));height:calc(14*var(--p));--w:8;--n:2;background:var(--torch) 0 0/calc(16*var(--p)) 100% no-repeat;image-rendering:pixelated;animation:frames .8s steps(2) infinite}
+.temple::before{left:calc(var(--p)*7)}.temple::after{right:calc(var(--p)*7)}
+.cards{display:flex;gap:calc(var(--u)*10);justify-content:center}
+#who,#closet{display:grid;place-content:center;justify-items:center;gap:calc(var(--u)*5)}
+#who .card{width:calc(var(--u)*88);padding:calc(var(--u)*2) calc(var(--u)*4) calc(var(--u)*6);display:grid;gap:calc(var(--u)*1.5);justify-items:center;text-align:center}
+#who .card b{font-size:calc(var(--u)*10);line-height:1.7;overflow-wrap:anywhere}
+#who .card div{display:flex;align-items:center;gap:calc(var(--u)*3);font-size:calc(var(--u)*6)}
+#closet .cards button{display:grid;gap:var(--u);justify-items:center;padding:calc(var(--u)*2) 0;width:calc(var(--u)*82)}
+#closet [aria-checked=true],#specs[aria-pressed=true]{background:var(--sun)}
+#specs{display:flex;align-items:center;gap:calc(var(--u)*4)}
+
+/* the island: everything stands in a box of 340x170 art pixels */
+#sea{position:absolute;left:0;top:0;image-rendering:pixelated}
+#isle{isolation:isolate;position:absolute;width:calc(340*var(--p));height:calc(170*var(--p))}
+#isle .at,#gBack i,#gFront i{position:absolute;left:calc(var(--x)*var(--p));top:calc(var(--y)*var(--p))}
+/* who stands lower on the screen stands in front */
+.place{z-index:var(--y)}#gFront i{z-index:calc(var(--y) + var(--h))}#heroes .at{z-index:calc(var(--y) + 37)}
+.place{position:absolute;left:calc((var(--x) - 50)*var(--p));bottom:calc((170 - var(--y))*var(--p));width:calc(100*var(--p));display:grid;justify-items:center;color:inherit;text-decoration:none;pointer-events:none;outline:none;font-size:calc(var(--u)*5.5);font-weight:800;line-height:1.6;text-align:center}
+.place>*{pointer-events:auto;cursor:pointer}
+.place .tag{padding:calc(var(--u)*1.5) calc(var(--u)*4) var(--u)}
+.place .n{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1.5);font-size:calc(var(--u)*5)}
+.place:hover .px:first-child,.place.near .px:first-child,.place:focus-visible .px:first-child{translate:0 calc(-2*var(--p))}
+.place:hover .tag,.place.near .tag,.place:focus-visible .tag{background:var(--sun)}
+.place .bubbles{position:absolute;left:calc(28*var(--p));top:calc(-19*var(--p));animation:hop 3s steps(3) infinite}
+@keyframes hop{50%{translate:0 calc(-3*var(--p))}}
+@keyframes jump{50%{translate:0 calc(-8*var(--p))}}
+.new{animation:jump .6s steps(4) 5}
+.walk{animation:walk 9s steps(6) infinite}.walk+.walk{animation-direction:reverse}
+@keyframes walk{0%,30%,100%{translate:0}50%,80%{translate:calc(6*var(--p))}}
+#top{position:absolute;inset:calc(var(--u)*3) calc(var(--u)*4) auto 303px;display:flex;align-items:flex-start;gap:calc(var(--u)*5);pointer-events:none}
+#top>*{pointer-events:auto;height:calc(var(--u)*20);min-height:0}
+#me{display:flex;align-items:center;gap:calc(var(--u)*2);font-size:calc(var(--u)*7);padding:0 calc(var(--u)*4) 0 calc(var(--u)*2);padding-inline:calc(var(--u)*1) calc(var(--u)*4);max-width:calc(var(--u)*80)}
+#me b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.7}
+#sound,#dress,#top .full{padding:0 calc(var(--u)*3);display:grid;place-items:center}
+#gift{margin-inline-start:auto;padding:calc(var(--u)*1) calc(var(--u)*4);min-width:calc(var(--u)*95);display:grid;align-content:center;gap:calc(var(--u)*1);font-size:calc(var(--u)*5.2);line-height:1.5;font-weight:800}
+#team{display:flex;align-items:center;gap:calc(var(--u)*1.5);white-space:nowrap}
+.bar{height:16px;background:var(--dark);border:3px solid var(--ink);overflow:hidden}
+#gift .bar{height:calc(var(--u)*4);border-width:var(--u)}
+.bar i{display:block;height:100%;width:0;background:var(--fire);transition:width .4s steps(8)}
+
+dialog{border:0;padding:0;text-align:center;width:100vw;height:100vh;max-width:none;max-height:none;overflow:hidden}
+dialog[open]{display:grid;place-content:center;justify-items:center}
+#levels[open]{gap:calc(var(--u)*4)}
+#levels .idle{margin-bottom:calc(var(--u)*-2)}
+#pick{display:flex;gap:calc(var(--u)*6);justify-content:center;direction:rtl}
+#pick button{width:calc(var(--u)*54);height:calc(var(--u)*40);font-size:calc(var(--u)*13);line-height:1;padding:0;display:grid;place-content:center;justify-items:center;gap:calc(var(--u)*2);position:relative}
+#pick .fresh{position:absolute;top:calc(var(--u)*-6);left:calc(var(--u)*-3);background:var(--sun);color:var(--ink);font-size:calc(var(--u)*5.5);line-height:1.7;padding:0 calc(var(--u)*3);--e:var(--u)}
+#pick button:disabled{background:var(--stone);color:#5d5a75}
+#won[open],#present[open]{grid-template-columns:auto calc(var(--u)*172) auto;align-items:center}
+#won>div,#present>div{display:grid;justify-items:center;gap:calc(var(--u)*3)}
+#won p,#present p{font-size:calc(var(--u)*7.5);margin:0;line-height:1.65;color:#fff}
+#present .s-giftbox{animation:jump 1.2s steps(4) infinite}
+
+/* a drawn key; .on = it is down now, .ask = press this one */
+kbd{display:inline-grid;place-items:center;background:#fff;color:var(--ink);font:400 calc(var(--u)*8)/1 Pixel;direction:ltr;height:calc(var(--u)*12);min-width:calc(var(--u)*12);padding:0 calc(var(--u)*2)}
+kbd.on{background:var(--sun);translate:0 var(--e)}
+kbd.ask{animation:ask 1s steps(2) infinite}
+@keyframes ask{50%{background:var(--sun)}}
+#pad{position:absolute;left:calc(var(--u)*4);bottom:calc(var(--u)*3);display:grid;grid-template-columns:repeat(3,calc(var(--u)*12)) calc(var(--u)*38);gap:calc(var(--u)*1);direction:ltr;pointer-events:none}
+#pad kbd{padding:0}
+#pad kbd:last-child{font-size:calc(var(--u)*6)}
+#pad kbd:first-child{grid-column:2/5;justify-self:start}
+#pad.hint kbd:not(:last-child){background:var(--sun);animation:jump .4s steps(4) 2}
+#gems{position:absolute;right:calc(var(--u)*4);bottom:calc(var(--u)*3);display:flex;align-items:center;gap:calc(var(--u)*2);padding:calc(var(--u)*1) calc(var(--u)*3);font-size:calc(var(--u)*6);font-weight:800;line-height:1.6;pointer-events:none}
+.gem{display:grid;justify-items:center;gap:var(--p);transform:translate(-50%,-100%);pointer-events:none}
+.gem span{display:flex;gap:calc(var(--p)*2);direction:ltr}
+.gem kbd{height:calc(var(--p)*10);min-width:calc(var(--p)*10);padding:0}
+.gem .px{animation:hop 1.6s steps(3) infinite}
+.place .go{position:absolute;bottom:calc(100% + var(--p)*3);width:calc(var(--p)*46);height:calc(var(--p)*13);display:none;background:var(--sun);animation:hop .8s steps(3) infinite}
+.near .go{display:grid}
+.place[data-g=keys] .go{bottom:calc(100% - var(--p)*13)}
+#lesson{outline:none}
+#lesson[open]{grid-template-columns:auto calc(var(--u)*130);gap:calc(var(--u)*14);align-items:center;direction:ltr}
+#board{--p:var(--u);position:relative;top:calc(var(--u)*4);width:calc(170*var(--p));height:calc(130*var(--p))}
+#board>*{position:absolute;left:calc(var(--x)*var(--p));top:calc(var(--y)*var(--p))}
+#board kbd{width:calc(24*var(--p));height:calc(24*var(--p));place-items:start center;padding:calc(3*var(--p)) 0 0}
+#board kbd.sp{width:calc(84*var(--p));height:calc(20*var(--p));place-items:center end;padding:0 calc(6*var(--p)) 0 0}
+#lesson>div:last-child{display:grid;justify-items:center;gap:calc(var(--u)*5);direction:rtl}
+#ask{margin:0;color:#fff;font-size:calc(var(--u)*9);line-height:1.8;min-height:calc(var(--u)*49);display:grid;place-content:center}
+.full{padding:0 calc(var(--u)*3);display:grid;place-items:center}
+#who .full{position:absolute;left:calc(var(--u)*4);bottom:calc(var(--u)*4);width:calc(var(--u)*20);height:calc(var(--u)*20);padding:0;--p:var(--u)}
+
+#play{--p:3px;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 150px}
+#bar{display:flex;align-items:center;gap:20px;grid-column:1/-1;padding:0 24px 0 303px;min-height:93px;background:var(--stone);border-bottom:3px solid var(--ink);z-index:3;position:relative}
+#bar .bust{align-self:flex-end;margin-top:3px}
+#bar p{margin:0;font-size:28px;font-weight:800;line-height:1.65}
+#bar button{flex:none}
+#bar .bar{flex:1;min-width:120px;height:24px}
+#area{position:relative;overflow:hidden;direction:ltr;background:var(--dark) 0 100% no-repeat;image-rendering:pixelated}
+#area .main,#clear{direction:rtl}
+#area,#fall,.kr span{font-family:Pixel,Baloo,"Noto Kufi Arabic",sans-serif}
+#area .main,#clear{font-family:Baloo,"Noto Kufi Arabic",sans-serif}
+.shake{animation:shake .35s}
+@keyframes shake{25%{translate:-12px 0}75%{translate:12px 0}}
+
+.it{position:absolute;left:0;top:0;display:grid;place-items:center;cursor:pointer;touch-action:none;line-height:1}
+.ball{z-index:2}
+.bin{position:absolute;bottom:24px;width:22%;height:171px;border:9px solid #fff;border-top-width:15px;box-shadow:0 -3px var(--ink),0 3px var(--ink),-3px 0 var(--ink),3px 0 var(--ink),inset 0 -12px #0003}
+
+#fall{position:absolute;left:50%;top:3px;padding:8px 32px;font-size:66px;line-height:1.3;white-space:pre;direction:ltr;z-index:1}
+#fall s{text-decoration:none;color:var(--stone)}
+#fall u{text-decoration:none;box-shadow:inset 0 -12px var(--sun)}
+#fall.home{background:linear-gradient(90deg,var(--sun) var(--fill),#fff 0)}
+#fall.wet{animation:hop 2s steps(3) infinite}
+/* the keyboard and the hands: a box of 300x110 art pixels in the water, the middle of F and J is the middle of the screen */
+#deck{position:absolute;left:calc(50% - 141*var(--p));bottom:0;width:calc(300*var(--p));height:calc(110*var(--p))}
+#deck>*{position:absolute;left:calc(var(--x)*var(--p));top:calc(var(--y)*var(--p))}
+#deck kbd{width:calc(var(--w)*var(--p));height:calc(17*var(--p));min-width:0;padding:var(--p) 0 0;place-items:start center;font-size:calc(8*var(--p));background:var(--f)}
+/* a letter stands beside the finger that lies over it */
+#deck .aside{justify-items:end;padding-right:var(--p)}
+#deck .wide{font-size:calc(6*var(--p));padding-top:calc(5*var(--p));justify-items:center}
+#deck kbd.bump::after{content:"";position:absolute;bottom:calc(2*var(--p));width:calc(8*var(--p));height:calc(2*var(--p));background:var(--ink);z-index:2}
+#deck kbd.ask{animation:press .8s steps(2) infinite;outline:var(--p) solid #fff;outline-offset:var(--p)}
+@keyframes press{50%{background:#fff}}
+#hands{left:0;top:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+/* the lamps of the two towers, on the picture of shore() */
+.lamp{position:absolute;bottom:calc(141*var(--p));width:calc(10*var(--p));height:calc(4*var(--p));background:linear-gradient(0deg,var(--sun) var(--fill),var(--dark) 0)}
+.lamp.lit{background:#fff;box-shadow:0 0 0 var(--p) var(--sun),0 0 0 calc(5*var(--p)) #ffd43366,0 0 0 calc(10*var(--p)) #ffd43333}
+#dim{position:absolute;inset:0;background:var(--ink);opacity:0;transition:opacity .6s steps(4)}
+.night #dim{opacity:.72}
+.night #deck kbd{background:#262336;color:transparent;animation:none;outline:0;box-shadow:none}
+.night #deck kbd::after{display:none}
+.magic{display:inline-flex;align-items:center;gap:12px;padding:3px 15px;font:800 22px/1.8 Baloo,"Noto Kufi Arabic",sans-serif;direction:rtl}
+#area .magic{position:absolute;right:15px;bottom:15px}
+#chosen{display:flex;align-items:center;gap:calc(var(--u)*8)}
+#chosen .magic{--p:var(--u);font-size:calc(var(--u)*6);gap:calc(var(--u)*3);padding:0 calc(var(--u)*4)}
+
+.mid{height:100%;display:grid;place-content:center;justify-items:center;gap:24px;padding:12px}
+.pics{display:grid;grid-template-columns:repeat(3,220px);gap:20px}
+.pics.four{grid-template-columns:repeat(4,200px)}
+.pics button{height:200px;font-size:96px;line-height:1.1;padding:8px}
+.pics button{font-family:Baloo,sans-serif;line-height:1.2}
+.pics small{display:block;font:30px/1.3 Pixel;font-variant-ligatures:none}
+.pics:not(.four) button{font-size:70px;padding:4px}
+.pics .seen{background:#c4e9fb}
+.ar{display:block;font:700 34px/1.7 Baloo,"Noto Kufi Arabic",sans-serif}
+.word{font-size:72px;line-height:1.2;padding:14px 48px 0;text-align:center}
+.word .ar{font-size:44px;visibility:hidden}.known .ar{visibility:visible}
+.pic{font:170px/1.05 Baloo,sans-serif;background:#c4e9fb;padding:26px 32px 0;text-align:center}
+.pic .ar{font-size:44px}
+.slots{display:flex;gap:15px;flex-wrap:wrap;justify-content:center;min-height:92px}
+.slots span{min-width:72px;height:88px;padding:0 14px;display:grid;place-items:center;font-size:44px}
+.pic{box-shadow:0 -3px var(--ink),0 3px var(--ink),-3px 0 var(--ink),3px 0 var(--ink)}
+.slots span,.box.word,#fall{background:#fff;box-shadow:0 -3px var(--ink),0 3px var(--ink),-3px 0 var(--ink),3px 0 var(--ink)}
+.slots .cur{background:var(--sun)}
+.slots button{font-size:36px;min-height:84px}
+.slots button:disabled{visibility:hidden}
+
+#robot{height:100%;display:grid;grid-template-columns:auto minmax(0,600px);gap:40px;place-content:center;align-items:center;padding:20px}
+#grid{--c:96px;position:relative;display:grid;grid-template-columns:repeat(5,var(--c));background:var(--sand);outline:6px solid var(--ink)}
+@media(min-height:860px){#grid{--c:120px}}
+#grid>div{width:var(--c);height:var(--c);display:grid;place-items:center;border:3px solid #d9b05c}
+#bot{position:absolute;left:0;top:0;border:0!important;transition:transform .4s steps(8)}
+#bot i{transition:rotate .4s steps(4)}
+#keys{display:flex;gap:15px}
+#keys button,#prog button{width:84px;height:84px;padding:0;display:grid;place-items:center}
+#prog{display:flex;flex-wrap:wrap;gap:9px;align-content:flex-start;background:#262336;outline:3px solid var(--ink);padding:14px;min-height:240px;margin:18px 0}
+#prog button{width:57px;height:57px;min-height:0}
+#robot kbd{height:26px;min-width:26px;font-size:16px;padding:0 6px}
+#keys button{align-content:center;gap:6px;padding-bottom:3px}
+#keys .px{--p:2px}
+#robot .row{gap:15px}
+#robot .row button{display:flex;align-items:center;gap:15px;padding-inline:20px}
+#prog .now{background:var(--sun)}
+/* the clock: the same place and size on the island, in every game and on every screen in between */
+.clock{--p:3px;position:absolute;left:18px;top:9px;z-index:4;width:264px;height:72px;display:flex;align-items:center;gap:9px;padding:0 9px;direction:ltr;background:#fff}
+.clock b{flex:1;text-align:center;font:400 24px/1 Pixel}
+.clock .face{align-self:flex-end}
+.clock.soon{background:var(--fire)}.clock.over{background:#ff8a7a}
+.candle{display:grid;align-content:end;justify-items:center;width:30px;height:69px}
+.candle::after{content:"";box-sizing:border-box;width:30px;height:9px;background:#9a6236;border:3px solid var(--ink)}
+.candle u{width:18px;height:calc(var(--wax)*3px);background:#f7e6c4;border:solid var(--ink);border-width:0 3px;box-shadow:inset -3px 0 var(--sand),0 -3px var(--ink)}
+.candle .px{margin-bottom:3px;animation:frames .6s steps(2) infinite}
+.over .candle u,.over .candle .px{display:none}
+.note{display:none}
+.noted .note{display:block;position:absolute;left:calc(100% + 15px);top:9px;margin:0;padding:3px 18px;font:800 22px/1.8 Baloo,"Noto Kufi Arabic",sans-serif;white-space:nowrap;direction:rtl;background:var(--sun);--e:3px}
+.noted #map .note{left:0;top:calc(100% + 15px)}
+.noted #bar .clock .note,.noted #task,.noted #helper{display:none}
+.noted #bar>.note{position:static;white-space:normal;font-size:28px;line-height:1.65}
+.temple:has(>.clock)::before,.temple:has(>.clock)::after{top:calc(var(--u)*25)}
+/* the helper: the other hero, at the left side, with a task for the child who waits */
+#helper{--p:3px;position:absolute;left:18px;top:102px;width:273px;display:flex;align-items:center;gap:12px;padding:6px 12px;font-size:20px;line-height:1.7;font-weight:800;pointer-events:none}
+#side{--p:3px;display:grid;align-content:end;justify-items:center;gap:15px;padding:0 9px 12px;background:var(--stone);border-right:3px solid var(--ink);overflow:hidden}
+#side p{margin:0;width:100%;padding:6px 3px;text-align:center;font-size:19px;line-height:1.7;font-weight:800;position:relative}
+#side p::after{content:"";position:absolute;left:calc(50% - 6px);top:calc(100% + 3px);width:12px;height:6px;background:var(--ink)}
+
+/* the change of player */
+#swap{outline:none}
+#swap[open]{gap:calc(var(--u)*3)}
+#swap p,#swap h1{margin:0;color:#fff;font-size:calc(var(--u)*8);line-height:1.6;font-weight:800}
+#swap h1{font-size:calc(var(--u)*14);color:var(--sun)}
+#did{display:flex;align-items:center;gap:calc(var(--u)*4);min-height:calc(var(--u)*15)}
+#did .px{--p:var(--u)}#did .s-gem{--p:calc(var(--u)*2)}
+#stage{position:relative;width:calc(var(--u)*330);height:calc(var(--u)*76);direction:ltr}
+#stage>*{position:absolute;top:0;left:calc(var(--at)*var(--u));transition:left 1.2s steps(16)}
+#stage>:nth-child(3){top:calc(var(--u)*49);transition-duration:var(--slow,1.2s)}
+#stage>i{top:calc(var(--u)*2);--p:var(--u);visibility:hidden}#stage.five>i{visibility:visible}
+#swap:not(.ready) :is(h1,#begin){visibility:hidden}
+#begin{display:grid;justify-items:center;gap:calc(var(--u)*3)}
+#begin p{font-size:calc(var(--u)*6.5)}
+#begin>div{display:flex;align-items:center;gap:calc(var(--u)*5);direction:ltr}
+#begin kbd{height:calc(var(--u)*17);min-width:calc(var(--u)*17);position:relative}
+#begin kbd::after{content:"";position:absolute;bottom:calc(var(--u)*2);width:calc(var(--u)*6);height:var(--u);background:var(--ink)}
+#begin .bar{width:calc(var(--u)*50);height:calc(var(--u)*8);border-width:var(--u)}
+#begin .bar i{transition:none}
+#begin button{direction:rtl;margin-left:calc(var(--u)*12)}
+#who .first{background:#fff3b0;outline:calc(var(--u)*3) solid var(--sun);outline-offset:var(--p)}
+@media(prefers-reduced-motion:reduce){#stage>*{transition:none}.candle .px,.idle,.step,.gem .px,.go,kbd.ask,#deck kbd.ask,#fall.wet,#pad.hint kbd,.cheer,.walk,.new,.bubbles,.temple::before,.temple::after,#present .s-giftbox{animation:none!important}}
+</style>
+</head>
+<body>
+
+<section id="who" class="screen temple">
+  <h1>مَنْ يَلْعَبُ الْآنَ؟</h1>
+  <div id="cards" class="cards"></div>
+  <button class="full"></button>
+</section>
+
+<section id="closet" class="screen temple" hidden>
+  <h1>اِخْتَارُوا الْمَلَابِسَ</h1>
+  <div id="outfits" class="cards" role="radiogroup" aria-label="الْمَلَابِسُ"></div>
+  <div class="row"><button id="specs"></button><button class="main" id="ready2">جَاهِزُونَ!</button></div>
+</section>
+
+<section id="map" class="screen" hidden>
+  <canvas id="sea"></canvas>
+  <div id="isle">
+    <div id="gBack"></div>
+    <a href="#words" data-g="words" class="place" style="--x:170;--y:84"></a>
+    <a href="#keys" data-g="keys" class="place" style="--x:266;--y:88"></a>
+    <div id="heroes"></div>
+    <a href="#mouse" data-g="mouse" class="place" style="--x:80;--y:128"></a>
+    <a href="#robot" data-g="robot" class="place" style="--x:264;--y:144"></a>
+    <a href="../rubik/index.html" target="_blank" rel="noopener" class="place" style="--x:170;--y:158"></a>
+    <div id="gFront"></div>
+  </div>
+  <div id="top"><button id="me"></button><button id="dress" aria-label="الْمَلَابِسُ"></button><button id="sound"></button><button class="full"></button><div id="gift" class="box"><div id="team"></div><div class="bar"><i id="giftBar"></i></div></div></div>
+  <div id="pad" aria-hidden="true"><kbd data-code="KeyW">W</kbd><kbd data-code="KeyA">A</kbd><kbd data-code="KeyS">S</kbd><kbd data-code="KeyD">D</kbd><kbd data-code="Space">Space</kbd></div>
+  <div id="gems" class="box"></div>
+  <div id="helper" class="box" hidden></div>
+</section>
+
+<section id="play" class="screen" hidden>
+  <div id="bar"><span id="player" style="display:contents"></span><button id="quit">الْجَزِيرَةُ</button><p id="task"></p><p class="note box"></p><button id="again">اِسْمَعُوا</button><div class="bar"><i id="prgs"></i></div></div>
+  <div id="area"></div>
+  <div id="side"></div>
+</section>
+
+<dialog id="lesson" class="temple" tabindex="-1">
+  <div id="board"><kbd data-code="KeyW" style="--x:44;--y:4">W</kbd><kbd data-code="KeyA" style="--x:24;--y:30">A</kbd><kbd data-code="KeyS" style="--x:50;--y:30">S</kbd><kbd data-code="KeyD" style="--x:76;--y:30">D</kbd><kbd data-code="Space" class="sp" style="--x:84;--y:84">Space</kbd><div id="hand" style="--x:0;--y:0"></div></div>
+  <div><div id="pupil"></div><p id="ask"></p><button id="later">رُجُوعٌ</button></div>
+</dialog>
+<dialog id="levels" class="temple"><h1 id="gname"></h1><div id="chosen"></div><div id="pick"></div><button id="shut">رُجُوعٌ</button></dialog>
+<dialog id="won" class="temple"><div data-hero="0"></div><div><div class="stars" id="got"></div><h1>أَحْسَنْتُمْ!</h1><p id="news"></p><div class="row"><button class="main" id="nextL">التَّالِي</button><button id="redo">مَرَّةً ثَانِيَةً</button><button id="home">الْجَزِيرَةُ</button></div></div><div data-hero="1"></div></dialog>
+
+<dialog id="swap" class="temple" tabindex="-1"><p id="did"></p><h1 id="now"></h1><div id="stage"></div>
+  <div id="begin"><p></p><div><kbd data-code="KeyF">F</kbd><div class="bar"><i id="hold"></i></div><kbd data-code="KeyJ">J</kbd><button class="main" id="mine">هَيَّا!</button></div></div></dialog>
+
+<dialog id="present" class="temple"><div data-hero="0"></div><div><div class="gift"></div><h1>مُفَاجَأَةٌ!</h1><p>أَنِيس أَرْسَلَ لَكُمْ شَيْئًا جَدِيدًا!</p><button class="main" id="open">اِفْتَحُوا الْهَدِيَّةَ</button></div><div data-hero="1"></div></dialog>
+
+<script src="art.js"></script>
+<script>
+const VERSION = 1;  // ship.sh changes this number
+const $ = id => document.getElementById(id);
+const GAMES = {mouse:'بِرْكَةُ الْفُقَّاعَاتِ', keys:'مَنَارَةُ الْحُرُوفِ', words:'بَيْتُ الْكَلِمَاتِ', robot:'وَرْشَةُ الرُّوبُوتِ'};
+const PLAYERS = [{name:'الْبَطَل', age:'6 سَنَوَاتٍ', big:false, glasses:false}, {name:'الْبَطَلَة', age:'8 سَنَوَاتٍ', big:true, glasses:true}];
+
+// Every line here, and every key of ARABIC, is also a recorded file: sound/<key>.mp3 (tools/voice.py reads them from here)
+const LINES = {
+  who:'مَنْ يَلْعَبُ الْآنَ؟', map:'اِخْتَارُوا مَكَانًا فِي الْجَزِيرَةِ.', good:'أَحْسَنْتُمْ!', gift:'هَدِيَّةٌ جَدِيدَةٌ فِي جَزِيرَتِكُمْ!',
+  hand:'ضَعُوا الْيَدَ الْيُسْرَى عَلَى الْمَفَاتِيحِ، كَمَا فِي الصُّورَةِ.', goleft:'اِضْغَطُوا بِالْبِنْصِرِ لِتَذْهَبُوا إِلَى الْيَسَارِ.', goup:'اِضْغَطُوا بِالْإِصْبَعِ الْوُسْطَى لِتَصْعَدُوا.',
+  godown:'اِضْغَطُوا بِالْإِصْبَعِ الْوُسْطَى لِتَنْزِلُوا.', goright:'اِضْغَطُوا بِالسَّبَّابَةِ لِتَذْهَبُوا إِلَى الْيَمِينِ.', gospace:'اِضْغَطُوا بِالْإِبْهَامِ لِتَدْخُلُوا.',
+  gostar:'اِمْشُوا إِلَى النَّجْمَةِ، وَانْظُرُوا إِلَى الشَّاشَةِ.', two:'اِضْغَطُوا عَلَى مِفْتَاحَيْنِ مَعًا!',
+  pop:'اُنْقُرُوا عَلَى كُلِّ الْفُقَّاعَاتِ.', move:'الْفُقَّاعَاتُ تَتَحَرَّكُ! اُنْقُرُوا عَلَيْهَا.', hatch:'اُنْقُرُوا مَرَّتَيْنِ بِسُرْعَةٍ عَلَى كُلِّ بَيْضَةٍ.',
+  drag:'اِضْغَطُوا عَلَى الْكُرَةِ وَلَا تَتْرُكُوا الزِّرَّ. ضَعُوهَا فِي سَلَّةِ لَوْنِهَا.', hog:'اُنْقُرُوا عَلَى الْفُقَّاعَاتِ، وَلَا تَلْمِسُوا الْقُنْفُذَ!',
+  letter:'اِضْغَطُوا بِالْإِصْبَعِ الْمُلَوَّنَةِ، وَانْظُرُوا إِلَى الشَّاشَةِ.', type:'اُكْتُبُوا بِالْأَصَابِعِ الْمُلَوَّنَةِ، وَانْظُرُوا إِلَى الشَّاشَةِ.',
+  home:'ضَعُوا أَصَابِعَكُمْ عَلَى F وَ J، وَاضْغَطُوا.', bumps:'ضَعُوا أَصَابِعَكُمْ عَلَى F وَ J، وَاضْغَطُوا. تَحَسَّسُوا الْخَطَّيْنِ الْبَارِزَيْنِ، وَلَا تَنْظُرُوا إِلَى أَيْدِيكُمْ.',
+  shift:'لِلْحَرْفِ الْكَبِيرِ، اِضْغَطُوا عَلَى Shift بِالْيَدِ الْأُخْرَى.', magic:'أَيْدِيكُمْ سِحْرِيَّةٌ! اُكْتُبُوا الْآنَ فِي الظَّلَامِ.',
+  learn:'اُنْقُرُوا عَلَى كُلِّ صُورَةٍ وَاسْمَعُوا الْكَلِمَةَ.', find:'أَيْنَ الصُّورَةُ الصَّحِيحَةُ؟', spell:'اُكْتُبُوا الْكَلِمَةَ الَّتِي تَسْمَعُونَهَا.', order:'ضَعُوا الْكَلِمَاتِ فِي مَكَانِهَا كَمَا تَسْمَعُونَهَا.',
+  arrows:'ضَعُوا الْأَسْهُمَ، ثُمَّ اضْغَطُوا «اِنْطَلِقْ»، لِيَصِلَ الرُّوبُوتُ إِلَى النَّجْمَةِ.', rocks:'اِبْتَعِدُوا عَنِ الصُّخُورِ، وَاذْهَبُوا إِلَى النَّجْمَةِ.',
+  turns:'الرُّوبُوتُ يَتَقَدَّمُ وَيَدُورُ. أَوْصِلُوهُ إِلَى النَّجْمَةِ.', power:'خُذُوا الْبَطَّارِيَّةَ أَوَّلًا، ثُمَّ اذْهَبُوا إِلَى النَّجْمَةِ.',
+  minute:'بَقِيَتْ دَقِيقَةٌ وَاحِدَةٌ.', last:'أَكْمِلُوا هٰذِهِ اللُّعْبَةَ، ثُمَّ نُبَدِّلُ.',
+  // 0 = to the first player, 1 = to the second
+  now0:'اَلْآنَ، دَوْرُ الْبَطَل!', now1:'اَلْآنَ، دَوْرُ الْبَطَلَة!', bravo0:'أَحْسَنْتَ يَا بَطَل!', bravo1:'أَحْسَنْتِ يَا بَطَلَة!',
+  gems0:'يَا بَطَل، عُدَّ الْجَوَاهِرَ مَعِي بِصَوْتٍ عَالٍ!', gems1:'يَا بَطَلَة، عُدِّي الْجَوَاهِرَ مَعِي بِصَوْتٍ عَالٍ!',
+  count0:'يَا بَطَل، عُدَّ مَعِي بِصَوْتٍ عَالٍ!', count1:'يَا بَطَلَة، عُدِّي مَعِي بِصَوْتٍ عَالٍ!',
+  words0:'يَا بَطَل، قُلِ الْكَلِمَاتِ الْإِنْجِلِيزِيَّةَ مَعِي!', words1:'يَا بَطَلَة، قُولِي الْكَلِمَاتِ الْإِنْجِلِيزِيَّةَ مَعِي!',
+  find0:'يَا بَطَل، أَشِرْ إِلَى الْمِفْتَاحِ التَّالِي بِإِصْبَعِكَ فِي الْهَوَاءِ!', find1:'يَا بَطَلَة، أَشِيرِي إِلَى الْمِفْتَاحِ التَّالِي بِإِصْبَعِكِ فِي الْهَوَاءِ!'};
+const WORDS = [
+  {cat:'🐱', dog:'🐶', fish:'🐟', bird:'🐦', lion:'🦁', rabbit:'🐰'},
+  {apple:'🍎', banana:'🍌', bread:'🍞', milk:'🥛', egg:'🥚', cheese:'🧀'},
+  {red:'🔴', blue:'🔵', green:'🟢', yellow:'🟡', black:'⚫', white:'⚪'},
+  {book:'📕', chair:'🪑', door:'🚪', bed:'🛏️', car:'🚗', house:'🏠'}];
+const SENTENCES = {
+  small:[['I see a cat','🐱'], ['I like milk','🥛'], ['The car is red','🚗'], ['This is my house','🏠'], ['The lion is big','🦁']],
+  big:[['The cat is on the bed','🐱🛏️'], ['I eat bread and cheese','🍞🧀'], ['The bird can fly','🐦'], ['My red car is very fast','🚗'], ['The rabbit likes to run','🐰']]};
+// The Arabic of every word and sentence, only to read
+const ARABIC = {
+  cat:'قِطَّة', dog:'كَلْب', fish:'سَمَكَة', bird:'عُصْفُور', lion:'أَسَد', rabbit:'أَرْنَب',
+  apple:'تُفَّاحَة', banana:'مَوْزَة', bread:'خُبْز', milk:'حَلِيب', egg:'بَيْضَة', cheese:'جُبْن',
+  red:'أَحْمَر', blue:'أَزْرَق', green:'أَخْضَر', yellow:'أَصْفَر', black:'أَسْوَد', white:'أَبْيَض',
+  book:'كِتَاب', chair:'كُرْسِيّ', door:'بَاب', bed:'سَرِير', car:'سَيَّارَة', house:'بَيْت',
+  'I see a cat':'أَرَى قِطَّةً', 'I like milk':'أُحِبُّ الْحَلِيبَ', 'The car is red':'السَّيَّارَةُ حَمْرَاءُ', 'This is my house':'هٰذَا بَيْتِي', 'The lion is big':'الْأَسَدُ كَبِيرٌ',
+  'The cat is on the bed':'الْقِطَّةُ عَلَى السَّرِيرِ', 'I eat bread and cheese':'آكُلُ الْخُبْزَ وَالْجُبْنَ', 'The bird can fly':'الْعُصْفُورُ يَسْتَطِيعُ الطَّيَرَانَ',
+  'My red car is very fast':'سَيَّارَتِي الْحَمْرَاءُ سَرِيعَةٌ جِدًّا', 'The rabbit likes to run':'الْأَرْنَبُ يُحِبُّ الْجَرْيَ'};
+// The lessons of the lighthouse. keys: new keys, each three times. mix: the keys (or words) after that.
+// back: after each key the home key of the same finger. caps: with Shift.
+const HOME = 'ASDFGHJKL', TOP = 'QWERTYUIOP', LOW = 'ZXCVBNM';
+const TYPING = {
+  small:[{keys:'FJDK', mix:'FJDK'}, {keys:'GHSLA', mix:HOME}, {keys:'RUTYEIWOQP', mix:TOP + HOME}, {keys:'VMBNCXZ ', mix:LOW + ' ' + HOME},
+    {words:mix => mix(WORDS.flatMap(Object.keys).filter(w => w.length < 5)).slice(0, 8)}],
+  big:[{keys:'FJDKSLAGH', mix:HOME}, {keys:'RUTYEIWOQP', mix:TOP, back:true}, {keys:'VMBNCXZ', mix:LOW, back:true},
+    {keys:' ', words:mix => mix(['red car','big lion','my house','blue bird','two eggs'])},
+    {keys:'FJ', caps:true, words:mix => mix(['I like milk','The sun is hot','My cat is black','We read a book','The door is open'])}]};
+// S start, G star, # rock, K battery (must be taken before the star)
+const MAZES = [
+  ['...../...../S..G./...../.....', '..G../...../...../..S../.....', '...../...../...../.G..S/.....'],
+  ['....G/...../...../S..../.....', 'S..../...../...G./...../.....', '...../G..../...../...../...S.'],
+  ['S#.../.#.../.#.../.#.../...G.', '..#../S.#.G/..#../...../.....', '..#G./..#../S..../..##./.....'],
+  ['S...K/...../...../...../....G', 'K.#../...../S.#../..#../..#.G', 'S.#K./..#../...../.#.../.#..G'],
+  ['S..#./##..K/.#.#./...../G.#..', 'K#G../.#.#./.#.#./...#./S###.', 'S#..G/.#.#./.#.#./...#K/..##.']].map(l => l.map(m => m.split('/')));
+
+// x, y: place on the island, in art pixels
+const GIFTS = [
+  {need:4, name:'نَخْلَةٌ', art:'palm', x:16, y:78},
+  {need:9, name:'قَارِبٌ', art:'boat', x:1, y:122},
+  {need:16, name:'كَلْبٌ', art:'dog', x:114, y:126},
+  {need:24, name:'خَيْمَةٌ', art:'tent', x:200, y:122},
+  {need:34, name:'سُلَحْفَاةٌ', art:'turtle', x:98, y:146},
+  {need:46, name:'مُنْطَادٌ', art:'balloon', x:292, y:30, back:1},
+  {need:60, name:'دُلْفِينٌ', art:'dolphin', x:311, y:126},
+  {need:76, name:'قَوْسُ قُزَحَ', art:'rainbow', x:108, y:4, back:1},
+  {need:94, name:'صُنْدُوقُ الْكَنْزِ', art:'chest', x:202, y:142},
+  {need:112, name:'قَصْرٌ', art:'castle', x:92, y:48, back:1}];
+
+// ---------- saving ----------
+// first: the last day they played and whose card was lit. haul: [stars, gems] of each child in this turn.
+// wasd: who has finished the first walking lesson. hands: the levels of the new lighthouse each child has finished. magic: who has the badge
+let save = {names:['',''], stars:[{},{}], seen:0, look:[null,null], sound:true, wasd:[false,false], hands:[[],[]], magic:[false,false], first:{day:'', who:1}, haul:[[0,0],[0,0]]};
+try { const s = JSON.parse(localStorage.island); if (s.stars?.length === 2 && s.names) save = {...save, ...s}; } catch {}
+save.names = PLAYERS.map(p => p.name);  // always these two, also in an old save
+const store = () => { try { localStorage.island = JSON.stringify(save); } catch {} };
+let me = 0, game, level, ctl;
+const starsOf = (p, g) => save.stars[p][g] || [];
+const sum = a => a.reduce((x, y) => x + (y || 0), 0);
+const total = p => sum(Object.keys(GAMES).map(g => sum(starsOf(p, g))));
+const team = () => total(0) + total(1);
+const starRow = (n, on = 'mini', off = 'nomini') => px(on).repeat(n) + px(off).repeat(3 - n);
+// The clothes of a player: o = outfit 0 to 2, g = glasses. An old save has none.
+const lookOf = p => { const l = save.look?.[p]; return {o:[0,1,2].includes(l?.o) ? l.o : 0, g:typeof l?.g === 'boolean' ? l.g : PLAYERS[p].glasses}; };
+
+// ---------- sound ----------
+let voice, line, ac;
+function say(key) {
+  voice?.pause(); voice = null;
+  if (!save.sound) return;
+  const v = voice = new Audio(`sound/${key.toLowerCase().replaceAll(' ', '-')}.mp3`);
+  // over when it ends, stops or fails (browsers block sound before the first click), at most after 9 s
+  v.over = new Promise(r => { v.onended = v.onpause = v.onerror = r; v.play().catch(r); setTimeout(r, 9000); });
+  v.over.then(() => v.done = true);
+}
+// Waits for the sound that plays now, and for the one that replaces it. Without a sound it goes on at once.
+async function quiet() { for (let v; v !== voice;) { v = voice; await v?.over; } }
+// Says a line when nothing else is being said, so it never cuts a word of a game. ok: is the line still true then?
+async function later(key, ok) {
+  do { await quiet(); await new Promise(r => setTimeout(r, 400)); } while (voice && !voice.done);
+  if (ok()) say(key);
+}
+// Short 8-bit sounds: [note, start, length, loudness] in Hz and seconds
+const SFX = {
+  click:[[660,0,.05]], minute:[[880,0,.12,.03],[660,.15,.2,.03]], soft:[[262,0,.09,.02]], right:[[784,0,.08],[1175,.08,.14]], wrong:[[196,0,.1],[139,.1,.18]],
+  win:[[523,0,.1],[659,.1,.1],[784,.2,.1],[1047,.3,.12],[784,.42,.08],[1047,.5,.3]],
+  gem:[[988,0,.06],[1319,.06,.16]],
+  gift:[[392,0,.08],[523,.08,.08],[659,.16,.08],[784,.24,.08],[1047,.32,.08],[1319,.4,.08],[1568,.48,.35]]};
+function sfx(name) {
+  if (!save.sound) return;
+  ac ??= new AudioContext();
+  for (const [f, at, long, loud = .06] of SFX[name]) {
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at;
+    o.type = 'square'; o.frequency.value = f; o.connect(g).connect(ac.destination);
+    g.gain.setValueAtTime(loud, t); g.gain.setValueAtTime(loud, t + long * .7); g.gain.linearRampToValueAtTime(0, t + long);
+    o.start(t); o.stop(t + long);
+  }
+}
+const task = key => { line = key; $('task').textContent = LINES[key]; say(key); };
+
+// ---------- screens ----------
+const show = id => ['who','closet','map','play'].forEach(s => $(s).hidden = s !== id);
+function who() {
+  show('who'); rest();
+  const lit = left[starter()] > 0 ? starter() : 1 - starter();
+  $('cards').innerHTML = PLAYERS.map((p, i) => `<div class="card box${i === lit ? ' first' : ''}">${heroPx(i, lookOf(i))}<b></b>
+    <div>${p.age} · ${total(i)} ${px('mini')}</div><button class="main" data-i="${i}">هَيَّا!</button></div>`).join('');
+  document.querySelectorAll('.card').forEach((c, i) => {
+    c.querySelector('b').textContent = PLAYERS[i].name;
+    c.querySelector('button').onclick = () => start(i);
+  });
+}
+function closet() {
+  const look = lookOf(me); show('closet');
+  $('outfits').innerHTML = OUTFITS[me].map((o, i) => `<button role="radio" data-o="${i}" aria-checked="${i === look.o}">${heroPx(me, {...look, o:i})}<span>${o.name}</span></button>`).join('');
+  $('specs').innerHTML = `${px('specs' + me, '', () => [SPECS(me ? 'P' : 'k')])} ${look.g ? 'بِالنَّظَّارَاتِ' : 'بِلَا نَظَّارَاتٍ'}`;
+  $('specs').setAttribute('aria-pressed', look.g);
+}
+function dress(change) {
+  save.look = [0, 1].map(p => p === me ? {...lookOf(p), ...change} : save.look?.[p] || null);
+  store(); closet();
+}
+$('outfits').onclick = ev => { const b = ev.target.closest('button'); if (b) { dress({o:+b.dataset.o}); document.querySelector('[aria-checked=true]').focus(); } };
+$('specs').onclick = () => dress({g:!lookOf(me).g});
+$('ready2').onclick = () => { dress({}); enter(); };
+$('dress').onclick = closet;
+document.querySelectorAll('.full').forEach(b => {
+  b.innerHTML = px('full'); b.setAttribute('aria-label', 'مِلْءُ الشَّاشَةِ');
+  b.onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+});
+
+const PLACES = {words:px('temple'), keys:px('tower'), mouse:px('pond') + px('bubbles', 'bubbles'), robot:px('workshop')};
+document.querySelectorAll('#map .place').forEach(a => {
+  const g = a.dataset.g;
+  a.innerHTML = (g ? `${PLACES[g]}<div class="tag box">${GAMES[g]}<div class="n"></div></div>` : `${px('cube')}<div class="tag box">الْمُكَعَّبُ</div>`) + '<kbd class="go">Space</kbd>';
+});
+$('dress').innerHTML = px('hanger');
+document.querySelector('#present .gift').innerHTML = px('giftbox');
+
+// The size of one art pixel follows the window: the island needs 340x170 of them.
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let waves = [], wave = 0;
+function size() {
+  const W = innerWidth, H = innerHeight, u = Math.max(2, Math.floor(Math.min(W / 340, H / 170)));
+  const w = Math.ceil(W / u), h = Math.ceil(H / u), ox = Math.floor((w - 340) / 2), oy = Math.floor((h - 170) / 2), root = document.documentElement.style;
+  root.setProperty('--u', u + 'px');
+  Object.assign($('isle').style, {left:ox * u + 'px', top:oy * u + 'px'});
+  waves = [0, 1].map(f => island(w, h, ox, oy, f));
+  Object.assign($('sea'), {width:w, height:h}); Object.assign($('sea').style, {width:w * u + 'px', height:h * u + 'px'}); flow();
+  const bw = Math.ceil(w / 2), bh = Math.ceil(h / 2);
+  root.setProperty('--wall', `url(${wall(bw, bh).toDataURL()})`); root.setProperty('--wallw', bw * 2 * u + 'px'); root.setProperty('--wallh', bh * 2 * u + 'px');
+}
+const flow = () => $('sea').getContext('2d').drawImage(waves[wave], 0, 0);
+document.documentElement.style.setProperty('--torch', `url(${url(SPRITES.torch)[0]})`);
+size(); addEventListener('resize', size);
+setInterval(() => { if (!$('map').hidden && !still.matches) { wave = 1 - wave; flow(); } }, 700);
+
+const soundIcon = () => { $('sound').innerHTML = px(save.sound ? 'speaker' : 'mute'); $('sound').setAttribute('aria-label', save.sound ? 'أَوْقِفُوا الصَّوْتَ' : 'شَغِّلُوا الصَّوْتَ'); };
+$('sound').onclick = () => { save.sound = !save.sound; store(); soundIcon(); if (!save.sound) voice?.pause(); sfx('click'); };
+// Every button clicks, but not in a game: there right and wrong have their own sound.
+document.addEventListener('click', ev => { if (ev.target.closest('button, a') && !ev.target.closest('#area, #sound')) sfx('click'); }, true);
+const cheer = id => document.querySelectorAll(`#${id} [data-hero]`).forEach(d => d.innerHTML = heroPx(+d.dataset.hero, lookOf(+d.dataset.hero), 'cheer'));
+
+function map() {
+  if (left[me] <= 0) return change();
+  ctl?.abort(); show('map'); news(); soundIcon();
+  $('area').replaceChildren();
+  $('me').innerHTML = `${heroPx(me, lookOf(me)).replace('hero idle', 'face')}<b></b>`; $('me').querySelector('b').textContent = PLAYERS[me].name;
+  $('heroes').innerHTML = `<div class="at walk" style="--x:129;--y:86">${heroPx(1 - me, lookOf(1 - me))}</div><div class="at" id="walker"></div>`;
+  const t = team(), open = GIFTS.filter(g => g.need <= t), next = GIFTS[open.length], from = open.at(-1)?.need || 0;
+  for (const back of [0, 1]) $(back ? 'gBack' : 'gFront').innerHTML =
+    open.map((g, i) => !!g.back === !!back ? px(g.art, i >= save.seen ? 'new' : '').replace('<i ', `<i style="--x:${g.x};--y:${g.y}" `) : '').join('');
+  save.seen = open.length; store();
+  $('team').innerHTML = `نُجُومُ الْفَرِيقِ ${t} ${px('mini')} ` + (next ? `الْهَدِيَّةُ الْقَادِمَةُ بَعْدَ ${next.need - t}` : 'الْجَزِيرَةُ كَامِلَةٌ!');
+  $('giftBar').style.width = (next ? (t - from) / (next.need - from) * 100 : 100) + '%';
+  document.querySelectorAll('#map [data-g]').forEach(a => a.querySelector('.n').innerHTML = `${sum(starsOf(me, a.dataset.g))} مِنْ 15 ${px('mini')}`);
+  walk();
+}
+function pick(g) {
+  game = g; $('gname').textContent = GAMES[g];
+  const s = starsOf(me, g);
+  $('pick').innerHTML = [0,1,2,3,4].map(i => `<button data-l="${i}" ${i && !s[i-1] ? 'disabled aria-label="مُغْلَقٌ"' : ''}>${i + 1}<span class="stars">${i && !s[i-1] ? px('lock') : starRow(s[i] || 0)}</span>${g === 'keys' && (!i || s[i-1]) && !save.hands[me].includes(i) ? '<span class="fresh box">جَدِيد</span>' : ''}</button>`).join('');
+  $('chosen').innerHTML = heroPx(me, lookOf(me)) + (g === 'keys' && save.magic[me] ? BADGE : '');
+  $('levels').showModal();
+}
+function play(l) {
+  if (left[me] <= 0) return change();
+  level = l; ctl?.abort(); ctl = new AbortController();
+  document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  show('play'); $('prgs').style.width = 0;
+  const area = $('area'), signal = ctl.signal; area.replaceChildren();
+  $('player').innerHTML = heroPx(me, lookOf(me)).replace('hero idle', 'bust');
+  scenery(area); help(HELP[game]);
+  let miss = 0;
+  RUN[game]({area, level, signal, big: PLAYERS[me].big,
+    on: (type, fn, el = window) => el.addEventListener(type, fn, {signal}),
+    loop: fn => { let last = performance.now(); const f = now => { if (signal.aborted) return; fn(Math.min(.05, (now - last) / 1000)); last = now; requestAnimationFrame(f); }; requestAnimationFrame(f); },
+    wait: ms => new Promise(r => setTimeout(() => signal.aborted || r(), ms)),  // never resolves after leaving the game
+    said: () => quiet().then(() => signal.aborted ? new Promise(() => {}) : 0),
+    step: (n, of) => { $('prgs').style.width = n / of * 100 + '%'; sfx('right'); },
+    miss: (el, sound = 'wrong') => { miss++; sfx(sound); if (el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); } },
+    win: () => { if (signal.aborted) return; ctl.abort(); finish(miss <= 2 ? 3 : miss <= 6 ? 2 : 1); }});
+}
+// The picture behind the game, on the same grid as the things in it (3 px)
+function scenery(area) {
+  const c = {mouse:deep, keys:shore, words:wall, robot:wall}[game](Math.ceil(area.clientWidth / 3), Math.ceil(area.clientHeight / 3));
+  area.style.backgroundImage = `url(${c.toDataURL()})`; area.style.backgroundSize = `${c.width * 3}px ${c.height * 3}px`;
+}
+function finish(stars) {
+  const s = [...starsOf(me, game)]; s[level] = Math.max(s[level] || 0, stars);
+  save.stars[me][game] = s; save.haul[me][0] += stars; store();
+  const gift = GIFTS.filter(g => g.need <= team()).slice(save.seen);
+  $('got').innerHTML = starRow(stars, 'star', 'nostar'); cheer('won');
+  $('news').textContent = gift.length ? `هَدِيَّةٌ جَدِيدَةٌ: ${gift.map(g => g.name).join(' وَ')}! اُنْظُرُوا إِلَى الْجَزِيرَةِ.` : stars < 3 ? 'اِلْعَبُوا مَرَّةً ثَانِيَةً لِتَأْخُذُوا 3 نُجُومٍ.' : '';
+  $('nextL').hidden = level === 4;
+  sfx(gift.length ? 'gift' : 'win'); say(gift.length ? 'gift' : 'good');
+  $('won').showModal(); clock();
+}
+$('me').onclick = () => { who(); say('who'); };
+$('quit').onclick = () => { voice?.pause(); map(); }; $('again').onclick = () => say(line);
+$('shut').onclick = () => $('levels').close();
+$('pick').onclick = ev => { const b = ev.target.closest('button'); if (b) play(+b.dataset.l); };
+$('nextL').onclick = () => play(level + 1); $('redo').onclick = () => play(level);
+$('home').onclick = () => { $('won').close(); map(); };
+$('won').oncancel = ev => { ev.preventDefault(); $('home').click(); };
+document.querySelectorAll('#map [data-g]').forEach(a => a.onclick = ev => { ev.preventDefault(); pick(a.dataset.g); });
+document.oncontextmenu = ev => ev.preventDefault();
+
+// ---------- walking with W A S D ----------
+// ev.code is the place of the key on the keyboard, so it works in every language.
+const WASD = {KeyW:[0, -1], KeyA:[-1, 0], KeyS:[0, 1], KeyD:[1, 0]};
+const down = new Set();
+const lights = () => document.querySelectorAll('[data-code]').forEach(k => k.classList.toggle('on', down.has(k.dataset.code)));
+const release = () => { down.clear(); lights(); };
+// The feet cannot go into these: [left, top, right, bottom] of each place, in the order of the page
+const SOLID = {words:[149, 0, 191, 84], keys:[245, 0, 287, 88], mouse:[50, 95, 110, 128], robot:[243, 97, 285, 144], cube:[157, 134, 183, 158]};
+const places = [...document.querySelectorAll('#map .place')].map(a => ({a, box:SOLID[a.dataset.g || 'cube']}));
+const free = (x, y) => land(x, y) && !places.some(({box:[l, t, r, b]}) => x > l - 6 && x < r + 6 && y > t && y <= b);
+// Gems: place, and the two keys that must be down together
+const GEMS = [[128, 92, 'KeyW', 'KeyA'], [218, 88, 'KeyW', 'KeyD'], [196, 139, 'KeyA', 'KeyS'], [38, 126], [144, 143], [92, 145], [298, 126], [122, 114]];
+const GOAL = [128, 98], SPEED = 62;
+const feet = [[200, 112], [200, 112]];   // where each child stands; stays when they come back from a game
+let gems = [], near, told, walking = false;
+
+const enter = () => { map(); if (!$('lesson').open) { say(save.wasd?.[me] ? 'map' : 'gostar'); if (save.wasd?.[me]) help('gems'); } };
+function walk() {
+  $('walker').innerHTML = heroPx(me, lookOf(me)); $('walker').pose = 'idle'; told = false;
+  if (!save.wasd?.[me] && !pressed[me]) lesson();
+  things(); stand();
+  if (!walking) { walking = true; last = performance.now(); requestAnimationFrame(frame); }
+}
+// The gems, or the star at the end of the first lesson
+function things() {
+  const at = (x, y, html) => { const d = div('at gem', html); d.style.cssText = `--x:${x};--y:${y};z-index:${y}`; $('heroes').append(d); return d; };
+  const all = save.wasd?.[me];
+  gems = all ? GEMS.map(([x, y, ...keys]) => ({x, y, keys, el:at(x, y, (keys.length ? `<span>${keys.map(k => `<kbd data-code="${k}">${k[3]}</kbd>`).join('')}</span>` : '') + px('gem'))})) : [{x:GOAL[0], y:GOAL[1], keys:[], star:true, el:at(...GOAL, px('star'))}];
+  count();
+}
+const count = () => $('gems').innerHTML = gems[0]?.star ? LINES.gostar : `${px('gem')} ${GEMS.length - gems.length} مِنْ ${GEMS.length}`;
+function stand() {
+  const [x, y] = feet[me], s = $('walker').style;
+  s.setProperty('--x', x - 20); s.setProperty('--y', y - 37); s.zIndex = Math.round(y);
+  const far = ({box:[l, t, r, b]}) => Math.hypot(Math.max(l - x, 0, x - r), Math.max(t - y, 0, y - b));
+  near = places.filter(p => far(p) < 13).sort((p, q) => far(p) - far(q))[0]?.a;
+  places.forEach(p => p.a.classList.toggle('near', p.a === near));
+}
+// One step. Along a coast or a wall he slides, and he goes round a corner that is less than 9 pixels away.
+function go(dx, dy, far) {
+  const at = feet[me], to = (x, y) => free(at[0] + x, at[1] + y) && (at[0] += x, at[1] += y, true);
+  if (dx && dy) return to(dx * far, dy * far) || to(dx * far, 0) || to(0, dy * far);
+  if (to(dx * far, dy * far)) return true;
+  for (let k = 1; k < 9; k++) for (const s of [k, -k])
+    if (free(at[0] + dx * far + dy * s, at[1] + dy * far + dx * s) && to(dy * Math.sign(s) * far, dx * Math.sign(s) * far)) return true;
+}
+let last;
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if ($('map').hidden) return walking = false;
+  requestAnimationFrame(frame);
+  let dx = 0, dy = 0;
+  if (!document.querySelector('dialog[open]')) for (const k of down) if (WASD[k]) { dx += WASD[k][0]; dy += WASD[k][1]; }
+  const moved = (dx || dy) && go(dx, dy, SPEED * dt / Math.hypot(dx, dy)), pose = moved ? 'step' : 'idle', w = $('walker');
+  if (w.pose !== pose) { w.pose = pose; w.innerHTML = heroPx(me, lookOf(me), pose); }
+  if (!dx && !dy) return;
+  stand();
+  const [x, y] = feet[me], hit = gems.find(g => Math.abs(g.x - x) < 11 && Math.abs(g.y - y) < 8);
+  if (!hit) return;
+  if (!hit.keys.every(k => down.has(k))) { if (!told) { told = true; say('two'); } return; }
+  hit.el.remove(); gems.splice(gems.indexOf(hit), 1);
+  if (hit.star) { save.wasd = [0, 1].map(p => p === me || !!save.wasd?.[p]); store(); things(); sfx('win'); say('good'); return help('gems'); }
+  save.haul[me][1]++; store(); count(); sfx(gems.length ? 'gem' : 'win');
+}
+
+// The first lesson, once for each child: the left hand, each key in turn, then a walk to a star.
+const LESSON = [['hand'], ['goleft', 'KeyA'], ['goup', 'KeyW'], ['godown', 'KeyS'], ['goright', 'KeyD'], ['gospace', 'Space']];
+const pressed = [false, false];   // the keys are done, only the walk is left
+let part, busy;
+function lesson() {
+  $('pupil').innerHTML = heroPx(me, lookOf(me)); $('lesson').showModal(); $('lesson').focus();
+  teach(0);
+}
+async function teach(n) {
+  const [key, code] = LESSON[part = n], mine = $('pupil').firstChild, here = () => part === n && $('lesson').open && $('pupil').firstChild === mine;
+  busy = false; $('ask').textContent = LINES[key]; say(key);
+  $('hand').innerHTML = px('hand' + (code || ''), '', () => [hand(code)]);
+  document.querySelectorAll('#board kbd').forEach(k => k.classList.toggle('ask', k.dataset.code === code));
+  if (!code) { await Promise.all([quiet(), new Promise(r => setTimeout(r, 3000))]); if (here()) teach(1); }
+}
+function answer(code) {
+  if (busy || (code !== LESSON[part][1] && (part || code !== 'KeyA'))) return;
+  if (!part) return teach(1);
+  busy = true; sfx('right');
+  const mine = $('pupil').firstChild;
+  setTimeout(() => {
+    if (!$('lesson').open || $('pupil').firstChild !== mine) return;
+    if (LESSON[part + 1]) return teach(part + 1);
+    pressed[me] = true; $('lesson').close(); say('gostar');
+  }, 700);
+}
+$('later').onclick = () => { $('lesson').close(); who(); say('who'); };
+$('lesson').oncancel = ev => ev.preventDefault();
+
+addEventListener('keydown', ev => {
+  const open = document.querySelector('dialog[open]');
+  // A Space that is still down from the island must not press a button of the next screen.
+  if (ev.code === 'Space' && (ev.repeat || open === $('lesson') || (!open && !$('map').hidden))) ev.preventDefault();
+  if (ev.repeat || ev.ctrlKey || ev.altKey || ev.metaKey) return;
+  down.add(ev.code); lights();
+  if (open === $('lesson')) return answer(ev.code);
+  if (open === $('swap') && ev.code === 'Escape') ev.preventDefault();
+  if (open || $('map').hidden) return;
+  if (ev.code === 'Space') near?.click();
+  if (ev.code.startsWith('Arrow')) { $('pad').classList.remove('hint'); void $('pad').offsetWidth; $('pad').classList.add('hint'); setTimeout(() => $('pad').classList.remove('hint'), 900); }
+});
+addEventListener('keyup', ev => { down.delete(ev.code); lights(); });
+addEventListener('blur', release);
+document.addEventListener('visibilitychange', release);
+
+// ---------- turns: 10 minutes each, so nobody fights ----------
+const TURN = 600, GRACE = 120, PAUSE = 30 * 60000;  // seconds; GRACE = longest wait for a level to end; PAUSE = ms without playing, then both start fresh
+// left: seconds of each child, never 0 for both. at: the last second somebody played. over: seconds after 0:00
+let left = [TURN, TURN], at = 0, over = 0;
+try { const t = JSON.parse(localStorage.islandTurn); if (t.left?.length === 2 && t.left.every(Number.isFinite) && Math.max(...t.left) > 0) { left = t.left.map(s => Math.min(s, TURN)); at = t.at || 1; } } catch {}
+const keep = () => { at = Date.now(); try { localStorage.islandTurn = JSON.stringify({left, at}); } catch {} };
+function rest() {
+  if (!at || Date.now() - at < PAUSE) return;
+  left = [TURN, TURN]; over = 0; at = Date.now(); save.haul = [[0,0],[0,0]]; note('');
+}
+// The card that is lit changes on each day they play.
+const today = () => new Date().toLocaleDateString('sv'), starter = () => save.first.day === today() ? save.first.who : 1 - save.first.who;
+
+['map', 'closet', 'bar', 'lesson', 'levels', 'won'].forEach(id => $(id).insertAdjacentHTML('afterbegin', '<aside class="clock box"><span></span><b></b><em class="note box"></em></aside>'));
+function clock() {
+  const s = left[me], late = s <= 0, head = heroPx(me, lookOf(me)).replace('hero idle', 'face');
+  document.querySelectorAll('.clock').forEach(c => {
+    if (c.head !== head) { c.head = head; c.firstChild.outerHTML = `<span style="display:contents"><span class="candle">${px('flame')}<u></u></span>${head}</span>`; }
+    c.querySelector('u').style.setProperty('--wax', Math.ceil(s / TURN * 13));   // 13 art pixels for 10 minutes
+    c.querySelector('b').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    c.classList.toggle('soon', s <= 60 && !late); c.classList.toggle('over', late);
+  });
+  // After the last level there is only one way on
+  $('nextL').hidden = late || level === 4; $('redo').hidden = late; $('home').textContent = late ? 'نُبَدِّلُ' : 'الْجَزِيرَةُ';
+}
+let hint;
+function note(key) {
+  clearTimeout(hint); document.body.classList.toggle('noted', !!key);
+  document.querySelectorAll('.note').forEach(n => n.textContent = LINES[key] || '');
+  if (!key) return;
+  const mine = hint = setTimeout(() => { if (key === 'minute') note(''); }, 10000);
+  sfx('minute'); later(key, () => hint === mine && !$('swap').open && !$('won').open);
+}
+setInterval(() => {
+  if (document.hidden || !$('who').hidden || $('swap').open || $('present').open) return;  // only playing time counts
+  rest();
+  const level = !$('play').hidden;   // a level or its result
+  if (left[me] > 0) {
+    left[me]--;
+    if (!left[me] && left[1 - me] <= 0) left[1 - me] = TURN;
+    keep();
+    if (save.first.day !== today()) { save.first = {day:today(), who:starter()}; store(); }
+    if (left[me] === 60) note('minute');
+    if (!left[me] && level && !$('won').open) note('last');
+  } else over = Math.max(over + 1, $('won').open ? GRACE - 6 : 0);   // the result stays 6 seconds
+  if (left[me] <= 0 && (!level || over >= GRACE)) return change();
+  clock();
+}, 1000);
+
+// A child begins to play, from their card or after the change.
+function start(i) {
+  me = i; rest(); note('');
+  if (left[i] <= 0) return change(true);   // their time is over: no new minutes for anyone
+  clock(); save.look?.[i] ? enter() : closet();
+}
+
+// The change. again: a child whose time was over took their own card
+let turning;
+async function change(again) {
+  const old = me, next = 1 - me, mine = turning = {}, [stars, gems] = save.haul[old], box = $('swap').classList;
+  ctl?.abort(); voice?.pause(); note(''); release();   // F and J must be pressed anew
+  document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  over = 0; helped.clear(); save.haul[old] = [0, 0]; store(); keep();
+  $('did').innerHTML = again ? '' : LINES['bravo' + old] + (stars ? ` ${stars} ${px('star')}` : '') + (gems ? ` ${gems} ${px('gem')}` : '');
+  $('now').textContent = LINES['now' + next]; $('begin').firstElementChild.textContent = LINES.home; $('hold').style.width = 0;
+  // The first player (0) comes from the right, the second from the left. The keyboard is a third thing on the stage.
+  const stage = $('stage'), from = [250, 0], to = [163, 87];
+  stage.className = ''; stage.innerHTML = `<div></div><div></div><div>${px('board')}</div>${px('star')}`; stage.lastChild.style.setProperty('--at', 154);
+  const put = (x, holds, slow = '1.2s') => { [x[0], x[1], x[holds] + 16].forEach((v, i) => stage.children[i].style.setProperty('--at', v)); stage.style.setProperty('--slow', slow); };
+  const pose = (a, b = a) => [a, b].forEach((name, i) => { const p = i ? next : old; stage.children[p].innerHTML = heroPx(p, lookOf(p), name); });
+  const until = ms => new Promise(r => setTimeout(() => turning === mine && r(), ms));
+  box.remove('ready'); put(from, old); pose('step'); $('swap').showModal(); $('swap').focus();
+  if (!again) say('bravo' + old);
+  if (!still.matches) {
+    await until(50); put(to, old);
+    await until(1250); pose('five'); stage.className = 'five'; sfx('gem');
+    await until(800); pose('idle'); stage.className = ''; put(to, next, '.6s');
+    await until(900);
+  } else put(to, next);
+  pose('cheer', 'idle'); box.add('ready'); sfx('win');
+  // Without this wait "well done" is cut
+  quiet().then(() => { if (turning !== mine) return; say('now' + next); later('home', () => turning === mine); });
+  let held = 0;
+  const begin = () => { if (turning !== mine) return; turning = null; clearInterval(look); voice?.pause(); $('swap').close(); start(next); };
+  const look = setInterval(() => {
+    held = down.has('KeyF') && down.has('KeyJ') ? held + 50 : 0; $('hold').style.width = held / 10 + '%';
+    if (held >= 1000) { sfx('gem'); begin(); }
+  }, 50);
+  $('mine').onclick = begin;
+}
+$('swap').oncancel = ev => ev.preventDefault();
+$('swap').onclose = () => { if (turning && !$('swap').open) $('swap').showModal(); };   // a browser can close it on the second Escape
+
+// The other hero gives the child who waits one task: aloud once in a turn for each kind, on the island and in the games
+const HELP = {mouse:'count', keys:'find', words:'words', robot:'find'}, helped = new Set();
+let bubble;
+function help(kind) {
+  const key = kind + (1 - me), fresh = !helped.has(key), there = kind === 'gems' ? 'map' : 'play', run = ctl;
+  helped.add(key); clearTimeout(bubble); $('helper').hidden = true;
+  if (there === 'play') $('side').innerHTML = `<p class="box">${LINES[key]}</p>${heroPx(1 - me, lookOf(1 - me))}`;
+  if (!fresh) return;
+  if (there === 'map') {
+    $('helper').innerHTML = heroPx(1 - me, lookOf(1 - me)).replace('hero idle', 'face') + `<span>${LINES[key]}</span>`;
+    $('helper').hidden = false; bubble = setTimeout(() => $('helper').hidden = true, 15000);
+  }
+  later(key, () => !$(there).hidden && ctl === run && !document.querySelector('dialog[open]'));
+}
+
+// ---------- a new version from Anis ----------
+// version.js sits beside this page and holds one line: window.LATEST = <number>. A script tag works on file://, fetch does not.
+function news() {
+  const s = document.createElement('script');
+  s.src = 'version.js?' + Date.now();
+  s.onerror = () => s.remove();
+  s.onload = () => {
+    s.remove();
+    // never in the middle of a level
+    if (window.LATEST > VERSION && $('play').hidden && !document.querySelector('dialog[open]')) { cheer('present'); $('present').showModal(); sfx('gift'); }
+  };
+  document.head.append(s);
+}
+$('present').oncancel = ev => ev.preventDefault();
+$('open').onclick = () => location.reload();
+setInterval(news, 10000);
+
+// ---------- games ----------
+const rnd = n => Math.random() * n;
+const mix = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+const div = (cls, html = '', tag = 'div') => { const d = document.createElement(tag); d.className = cls; d.innerHTML = html; return d; };
+const RUN = {};
+// A pixel circle for a thing of this size on the screen
+const round = (size, name, ...colours) => { const d = Math.floor(size / 3); return px(name + d, '', () => [disc(d, ...colours)]); };
+
+RUN.mouse = ({area, level, big, on, loop, step, miss, win}) => {
+  task(['pop','move','hatch','drag','hog'][level]);
+  const W = area.clientWidth, H = area.clientHeight;
+  if (level === 3) return drag();
+  const n = [8, 10, 6, 0, 12][level], size = (big ? 100 : 130) - (level === 4 ? 15 : 0), speed = [0, 1, 0, 0, 1.5][level] * (big ? 190 : 110);
+  const items = [];
+  const cols = Math.ceil(Math.sqrt(n * W / H)), rows = Math.ceil((n + 2) / cols);
+  const spots = mix([...Array(cols * rows).keys()]);
+  let done = 0;
+  const add = kind => {
+    const s = spots.pop() ?? 0, el = div('it' + (kind === 'bub' ? ' bub' : ''), kind === 'bub' ? round(size, 'bub', 'w', 'c', 'C') : px(kind));
+    const a = rnd(6.28), it = {el, x: (s % cols + .5) * W / cols - size/2, y: (Math.floor(s / cols) + .5) * H / rows - size/2, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed};
+    el.style.cssText = `width:${size}px;height:${size}px;font-size:${size * .85}px;translate:${it.x}px ${it.y}px`;
+    const hit = () => { if (it.gone) return; it.gone = 1; items.splice(items.indexOf(it), 1); step(++done, n); if (kind === 'egg') { el.innerHTML = px('chick'); } else el.remove(); if (done === n) setTimeout(win, 500); };
+    if (kind === 'egg') el.ondblclick = hit;
+    else el.onpointerdown = ev => { ev.stopPropagation(); kind === 'hog' ? miss(area) : hit(); };
+    area.append(el); items.push(it);
+  };
+  for (let i = 0; i < n; i++) add(level === 2 ? 'egg' : 'bub');
+  if (level === 4) { add('hog'); add('hog'); }
+  if (level !== 2) on('pointerdown', () => miss(), area);
+  if (speed) loop(dt => items.forEach(it => {
+    it.x += it.vx * dt; it.y += it.vy * dt;
+    if (it.x < 0 || it.x > W - size) { it.vx *= -1; it.x = Math.max(0, Math.min(W - size, it.x)); }
+    if (it.y < 0 || it.y > H - size) { it.vy *= -1; it.y = Math.max(0, Math.min(H - size, it.y)); }
+    it.el.style.translate = `${it.x}px ${it.y}px`;
+  }));
+
+  function drag() {
+    const colours = ['r', 'y', 'b'], balls = mix([0,1,2,0,1,2,0,1,2]), s = big ? 76 : 100;
+    let done = 0;
+    const bins = colours.map((c, i) => { const b = div('bin'); b.style.left = 6 + i * 33 + '%'; b.style.background = PAL[c]; area.append(b); return b; });
+    balls.forEach((c, i) => {
+      const el = div('it ball', round(s, 'ball' + colours[c], 'k', colours[c], ['R', 'Y', 'B'][c])), home = `${(i + .5) * W / 9 - s/2}px ${40 + (i % 2) * 120}px`;
+      el.style.cssText = `width:${s}px;height:${s}px;translate:${home}`;
+      el.onpointerdown = ev => { el.setPointerCapture(ev.pointerId); el.held = 1; };
+      el.onpointermove = ev => { if (el.held) { const r = area.getBoundingClientRect(); el.style.translate = `${ev.clientX - r.left - s/2}px ${ev.clientY - r.top - s/2}px`; } };
+      el.onpointercancel = () => { el.held = 0; el.style.translate = home; };
+      el.onpointerup = ev => {
+        if (!el.held) return; el.held = 0;
+        const at = bins.findIndex(b => { const r = b.getBoundingClientRect(); return ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top; });
+        if (at === c) { el.remove(); step(++done, 9); if (done === 9) win(); }
+        else { el.style.translate = home; if (at >= 0) miss(bins[at]); }
+      };
+      area.append(el);
+    });
+  }
+};
+
+// shortcut: the drawn keyboard is US QWERTY, redraw ROWS if the PC gets another layout
+const ROWS = [[26, 'QWERTYUIOP'], [32, 'ASDFGHJKL;'], [42, 'ZXCVBNM,./']];
+const CODES = {' ':'Space', ';':'Semicolon', ',':'Comma', '.':'Period', '/':'Slash'}, codeOf = k => CODES[k] || 'Key' + k;
+// The keys of each finger, from the left little finger to the right one, then the thumb. The first letter is its home key.
+const FINGERS = ['AQZ', 'SWX', 'DEC', 'FRVTGB', 'JHYNUM', 'KI,', 'LO.', ';P/', ' '];
+const fingerOf = k => FINGERS.findIndex(f => f.includes(k));
+const DECK = [...ROWS.flatMap(([x, r], j) => [...r].map((k, i) => ({k, code:codeOf(k), x:x + i * 22, y:5 + j * 19, w:20, f:fingerOf(k)}))),
+  {k:'Shift', code:'ShiftLeft', x:0, y:43, w:40, f:0}, {k:'Shift', code:'ShiftRight', x:262, y:43, w:38, f:7}, {k:'', code:'Space', x:87, y:62, w:108, f:8}];
+const BADGE = `<span class="magic box">${px('magic')}أَيْدٍ سِحْرِيَّةٌ</span>`;
+const arabicKey = ev => { if (!/[\u0600-\u06ff]/.test(ev.key)) return false; $('task').textContent = 'لَوْحَةُ الْمَفَاتِيحِ بِالْعَرَبِيَّةِ. غَيِّرُوهَا إِلَى الْإِنْجِلِيزِيَّةِ.'; return true; };
+const typed = ev => ev.repeat || ev.ctrlKey || ev.altKey || ev.metaKey || ev.key.length !== 1 ? '' : (ev.preventDefault(), arabicKey(ev) ? '' : ev.key.toLowerCase());
+
+RUN.keys = ({area, level, big, on, loop, step, miss, win}) => {
+  const {keys = '', mix:pool, words, back, caps} = TYPING[big ? 'big' : 'small'][level], first = !save.hands[me].length;
+  const pair = k => back ? [k, FINGERS[fingerOf(k)][0]] : [k];
+  const list = [...keys].flatMap(k => [k, k, k].flatMap(pair)), taught = list.length;
+  if (words) list.push(...words(mix)); else list.push(...mix([...pool]).concat(mix([...pool]), mix([...pool])).slice(0, back ? 6 : 12).flatMap(pair));
+  area.innerHTML = `<i id="dim"></i><i class="lamp"></i><i class="lamp"></i><div id="fall"></div>
+    <div id="deck">${DECK.map(d => `<kbd data-code="${d.code}" class="${d.k === 'F' || d.k === 'J' ? 'bump' : d.w > 20 ? 'wide' : 'ZX'.includes(d.k) ? 'aside' : ''}" style="--x:${d.x};--y:${d.y};--w:${d.w};--f:${HUES[d.f]}">${d.k}</kbd>`).join('')}<canvas id="hands" width="300" height="110"></canvas></div>`;
+  area.classList.remove('night');
+  const lamps = area.querySelectorAll('.lamp'), el = $('fall'), hands = twoHands($('hands').getContext('2d'));
+  lamps[0].style.left = '96px'; lamps[1].style.left = (Math.ceil(area.clientWidth / 3) - 42) * 3 + 'px';
+  let i = 0, at = 0, y = 0, held = 0, since = 0, row = 0, dark = 0, resting = true, spoken;
+  const want = () => list[i][at], isCap = () => caps && want() !== want().toLowerCase();
+  // The keys to press now: the letter, and for a capital the Shift of the other hand
+  const targets = () => { const k = want().toUpperCase(), f = fingerOf(k); return [codeOf(k), ...(isCap() ? [f < 4 ? 'ShiftRight' : 'ShiftLeft'] : [])]; };
+  const ask = codes => area.querySelectorAll('kbd').forEach(k => k.classList.toggle('ask', codes.includes(k.dataset.code)));
+  const night = yes => { dark = 0; area.classList.toggle('night', yes); };
+
+  // F and J together: a whole second before the round, then short, so the hands never leave the keys
+  function home() {
+    resting = true; held = 0; el.className = 'home'; el.textContent = 'F J'; el.style.transform = 'translate(-50%,0)';
+    ask(['KeyF', 'KeyJ']); hands.reach([]);
+    if (i) { line = 'home'; $('task').textContent = LINES.home; } else task(first ? 'bumps' : 'home');
+  }
+  function letters() {
+    resting = false; at = y = 0; el.className = '';
+    const key = caps && i < taught ? 'shift' : list[i].length > 1 ? 'type' : 'letter';
+    if (spoken !== key) task(spoken = key); else { line = key; $('task').textContent = LINES[key]; }
+    draw();
+  }
+  function draw() {
+    const t = list[i];
+    el.innerHTML = t.length > 1 ? `<s>${t.slice(0, at)}</s><u>${t[at]}</u>${t.slice(at + 1)}` : t === ' ' ? 'Space' : t.toUpperCase();
+    ask(targets()); hands.reach(targets());
+  }
+  home();
+  loop(dt => {
+    if (resting) {
+      const f = down.has('KeyF'), j = down.has('KeyJ');
+      hands.rest(f, j); held = f && j ? held + dt : 0;
+      const full = Math.min(1, held / (i ? .35 : 1));
+      area.style.setProperty('--fill', full * 100 + '%'); lamps.forEach(l => l.classList.toggle('lit', full === 1));
+      if (full === 1) { sfx('gem'); letters(); }
+    } else {
+      // It falls slowly and then waits on the water. The new keys fall slower than the mix.
+      y = Math.min(1, y + dt / ((big ? 8 : 12) * (i < taught ? 1.4 : 1) + list[i].length));
+      el.classList.toggle('wet', y === 1);
+      el.style.transform = `translate(-50%,${Math.round(y * (area.clientHeight - 342 - el.offsetHeight) / 3) * 3}px)`;
+    }
+    hands.move(dt);
+  });
+  on('keydown', ev => {
+    const k = typed(ev); if (!k || resting) return;
+    if (k !== want().toLowerCase() || !targets().every(c => !c.startsWith('Shift') || down.has(c))) {
+      row = 0; if (area.classList.contains('night') && ++dark === 2) night(false);
+      hands.show(targets()); return miss(null, 'soft');
+    }
+    if (++row === 8) {
+      night(true); save.magic = [0, 1].map(p => p === me || !!save.magic[p]); store();
+      if (!area.querySelector('.magic')) { area.insertAdjacentHTML('beforeend', BADGE); say('magic'); }
+    }
+    if (++at < list[i].length) { sfx('click'); return draw(); }
+    since = list[i].length > 1 ? 4 : since + 1; step(++i, list.length);
+    if (i === list.length) { save.hands = [0, 1].map(p => p === me ? [...new Set([...save.hands[p], level])] : save.hands[p]); return win(); }
+    if (since >= 4) { since = 0; home(); } else letters();
+  });
+};
+
+RUN.words = ({area, level, big, on, step, miss, win, wait, said}) => {
+  // The instruction: to its end, or until a click. A click on a button does only what the button does.
+  const told = () => Promise.race([said(), new Promise(r => on('pointerdown', ev => ev.target.closest('button') || r()))]);
+  const arabic = text => `<b class="ar" lang="ar" dir="rtl">${ARABIC[text]}</b>`;
+  if (level === 4) return sentences();
+  const set = WORDS[level], words = Object.keys(set);
+  task('learn');
+  area.innerHTML = `<div class="mid"><div class="pics">${words.map(w => `<button data-w="${w}">${set[w]}<small>${w}</small>${arabic(w)}</button>`).join('')}</div><button class="main" id="ready" hidden>جَاهِزُونَ!</button></div>`;
+  area.querySelectorAll('[data-w]').forEach(b => b.onclick = () => {
+    b.className = 'seen'; say(b.dataset.w);
+    if (area.querySelectorAll('.seen').length === words.length) $('ready').hidden = false;
+  });
+  const quiz = mix(words); let i = 0, busy = false;
+  $('ready').onclick = async () => { task(big ? 'spell' : 'find'); area.replaceChildren(); await told(); ask(); };
+  const right = async () => { busy = true; step(++i, quiz.length); say(quiz[i-1]); await Promise.all([said(), wait(big ? 1000 : 1500)]); busy = false; i === quiz.length ? win() : ask(); };
+  let at = 0;
+  function ask() {
+    const w = quiz[i]; line = w; say(w); at = 0;
+    if (big) return spell();
+    const four = mix([w, ...mix(words.filter(x => x !== w)).slice(0, 3)]);
+    area.innerHTML = `<div class="mid"><div class="word box">${w}${arabic(w)}</div><div class="pics four">${four.map(x => `<button data-w="${x}" aria-label="${x}">${set[x]}</button>`).join('')}</div></div>`;
+    area.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { if (busy) return; if (b.dataset.w !== w) return miss(b); b.className = 'seen'; area.querySelector('.word').classList.add('known'); right(); });
+  }
+  let bad = 0;
+  function spell() {
+    const w = quiz[i];
+    area.innerHTML = `<div class="mid"><div class="pic">${set[w]}${arabic(w)}</div><div class="slots">${[...w].map((c, k) => `<span class="${k === at ? 'cur' : ''}">${k < at || (k === at && bad > 1) ? c : ''}</span>`).join('')}</div></div>`;
+  }
+  if (big) on('keydown', ev => {
+    if (busy || !area.querySelector('.pic')) return;
+    const k = typed(ev); if (!k) return;
+    if (k !== quiz[i][at]) { bad++; spell(); return miss(area.querySelector('.cur')); }  // after 2 mistakes the letter shows
+    bad = 0; at++; spell(); if (at === quiz[i].length) right(); else sfx('click');
+  });
+
+  async function sentences() {
+    const list = SENTENCES[big ? 'big' : 'small']; let n = 0;
+    task('order'); await told(); next();
+    function next() {
+      const [text, pic] = list[n], parts = text.split(' '); let k = 0, busy = false;
+      line = text; say(text);
+      area.innerHTML = `<div class="mid"><div class="pic">${pic}${arabic(text)}</div><div class="slots" id="line"></div><div class="slots">${mix(parts).map(p => `<button>${p}</button>`).join('')}</div></div>`;
+      area.querySelectorAll('.slots button').forEach(b => b.onclick = async () => {
+        if (busy) return;
+        if (b.textContent !== parts[k]) return miss(b);
+        b.disabled = true; $('line').append(div('', parts[k], 'span')); sfx('click');
+        if (++k < parts.length) return;
+        busy = true; step(++n, list.length); say(text); await said();
+        n === list.length ? win() : next();
+      });
+    }
+  }
+};
+
+// Directions: 0 up, 1 right, 2 down, 3 left
+const DR = [-1, 0, 1, 0], DC = [0, 1, 0, -1];
+const CMD = {
+  up:[px('up'),'فَوْقُ'], right:[px('right'),'يَمِينٌ'], down:[px('down'),'تَحْتُ'], left:[px('left'),'يَسَارٌ'],
+  go:[px('up'),'تَقَدَّمْ'], turnR:[px('turnR'),'دُرْ يَمِينًا'], turnL:[px('turnL'),'دُرْ يَسَارًا']};
+// One command: gives the next place, or null when the robot bumps.
+function move(maze, s, cmd) {
+  if (cmd === 'turnR' || cmd === 'turnL') return {...s, d: s.d + (cmd === 'turnR' ? 1 : -1)};
+  const d = cmd === 'go' ? s.d : s.d + ((['up','right','down','left'].indexOf(cmd) - s.d) % 4 + 6) % 4 - 2;
+  const k = (d % 4 + 4) % 4, r = s.r + DR[k], c = s.c + DC[k];
+  if (!maze[r]?.[c] || maze[r][c] === '#') return null;
+  return {r, c, d, key: s.key || maze[r][c] === 'K'};
+}
+const startOf = maze => { const r = maze.findIndex(x => x.includes('S')); return {r, c: maze[r].indexOf('S'), d: 1, key: !maze.join('').includes('K')}; };
+
+RUN.robot = ({area, level, big, on, step, miss, win, wait}) => {
+  const turns = big && level > 0, cmds = turns ? ['turnL','go','turnR'] : ['left','up','down','right'];
+  task(level > 2 ? 'power' : turns ? 'turns' : level === 2 ? 'rocks' : 'arrows');
+  const KEYS = {up:'W', left:'A', down:'S', right:'D', go:'W', turnL:'A', turnR:'D'};
+  on('keydown', ev => {
+    if (ev.ctrlKey || ev.altKey || ev.metaKey) return;
+    const b = area.querySelector(`[data-key="${ev.code}"]`);
+    if (b) { ev.preventDefault(); if (!ev.repeat) b.click(); }
+  });
+  let n = 0;
+  next();
+  function next() {
+    const maze = MAZES[level][n]; let prog = [], busy = false, s = startOf(maze);
+    area.innerHTML = `<div id="robot"><div id="grid">${maze.flatMap(r => [...r]).map(c => `<div class="${c === 'K' ? 'bat' : ''}">${{G:px('star'), '#':px('rock'), K:px('battery')}[c] || ''}</div>`).join('')}
+      <div id="bot">${px('robot')}</div></div>
+      <div><div id="keys">${cmds.map(c => `<button data-c="${c}" data-key="Key${KEYS[c]}" aria-label="${CMD[c][1]}">${CMD[c][0]}<kbd data-code="Key${KEYS[c]}">${KEYS[c]}</kbd></button>`).join('')}</div><div id="prog"></div>
+      <div class="row"><button class="main" id="run" data-key="Space">اِنْطَلِقْ! <kbd data-code="Space">Space</kbd></button><button id="undo" data-key="Backspace">اِمْسَحُوا <kbd>Backspace</kbd></button><button id="clear">اِمْسَحُوا الْكُلَّ</button></div></div></div>`;
+    const place = () => { $('bot').style.transform = `translate(${s.c * 100}%,${s.r * 100}%)`; $('bot').firstChild.style.rotate = s.d * 90 + 'deg'; };
+    const list = now => $('prog').innerHTML = prog.map((c, i) => `<button data-i="${i}" class="${i === now ? 'now' : ''}" aria-label="اِحْذِفُوا ${CMD[c][1]}">${CMD[c][0]}</button>`).join('');
+    place();
+    $('keys').onclick = ev => { const b = ev.target.closest('button'); if (b && !busy && prog.length < 28) { prog.push(b.dataset.c); list(); sfx('click'); } };
+    $('prog').onclick = ev => { const b = ev.target.closest('button'); if (b && !busy) { prog.splice(b.dataset.i, 1); list(); } };
+    $('undo').onclick = () => { if (!busy) { prog.pop(); list(); } };
+    $('clear').onclick = () => { if (!busy) { prog = []; list(); } };
+    $('run').onclick = async () => {
+      if (busy || !prog.length) return; busy = true;
+      const bat = area.querySelector('.bat');
+      for (let i = 0; i < prog.length; i++) {
+        list(i); const to = move(maze, s, prog[i]);
+        if (!to) break;
+        s = to; place(); await wait(480);
+        if (bat && s.key && bat.firstChild) { bat.replaceChildren(); sfx('right'); }
+        if (maze[s.r][s.c] === 'G' && s.key) {
+          step(++n, 3); await wait(700);
+          return n === 3 ? win() : next();
+        }
+      }
+      miss($('grid')); await wait(700);   // the commands stay, so they can find the mistake
+      s = startOf(maze); place(); if (bat) bat.innerHTML = px('battery'); list(); busy = false;
+    };
+  }
+};
+who();
+</script>
+</body>
+</html>
