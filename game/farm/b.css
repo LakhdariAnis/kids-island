@@ -1,0 +1,27 @@
+/* Scene b of the farm. Every rule starts with .farm-b */
+.farm-b .b-float .px{animation:frames .5s steps(var(--n)) infinite,b-float 1.4s steps(6) infinite alternate}
+@keyframes b-float{to{transform:translateY(calc(-7*var(--p)))}}
+.farm-b .b-grow .px{animation:b-grow .9s steps(9)}
+@keyframes b-grow{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+/* the puzzle. --a: one art pixel, so that a picture can be half as big */
+.farm-b :is(#area,#how){--a:var(--p)}
+.farm-b .sliding .actor:not(.cloud){visibility:hidden}
+.farm-b .b-ground{background:#dcb878}
+.farm-b .b-goal{width:calc(18*var(--p));height:calc(18*var(--p));background:#7ccb4a}
+.farm-b :is(.b-walker,.b-half) .px{--p:calc(var(--a)/2);position:absolute;bottom:0;left:0;translate:-50%}
+.farm-b .b-bar .px{--p:calc(var(--a)/2);position:absolute;top:0;left:0;translate:-50%}
+.farm-b .b-left .px{scale:-1 1}
+.farm-b .b-walker .px{transition:rotate .15s steps(4)}
+.farm-b .b-down .px{rotate:-90deg}
+.farm-b .b-hop .px{animation:b-hop .3s steps(3) 2}
+@keyframes b-hop{50%{transform:translateY(calc(-6*var(--p)))}}
+.farm-b .b-touch{width:calc(20*var(--p));height:calc(20*var(--p));min-height:0;padding:0;background:none;box-shadow:none;z-index:15;pointer-events:auto}
+.farm-b .b-touch:active{translate:none}
+.farm-b .b-touch:hover{background:#ffffff66}
+.farm-b .b-touch.ask{animation:hop .8s steps(3) infinite;outline:calc(2*var(--p)) solid var(--fire)}
+.farm-b .b-lane{width:calc(150*var(--p));height:calc(18*var(--p));background:#2f8a3b;border-top:calc(2*var(--p)) solid #7ccb4a;box-sizing:border-box}
+.farm-b .b-lane.top{height:calc(10*var(--p));border-top:0;border-bottom:calc(4*var(--p)) solid #1d4d38}
+/* "I open the gate": the game shows the open gate of level 1, so here ours takes its place */
+.farm-b .b-open,.farm-b .actor .s-gateOpen{visibility:hidden}
+.farm-b:has(.actor .s-gateOpen) .b-open{visibility:visible}
+@media(prefers-reduced-motion:reduce){.farm-b .b-float .px,.farm-b .b-grow .px,.farm-b .b-hop .px,.farm-b .b-touch.ask{animation:none}}

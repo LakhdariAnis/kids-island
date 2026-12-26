@@ -30,7 +30,7 @@ h1{margin:0;font-size:calc(var(--u)*12);line-height:1.7;font-weight:800}
 .px{display:inline-block;flex:none;width:calc(var(--w)*var(--p));height:calc(var(--h)*var(--p));background-repeat:no-repeat;background-size:calc(var(--w)*var(--n)*var(--p)) 100%;image-rendering:pixelated;pointer-events:none}
 @keyframes frames{to{background-position-x:calc(var(--w)*var(--n)*var(--p)*-1)}}
 .idle{animation:frames 3.6s steps(8) infinite}
-.cheer{animation:frames .7s steps(2) infinite}
+.cheer,.laugh,.tears{animation:frames .7s steps(2) infinite}
 .step{animation:frames .5s steps(4) infinite}
 .bust,.face{animation:none;background-size:calc(40*var(--n)*var(--p)) calc(38*var(--p));background-position:calc(-7*var(--p)) calc(-4*var(--p))}
 .bust{width:calc(26*var(--p));height:calc(29*var(--p))}
@@ -61,8 +61,11 @@ h1{margin:0;font-size:calc(var(--u)*12);line-height:1.7;font-weight:800}
 .place{position:absolute;left:calc((var(--x) - 50)*var(--p));bottom:calc((170 - var(--y))*var(--p));width:calc(100*var(--p));display:grid;justify-items:center;color:inherit;text-decoration:none;pointer-events:none;outline:none;font-size:calc(var(--u)*5.5);font-weight:800;line-height:1.6;text-align:center}
 .place>*{pointer-events:auto;cursor:pointer}
 .place .tag{padding:calc(var(--u)*1.5) calc(var(--u)*4) var(--u)}
+.place .s-tied{position:absolute;left:50%;top:100%;translate:-50%}
 .place .n{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1.5);font-size:calc(var(--u)*5)}
 .place:hover .px:first-child,.place.near .px:first-child,.place:focus-visible .px:first-child{translate:0 calc(-2*var(--p))}
+/* the picture went up: the gap under it still belongs to the place, or a click there does nothing */
+.place:hover .px:first-child::after{content:'';position:absolute;inset:100% 0 calc(-2*var(--p))}
 .place:hover .tag,.place.near .tag,.place:focus-visible .tag{background:var(--sun)}
 .place .bubbles{position:absolute;left:calc(28*var(--p));top:calc(-19*var(--p));animation:hop 3s steps(3) infinite}
 @keyframes hop{50%{translate:0 calc(-3*var(--p))}}
@@ -70,7 +73,7 @@ h1{margin:0;font-size:calc(var(--u)*12);line-height:1.7;font-weight:800}
 .new{animation:jump .6s steps(4) 5}
 .walk{animation:walk 9s steps(6) infinite}.walk+.walk{animation-direction:reverse}
 @keyframes walk{0%,30%,100%{translate:0}50%,80%{translate:calc(6*var(--p))}}
-#top{position:absolute;inset:calc(var(--u)*3) calc(var(--u)*4) auto 303px;display:flex;align-items:flex-start;gap:calc(var(--u)*5);pointer-events:none}
+#top{position:absolute;inset:calc(var(--u)*3) calc(var(--u)*4) auto calc(var(--u)*4);display:flex;align-items:flex-start;gap:calc(var(--u)*5);pointer-events:none}
 #top>*{pointer-events:auto;height:calc(var(--u)*20);min-height:0}
 #me{display:flex;align-items:center;gap:calc(var(--u)*2);font-size:calc(var(--u)*7);padding:0 calc(var(--u)*4) 0 calc(var(--u)*2);padding-inline:calc(var(--u)*1) calc(var(--u)*4);max-width:calc(var(--u)*80)}
 #me b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.7}
@@ -124,7 +127,8 @@ kbd.ask{animation:ask 1s steps(2) infinite}
 #who .full{position:absolute;left:calc(var(--u)*4);bottom:calc(var(--u)*4);width:calc(var(--u)*20);height:calc(var(--u)*20);padding:0;--p:var(--u)}
 
 #play{--p:3px;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 150px}
-#bar{display:flex;align-items:center;gap:20px;grid-column:1/-1;padding:0 24px 0 303px;min-height:93px;background:var(--stone);border-bottom:3px solid var(--ink);z-index:3;position:relative}
+#play.film{grid-template:minmax(0,1fr)/minmax(0,1fr)}#play:is(.trail,.farmmap){grid-template-columns:minmax(0,1fr)}.film>#bar,.film>#side,.trail>#side,.farmmap>#side{display:none}
+#bar{display:flex;align-items:center;gap:20px;grid-column:1/-1;padding:0 24px;min-height:93px;background:var(--stone);border-bottom:3px solid var(--ink);z-index:3;position:relative}
 #bar .bust{align-self:flex-end;margin-top:3px}
 #bar p{margin:0;font-size:28px;font-weight:800;line-height:1.65}
 #bar button{flex:none}
@@ -146,23 +150,23 @@ kbd.ask{animation:ask 1s steps(2) infinite}
 #fall.home{background:linear-gradient(90deg,var(--sun) var(--fill),#fff 0)}
 #fall.wet{animation:hop 2s steps(3) infinite}
 /* the keyboard and the hands: a box of 300x110 art pixels in the water, the middle of F and J is the middle of the screen */
-#deck{position:absolute;left:calc(50% - 141*var(--p));bottom:0;width:calc(300*var(--p));height:calc(110*var(--p))}
-#deck>*{position:absolute;left:calc(var(--x)*var(--p));top:calc(var(--y)*var(--p))}
-#deck kbd{width:calc(var(--w)*var(--p));height:calc(17*var(--p));min-width:0;padding:var(--p) 0 0;place-items:start center;font-size:calc(8*var(--p));background:var(--f)}
+.deck{position:absolute;left:calc(50% - 141*var(--p));bottom:0;width:calc(300*var(--p));height:calc(110*var(--p))}
+.deck>*{position:absolute;left:calc(var(--x)*var(--p));top:calc(var(--y)*var(--p))}
+.deck kbd{width:calc(var(--w)*var(--p));height:calc(17*var(--p));min-width:0;padding:var(--p) 0 0;place-items:start center;font-size:calc(8*var(--p));background:var(--f)}
 /* a letter stands beside the finger that lies over it */
-#deck .aside{justify-items:end;padding-right:var(--p)}
-#deck .wide{font-size:calc(6*var(--p));padding-top:calc(5*var(--p));justify-items:center}
-#deck kbd.bump::after{content:"";position:absolute;bottom:calc(2*var(--p));width:calc(8*var(--p));height:calc(2*var(--p));background:var(--ink);z-index:2}
-#deck kbd.ask{animation:press .8s steps(2) infinite;outline:var(--p) solid #fff;outline-offset:var(--p)}
+.deck .aside{justify-items:end;padding-right:var(--p)}
+.deck .wide{font-size:calc(6*var(--p));padding-top:calc(5*var(--p));justify-items:center}
+.deck kbd.bump::after{content:"";position:absolute;bottom:calc(2*var(--p));width:calc(8*var(--p));height:calc(2*var(--p));background:var(--ink);z-index:2}
+.deck kbd.ask{animation:press .8s steps(2) infinite;outline:var(--p) solid #fff;outline-offset:var(--p)}
 @keyframes press{50%{background:#fff}}
-#hands{left:0;top:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+.deck canvas{left:0;top:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
 /* the lamps of the two towers, on the picture of shore() */
 .lamp{position:absolute;bottom:calc(141*var(--p));width:calc(10*var(--p));height:calc(4*var(--p));background:linear-gradient(0deg,var(--sun) var(--fill),var(--dark) 0)}
 .lamp.lit{background:#fff;box-shadow:0 0 0 var(--p) var(--sun),0 0 0 calc(5*var(--p)) #ffd43366,0 0 0 calc(10*var(--p)) #ffd43333}
 #dim{position:absolute;inset:0;background:var(--ink);opacity:0;transition:opacity .6s steps(4)}
 .night #dim{opacity:.72}
-.night #deck kbd{background:#262336;color:transparent;animation:none;outline:0;box-shadow:none}
-.night #deck kbd::after{display:none}
+.night .deck kbd{background:#262336;color:transparent;animation:none;outline:0;box-shadow:none}
+.night .deck kbd::after{display:none}
 .magic{display:inline-flex;align-items:center;gap:12px;padding:3px 15px;font:800 22px/1.8 Baloo,"Noto Kufi Arabic",sans-serif;direction:rtl}
 #area .magic{position:absolute;right:15px;bottom:15px}
 #chosen{display:flex;align-items:center;gap:calc(var(--u)*8)}
@@ -205,51 +209,236 @@ kbd.ask{animation:ask 1s steps(2) infinite}
 #robot .row{gap:15px}
 #robot .row button{display:flex;align-items:center;gap:15px;padding-inline:20px}
 #prog .now{background:var(--sun)}
-/* the clock: the same place and size on the island, in every game and on every screen in between */
-.clock{--p:3px;position:absolute;left:18px;top:9px;z-index:4;width:264px;height:72px;display:flex;align-items:center;gap:9px;padding:0 9px;direction:ltr;background:#fff}
-.clock b{flex:1;text-align:center;font:400 24px/1 Pixel}
-.clock .face{align-self:flex-end}
-.clock.soon{background:var(--fire)}.clock.over{background:#ff8a7a}
-.candle{display:grid;align-content:end;justify-items:center;width:30px;height:69px}
-.candle::after{content:"";box-sizing:border-box;width:30px;height:9px;background:#9a6236;border:3px solid var(--ink)}
-.candle u{width:18px;height:calc(var(--wax)*3px);background:#f7e6c4;border:solid var(--ink);border-width:0 3px;box-shadow:inset -3px 0 var(--sand),0 -3px var(--ink)}
-.candle .px{margin-bottom:3px;animation:frames .6s steps(2) infinite}
-.over .candle u,.over .candle .px{display:none}
-.note{display:none}
-.noted .note{display:block;position:absolute;left:calc(100% + 15px);top:9px;margin:0;padding:3px 18px;font:800 22px/1.8 Baloo,"Noto Kufi Arabic",sans-serif;white-space:nowrap;direction:rtl;background:var(--sun);--e:3px}
-.noted #map .note{left:0;top:calc(100% + 15px)}
-.noted #bar .clock .note,.noted #task,.noted #helper{display:none}
-.noted #bar>.note{position:static;white-space:normal;font-size:28px;line-height:1.65}
-.temple:has(>.clock)::before,.temple:has(>.clock)::after{top:calc(var(--u)*25)}
+/* our land: --x, --y in art pixels of this screen, --heat 0 to 1 */
+.thing{position:absolute;left:calc(var(--x)*var(--p));top:calc(var(--y)*var(--p));line-height:0;pointer-events:none}
+.frost{position:absolute;inset:0;background:#1c2c5e;opacity:calc(.5 - var(--heat)*.5);transition:opacity .6s steps(4);z-index:2;pointer-events:none}
+.glow{position:absolute;left:50%;bottom:calc(20*var(--p));width:calc(210*var(--p));height:calc(130*var(--p));translate:-50% 50%;opacity:var(--heat);background:radial-gradient(closest-side,#ffd43366 45%,#f0921a55 0 72%,#f0921a2b 0 100%,#0000 0);transition:opacity .6s steps(4);z-index:1;pointer-events:none}
+.flake{position:absolute;top:calc(var(--p)*-3);width:calc(var(--p)*2);height:calc(var(--p)*2);background:#fff;animation:fall 7s linear infinite;z-index:2;pointer-events:none}
+@keyframes fall{to{translate:calc(var(--p)*-14) calc(var(--p)*170)}}
+.burn{animation:frames .5s steps(var(--n)) infinite}
+.flame .px,.actor .px{position:absolute;bottom:0;translate:-50%}
+.flame.press::after{content:"";position:absolute;left:calc(-32*var(--p));bottom:calc(-10*var(--p));width:calc(64*var(--p));height:calc(64*var(--p));pointer-events:auto;cursor:pointer}
+.child .idle{animation:frames 3.6s steps(8) infinite,shiver .3s steps(2) infinite}
+@keyframes shiver{50%{translate:var(--p)}}
+.ghost{opacity:.55;filter:brightness(3) grayscale(1);animation:hop .8s steps(3) infinite;pointer-events:none}
+/* the ice puzzle: 40x40 half pixels for one cell */
+.icy{position:absolute;left:0;right:0;bottom:0;height:calc(48*var(--p));background-size:auto 100%;transition:clip-path .9s steps(14);z-index:0;pointer-events:none}
+.icy.off{clip-path:inset(0 0 0 100%)}
+.sliding :is(.sign,.child){visibility:hidden}
+.rink{position:absolute;width:calc(344*var(--p));height:calc(264*var(--p));background-size:100% 100%;z-index:6;cursor:pointer;touch-action:none}
+.rink .look .px,.legs .px,.stock .px{animation:hop .8s steps(3) infinite}
+.rink .look .s-mouse{position:absolute;left:calc(26*var(--p));top:calc(22*var(--p))}
+.legs .px{animation:frames .3s steps(2) infinite}
+.legs{pointer-events:auto;cursor:pointer}
+.rink .aim{opacity:.6}
+.keypad kbd{position:absolute;width:calc(16*var(--p));min-width:0;height:calc(16*var(--p));padding:0;font-size:calc(9*var(--p))}
+.keypad kbd:last-child{width:calc(52*var(--p));font-size:calc(5.5*var(--p))}
+.keypad .hit{background:#c4e9fb}.keypad .ask{background:var(--sun);animation:hop .8s steps(3) infinite}
+/* the house puzzle: 15x15 art pixels for one cell */
+.house{position:absolute;width:calc(120*var(--p));height:calc(120*var(--p));background:#c4e9fbcc;outline:var(--p) solid var(--ink);z-index:6}
+.house i,.piece i{position:absolute;left:calc(var(--x)*var(--c));bottom:calc(var(--y)*var(--c));width:var(--c);height:var(--c)}
+.house{--c:calc(15*var(--p))}
+.house .shade{background:#262336;opacity:.4;box-shadow:inset 0 0 0 var(--p) #c4e9fb}
+.house .door{background:#9a6236;box-shadow:inset 0 0 0 var(--p) #4a2c17}
+.house .brick,.piece .brick{background:var(--f);box-shadow:inset 0 0 0 var(--p) var(--ink),inset 0 calc(3*var(--p)) #fff6}
+.house .aim{border:calc(2*var(--p)) dashed var(--ink);box-sizing:border-box;background:#ffd43399;animation:hop .8s steps(3) infinite}
+.house .blown{transition:translate 1s steps(10),rotate 1s steps(10);translate:calc(-150*var(--p)) calc(-90*var(--p));rotate:200deg}
+.piece{position:absolute;width:calc(32*var(--p));height:calc(32*var(--p));min-height:0;padding:0;z-index:7;pointer-events:auto;--c:calc(7*var(--p))}
+.piece span{position:absolute;left:50%;top:50%;width:calc(var(--w)*var(--c));height:calc(var(--h)*var(--c));translate:-50% -50%}
+.piece.on{background:var(--sun)}.piece.ask{animation:hop .8s steps(3) infinite;outline:calc(2*var(--p)) solid var(--fire)}
+.keypad.four kbd:last-child{width:calc(16*var(--p));font-size:calc(9*var(--p))}
+.sliding .homepic{visibility:hidden}
+/* the wind puzzle */
+.keypad.two kbd:first-child{width:calc(24*var(--p))}
+.keypad .no{background:#ff8a7a}
+.load{width:calc(34*var(--p));height:calc(30*var(--p));min-height:0;padding:0;z-index:7;pointer-events:auto;display:grid;place-items:center;transition:left .3s steps(6),top .3s steps(6)}
+.load:hover{background:#fff3b0}.load .s-tie{position:absolute;inset:0}
+.load.fly{transition:left .8s steps(16),top .8s steps(16);background:none;box-shadow:none;z-index:9}
+.ask:is(.load,.coil){animation:hop .8s steps(3) infinite;outline:calc(2*var(--p)) solid var(--fire)}
+.coil{width:calc(24*var(--p));height:calc(22*var(--p));min-height:0;padding:0;z-index:7;pointer-events:auto;display:grid;place-items:center;transition:left .5s steps(10),top .5s steps(10)}
+.coil.on{background:var(--sun)}
+.windy.rope .load{cursor:grab;outline:var(--p) dashed var(--sun)}
+.beam{width:calc(120*var(--p));height:calc(4*var(--p));background:#9a6236;outline:var(--p) solid var(--ink);z-index:6;rotate:var(--tilt,0deg);transition:rotate .3s steps(4)}
+.prop{width:calc(8*var(--p));height:calc(14*var(--p));background:#5a3420;outline:var(--p) solid var(--ink);z-index:5}
+.gaze{width:calc(232*var(--p));height:calc(42*var(--p));background:#ffd43366;clip-path:polygon(0 0,100% 30%,100% 40%,0 100%);z-index:2;display:none}
+.gaze.on{display:block}
+.word-tag.alarm .tag{padding:0 calc(4*var(--p));font:400 calc(14*var(--p))/1.2 Pixel;background:var(--sun)}
+.streak{position:absolute;width:calc(30*var(--p));height:calc(2*var(--p));background:#fff;z-index:8;animation:streak .5s linear infinite;pointer-events:none}
+@keyframes streak{from{translate:calc(330*var(--p))}to{translate:calc(-60*var(--p))}}
+/* the pipe puzzle: 26x26 art pixels for one cell */
+.pipe{width:calc(26*var(--p));height:calc(26*var(--p));min-height:0;padding:0;border-radius:0;z-index:6;pointer-events:auto;background:#d29a5a;box-shadow:inset 0 0 0 var(--p) #9a6236}
+.pipe svg{display:block;width:100%;height:100%;rotate:calc(var(--r)*90deg);transition:rotate .2s steps(3);fill:none;stroke-linecap:square}
+.pipe .water{stroke:#dde2e8}.pipe.wet .water{stroke:#2f6fdc}.pipe.wet.warm .water{stroke:#f0921a}
+.pipe.fixed{background:#a5aeba;box-shadow:inset 0 0 0 var(--p) var(--ink)}
+.pipe.shut::before{content:"";position:absolute;left:calc(2*var(--p));right:calc(2*var(--p));top:calc(10*var(--p));height:calc(6*var(--p));background:#5a3420;outline:var(--p) solid var(--ink);z-index:1}
+.pipe.ice::after{content:"❄";position:absolute;inset:0;display:grid;place-items:center;background:#c4e9fb77;color:var(--ink);font-size:calc(15*var(--p));line-height:1}
+.pipe kbd{position:absolute;left:0;top:0;min-width:0;width:calc(10*var(--p));height:calc(10*var(--p));padding:0;font-size:calc(7*var(--p));z-index:2}
+.end{width:calc(18*var(--p));height:calc(26*var(--p));display:grid;place-items:center;font-size:calc(13*var(--p));line-height:1;z-index:6}
+.tapper{width:calc(30*var(--p));height:calc(30*var(--p));min-height:0;padding:0;z-index:7;pointer-events:auto;font-size:calc(20*var(--p));line-height:1}
+.tapper.ready{background:var(--sun)}
+.ask:is(.pipe,.tapper){z-index:8;animation:hop .8s steps(3) infinite;outline:calc(2*var(--p)) solid var(--fire)}
+.drop{font-size:calc(22*var(--p));line-height:1;z-index:9;translate:-50% -50%}
+.sign>span .px{zoom:.7}.meet .px{zoom:1.3}.choose span .px{zoom:.8}
+.tap{pointer-events:auto;cursor:pointer}.tap .s-mouse{animation:hop .8s steps(3) infinite}
+.flint{display:flex;gap:calc((6 - var(--rub,0))*var(--p))}
+.spark{width:calc(2*var(--p));height:calc(2*var(--p));background:var(--sun);rotate:var(--a);animation:spark .5s steps(6) forwards;pointer-events:none}
+@keyframes spark{to{transform:translateX(calc(24*var(--p)));background:var(--fire)}}
+.sign{width:max-content;position:absolute;left:50%;top:calc(5*var(--p));translate:-50%;display:grid;grid-template-columns:repeat(4,auto);align-items:center;justify-items:center;gap:0 calc(5*var(--p));padding:calc(3*var(--p)) calc(6*var(--p)) 0;z-index:8}
+.sign>span{font-size:calc(30*var(--p));line-height:1.2;grid-row:1/3}
+.sign>div{display:flex;flex-wrap:wrap;gap:calc(3*var(--p));width:min-content;min-width:max-content}
+.sign kbd{width:calc(15*var(--p));min-width:0;height:calc(17*var(--p));padding:0;font-size:calc(12*var(--p));color:var(--ink)}
+.sign kbd:not(.on){color:#8d8a9e}.sign kbd.cur{background:#fff3b0;outline:var(--p) solid var(--fire)}
+/* a new word: the big card, then its picture out of 3 */
+.alive,.choose .yes span{animation:hop .5s steps(3) infinite}
+.meet,.choose{width:max-content;position:absolute;left:50%;top:calc(5*var(--p));translate:-50%;z-index:8;direction:ltr}
+.meet{display:grid;grid-template-columns:auto auto;align-items:center;justify-items:center;gap:0 calc(10*var(--p));padding:calc(4*var(--p)) calc(12*var(--p))}
+.meet span,.sign>span,.choose>button span{display:grid;place-items:center;min-height:1.2em;padding-bottom:.14em}
+.meet span{grid-row:1/3;font-size:calc(52*var(--p));line-height:1.2}
+.meet p,.choose p{margin:0;font:400 calc(24*var(--p))/1.2 Pixel}
+.meet .ar{font-size:calc(20*var(--p));line-height:1.6}
+.choose{display:grid;grid-template-columns:repeat(3,auto);gap:calc(6*var(--p)) calc(10*var(--p))}
+.choose>.box{grid-column:1/-1;justify-self:center;display:flex;align-items:center;gap:calc(8*var(--p));padding:calc(3*var(--p)) calc(6*var(--p))}
+.choose p{font-size:calc(18*var(--p))}
+.choose>.box button{width:calc(28*var(--p));height:calc(28*var(--p))}
+.choose button{position:relative;min-height:0;padding:0;display:grid;place-items:center;background:#fff}
+.choose>.box button{background:#c4e9fb}
+.choose>button{width:calc(56*var(--p));height:calc(52*var(--p));font-size:calc(34*var(--p));line-height:1.2}
+.choose .yes{background:#c5efb8}
+/* say it to the parrot: the word, the big parrot, and the microphone only while it is on */
+.echo{width:max-content;position:absolute;left:50%;top:calc(5*var(--p));translate:-50%;z-index:8;direction:ltr;display:grid;grid-template-columns:auto auto calc(30*var(--p));align-items:center;justify-items:center;gap:0 calc(6*var(--p));padding:calc(4*var(--p)) calc(8*var(--p))}
+.echo>span{font-size:calc(30*var(--p));line-height:1.2;min-height:1.2em;padding-bottom:.14em;display:grid;place-items:center}
+.echo p{margin:0;grid-area:2/1;font:400 calc(18*var(--p))/1.2 Pixel}
+.echo .bird{grid-area:1/2/3/3}.bird .s-parrot-talk{background-position-x:calc(var(--f,0)*var(--w)*var(--p)*-1)}.shout{animation:shout .16s steps(2) infinite}@keyframes shout{50%{translate:calc(-1*var(--p)) calc(-2*var(--p))}}
+.echo .ear{grid-area:1/3/3/4;display:grid;place-items:center;width:calc(28*var(--p));height:calc(28*var(--p));background:#ffc9bf;border-radius:50%;outline:calc(var(--p)*(1 + var(--loud,0)*3)) solid var(--fire)}
+.echo .ear[hidden]{display:none}.echo .ear .px{zoom:1.3}
+.shrug{animation:hop .6s steps(3) 2}
+.choose .ar{position:absolute;left:50%;top:calc(100% - 8*var(--p));translate:-50%;font-size:calc(12*var(--p));line-height:1.6;padding:0 calc(5*var(--p));white-space:nowrap;z-index:1}
+.silly0 span{animation:tumble .4s steps(4) 3}
+.silly1 span{animation:swell 1.2s steps(8)}@keyframes swell{70%{scale:2.4}76%,88%{scale:.2}}
+.silly2 span{animation:flop 1.2s steps(8)}@keyframes flop{25%,75%{rotate:180deg;translate:0 calc(6*var(--p))}50%{rotate:160deg;translate:0 calc(-10*var(--p))}}
+/* the sentence of a scene: the words in slots with the Arabic under them, and the cards */
+.say{width:max-content;position:absolute;left:50%;top:calc(4*var(--p));translate:-50%;direction:ltr;display:grid;grid-template-columns:auto auto auto;align-items:center;justify-items:center;gap:calc(2*var(--p)) calc(6*var(--p));padding:calc(3*var(--p)) calc(6*var(--p)) calc(2*var(--p));z-index:9;pointer-events:auto}
+.say p{margin:0;display:flex;align-items:end;gap:calc(3*var(--p));font:400 calc(12*var(--p))/1 Pixel}
+.say kbd{min-width:calc(20*var(--p));height:calc(17*var(--p));padding:0 calc(4*var(--p));font-size:calc(12*var(--p));color:var(--ink)}
+.say kbd.cur{background:#fff3b0;outline:var(--p) solid var(--fire)}
+.say p i{font-style:normal}
+.say .ar{grid-column:1/-1;font:800 calc(9*var(--p))/1.7 Baloo,"Noto Kufi Arabic",sans-serif}
+.saycards{width:max-content;position:absolute;left:50%;top:calc(62*var(--p));translate:-50%;display:flex;gap:calc(9*var(--p));direction:ltr;z-index:10}
+.saycards button{min-width:calc(30*var(--p));min-height:calc(22*var(--p));padding:0 calc(6*var(--p));font:400 calc(12*var(--p))/1 Pixel}
+.saycards button:disabled{visibility:hidden}
+.saycards .ask{background:var(--sun);outline:calc(2*var(--p)) solid var(--fire);animation:hop .8s steps(3) infinite}
+.helps{position:absolute;left:calc(5*var(--p));top:calc(50*var(--p));line-height:0}
+/* the last door, and the stones of the secret */
+.onlock{width:0}.lock{position:absolute;translate:-50%;display:grid;justify-items:center;gap:var(--p);--p:inherit}
+.lock .s-lock{zoom:2}
+.lights span{position:absolute;translate:-50%;display:flex;width:max-content;zoom:.5}
+.torch{position:absolute;left:calc(6*var(--p));top:calc(76*var(--p));display:flex;align-items:center;gap:calc(3*var(--p));min-width:calc(34*var(--p));justify-content:center;padding:calc(3*var(--p));z-index:9}
+.torch:disabled{background:var(--stone)}
+.stones{display:flex;gap:calc(2*var(--p));direction:ltr;line-height:0}
+.stones>span,.found .stones>span{display:grid;place-items:center}.stones>span>*{grid-area:1/1}
+#found>span{zoom:.6}
+.stones b{font:400 calc(9*var(--p))/1 Pixel;color:var(--ink);z-index:1}
+.foundrow{position:absolute;left:50%;top:calc(32*var(--p));translate:-50%;padding:calc(3*var(--p));z-index:9}
+.foundrow>span{zoom:1.5}
+.foundrow.corner{left:auto;right:calc(5*var(--p));top:calc(5*var(--p));translate:none}.corner>span{zoom:1}
+.wish{translate:-50% -100%;padding:calc(2*var(--p));animation:hop 1.2s steps(3) infinite}
+
+/* the story. An actor stands with the middle of the feet on --x, --y. */
+.dusk{position:absolute;inset:0;background:0 100%/100% 100%;opacity:0;transition:opacity 1s steps(5);pointer-events:none}
+.warm .dusk{opacity:1}.warm .child .idle{animation:frames 3.6s steps(8) infinite}
+.tumble .px{animation:tumble .4s steps(4) infinite}@keyframes tumble{to{rotate:-360deg}}
+.over .px{rotate:180deg}
+.zoom .px{animation:zoom .6s steps(6) forwards}@keyframes zoom{to{scale:9}}
+.word-tag .tag{display:block;padding:var(--p) calc(3*var(--p)) 0;font:400 calc(8*var(--p))/1.2 Pixel;white-space:nowrap}
+.word-tag{transform:translate(-50%,-100%)}.word-tag .tag{animation:hop 1.6s steps(3) infinite}
+.caption,.bubble{font:800 calc(9*var(--p))/1.8 Baloo,"Noto Kufi Arabic",sans-serif;direction:rtl;white-space:nowrap;padding:0 calc(6*var(--p))}
+.caption{position:absolute;left:50%;top:calc(6*var(--p));translate:-50%;z-index:9}
+.bubble{transform:translate(-50%,-100%);display:flex;align-items:center;gap:calc(4*var(--p))}
+.bubble kbd{--e:var(--p);font-size:calc(8*var(--p));height:calc(11*var(--p));padding:0 calc(3*var(--p));margin-block:calc(3*var(--p))}
+.bubble::after{content:"";position:absolute;right:calc(12*var(--p));top:calc(100% + var(--p));width:calc(4*var(--p));height:calc(5*var(--p));background:var(--ink)}
+/* time stops: everything loses its colour and hangs in the air, only the masked man (in front of .hush) goes on */
+.hush{position:absolute;inset:0;z-index:7;backdrop-filter:grayscale(1) brightness(.8);pointer-events:none}
+.stop .flake,.stop .child .px,.stop .cloud .px{animation-play-state:paused!important}
+.skip,.replay{position:absolute;left:calc(5*var(--p));top:calc(5*var(--p));gap:calc(3*var(--p));display:flex;align-items:center;min-height:0;padding:calc(2*var(--p)) calc(3*var(--p));z-index:10}
+.spot{transform:translate(-50%,-100%);background:none;box-shadow:none;min-height:0;padding:0;pointer-events:auto}
+.spot:disabled{pointer-events:none}.spot:disabled .px{filter:brightness(.28)}
+.spot .tag{white-space:nowrap;position:absolute;left:50%;top:calc(100% + 2*var(--p));translate:-50%;font:800 calc(7*var(--p))/1.8 Baloo,"Noto Kufi Arabic",sans-serif;direction:rtl;padding:0 calc(4*var(--p))}
+.spot.next .tag{background:var(--sun)}
+.spot .go-here{position:absolute;left:50%;bottom:calc(100% + 2*var(--p));margin-left:calc(var(--w)*var(--p)/-2);animation:hop .8s steps(3) infinite}
+/* the farm: warm and light, and the button that goes from one map to the other */
+.farm :is(.frost,.glow){display:none}
+.onward{position:absolute;top:calc(5*var(--p));gap:calc(3*var(--p));display:flex;align-items:center;min-height:0;padding:calc(2*var(--p)) calc(3*var(--p));z-index:10}
+.trail .onward{left:calc(48*var(--p));background:var(--sun)}.farmmap .onward{left:calc(5*var(--p))}
+.onward .fresh{position:absolute;left:0;bottom:0;font-size:calc(6*var(--p));line-height:1.7}
+/* a new letter: the capital jumps, turns and lands as the small one */
+.sign kbd b{grid-area:1/1;font-weight:inherit;animation:land .9s steps(1)}
+.sign kbd b:first-child{opacity:0;animation-name:leap}
+@keyframes leap{0%{opacity:1}12%{opacity:1;translate:0 calc(-5*var(--p));rotate:45deg}24%{opacity:1;translate:0 calc(-8*var(--p));rotate:90deg}36%{opacity:1;translate:0 calc(-9*var(--p));rotate:135deg}48%,to{opacity:0}}
+@keyframes land{0%{opacity:0}48%{opacity:1;translate:0 calc(-9*var(--p));rotate:180deg}60%{opacity:1;translate:0 calc(-8*var(--p));rotate:225deg}72%{opacity:1;translate:0 calc(-5*var(--p));rotate:270deg}84%{opacity:1;translate:0 calc(-2*var(--p));rotate:315deg}92%,to{opacity:1;translate:0 var(--p);rotate:360deg}}
+.sign button{grid-row:1/3;width:calc(28*var(--p));height:calc(28*var(--p));min-height:0;padding:0;display:grid;place-items:center;background:#c4e9fb}
+.sign .ar{grid-area:2/2;font-size:calc(15*var(--p));line-height:1.5;color:var(--ink)}
+.crew{width:100%;display:grid;justify-items:center;padding:6px 0 9px;line-height:1.5;font-size:20px}
+.crew.on{background:var(--sun)}
+.fresh{background:var(--sun);padding:0 calc(var(--u)*2)}
 /* the helper: the other hero, at the left side, with a task for the child who waits */
-#helper{--p:3px;position:absolute;left:18px;top:102px;width:273px;display:flex;align-items:center;gap:12px;padding:6px 12px;font-size:20px;line-height:1.7;font-weight:800;pointer-events:none}
+#helper{--p:3px;position:absolute;left:18px;top:calc(var(--u)*26);width:273px;display:flex;align-items:center;gap:12px;padding:6px 12px;font-size:20px;line-height:1.7;font-weight:800;pointer-events:none}
 #side{--p:3px;display:grid;align-content:end;justify-items:center;gap:15px;padding:0 9px 12px;background:var(--stone);border-right:3px solid var(--ink);overflow:hidden}
 #side p{margin:0;width:100%;padding:6px 3px;text-align:center;font-size:19px;line-height:1.7;font-weight:800;position:relative}
 #side p::after{content:"";position:absolute;left:calc(50% - 6px);top:calc(100% + 3px);width:12px;height:6px;background:var(--ink)}
 
-/* the change of player */
-#swap{outline:none}
-#swap[open]{gap:calc(var(--u)*3)}
-#swap p,#swap h1{margin:0;color:#fff;font-size:calc(var(--u)*8);line-height:1.6;font-weight:800}
-#swap h1{font-size:calc(var(--u)*14);color:var(--sun)}
-#did{display:flex;align-items:center;gap:calc(var(--u)*4);min-height:calc(var(--u)*15)}
-#did .px{--p:var(--u)}#did .s-gem{--p:calc(var(--u)*2)}
-#stage{position:relative;width:calc(var(--u)*330);height:calc(var(--u)*76);direction:ltr}
-#stage>*{position:absolute;top:0;left:calc(var(--at)*var(--u));transition:left 1.2s steps(16)}
-#stage>:nth-child(3){top:calc(var(--u)*49);transition-duration:var(--slow,1.2s)}
-#stage>i{top:calc(var(--u)*2);--p:var(--u);visibility:hidden}#stage.five>i{visibility:visible}
-#swap:not(.ready) :is(h1,#begin){visibility:hidden}
-#begin{display:grid;justify-items:center;gap:calc(var(--u)*3)}
-#begin p{font-size:calc(var(--u)*6.5)}
-#begin>div{display:flex;align-items:center;gap:calc(var(--u)*5);direction:ltr}
-#begin kbd{height:calc(var(--u)*17);min-width:calc(var(--u)*17);position:relative}
-#begin kbd::after{content:"";position:absolute;bottom:calc(var(--u)*2);width:calc(var(--u)*6);height:var(--u);background:var(--ink)}
-#begin .bar{width:calc(var(--u)*50);height:calc(var(--u)*8);border-width:var(--u)}
-#begin .bar i{transition:none}
-#begin button{direction:rtl;margin-left:calc(var(--u)*12)}
+/* how to play, over the game area: the stage of 150x76 art pixels, who does what, one line, one big button */
+#how{grid-area:2/1;position:absolute;inset:0;z-index:12;display:grid;place-content:center;justify-items:center;gap:calc(5*var(--p));background:#1b1426e0}
+#askhow{min-width:56px;padding:0;font-size:32px;background:var(--sun)}#askhow:disabled{background:var(--stone)}
+#how .demo{display:flex;gap:calc(6*var(--p));direction:ltr}
+.stage{position:relative;overflow:hidden;width:calc(150*var(--p));height:calc(76*var(--p));outline:var(--p) solid var(--ink);box-shadow:0 0 0 calc(2*var(--p)) #fff;image-rendering:pixelated}
+.hands-on{display:grid;gap:calc(4*var(--p));width:calc(82*var(--p));align-content:stretch}
+.hands-on .box{display:grid;grid-template-columns:calc(26*var(--p)) 1fr;align-items:center;justify-items:center;gap:calc(2*var(--p));padding:0 calc(3*var(--p));background:var(--stone)}
+.hands-on .on{background:#fff}.hands-on .box:not(.on){opacity:.6}
+.hands-on kbd,.how-fall,.how-slot,.how-word{font-family:Pixel}
+.hands-on kbd{--e:var(--p);min-width:calc(14*var(--p));height:calc(14*var(--p));padding:0 calc(2*var(--p));font-size:calc(9*var(--p))}
+.hands-on kbd:nth-last-child(n+3):first-child,.hands-on kbd:nth-last-child(n+3):first-child~kbd{min-width:0;width:calc(14*var(--p));padding:0}
+.hands-on [data-k=Space]{min-width:calc(42*var(--p))}.hands-on [data-k^=Shift]{font-size:calc(6*var(--p))}
+.hands-on .hit{background:var(--sun);translate:0 var(--e)}
+.keyrow{display:flex;gap:calc(2*var(--p));direction:ltr}
+.cross{display:grid;grid-template-columns:repeat(3,auto);gap:calc(2*var(--p))}.cross kbd:first-child{grid-column:1/-1;justify-self:center}
+.mice{display:grid;--u2:calc(2*var(--p))}.mice .px{grid-area:1/1;width:calc(14*var(--u2));height:calc(14*var(--u2));background-size:100% 100%}
+.mice .s-mouseLeft{opacity:0}.mice.hit .s-mouseLeft{opacity:1}.mice.hit{translate:0 var(--p)}
+#how>p{margin:0;padding:calc(1*var(--p)) calc(8*var(--p)) 0;font-size:calc(9*var(--p));font-weight:800;line-height:1.8;min-width:calc(150*var(--p));text-align:center}
+#how .row{align-items:center;gap:calc(8*var(--p));position:relative}
+#how .main{font-size:calc(9*var(--p));min-height:calc(20*var(--p));min-width:calc(90*var(--p))}
+#howskip{display:flex;min-height:calc(18*var(--p));align-items:center;padding:0 calc(4*var(--p));position:absolute;inset-inline-start:calc(100% + 8*var(--p))}
+.dots{display:flex;gap:calc(3*var(--p));position:absolute;inset-inline-end:calc(100% + 8*var(--p))}.dots i{width:calc(5*var(--p));height:calc(5*var(--p));background:var(--dark);outline:var(--p) solid #fff}.dots .on{background:var(--sun)}
+.stage .half{--p:calc(var(--u1)/2);position:absolute;left:0;bottom:0}
+.stage .pointer .px{transition:translate .1s}.stage .pointer.hit .px{translate:0 calc(2*var(--p))}.stage .pointer.hit::before{content:"";position:absolute;left:calc(-6*var(--p));top:calc(-6*var(--p));width:calc(12*var(--p));height:calc(12*var(--p));border:var(--p) solid var(--fire);background:#ffd43388}
+.stage .deck{--p:calc(var(--u1)/2);left:0;top:0}
+.how-fall{padding:var(--p) calc(5*var(--p)) 0;background:#fff;font-size:calc(14*var(--p));line-height:1.1;translate:-50%;white-space:pre}.how-fall s{text-decoration:none;color:var(--stone)}
+.how-card,.how-tray,.how-cell,.how-load,.how-tap{display:grid;place-items:center;background:#fff;outline:var(--p) solid var(--ink)}
+.how-card{width:calc(42*var(--p));height:calc(40*var(--p));font-size:calc(26*var(--p));line-height:1.2}.how-card.seen{background:var(--sun)}.how-card.yes{background:#c5efb8}
+.how-word,.how-slot{background:#fff;outline:var(--p) solid var(--ink);font-size:calc(11*var(--p));line-height:1.3;padding:var(--p) calc(4*var(--p)) 0}
+.how-slot{width:calc(24*var(--p));height:calc(26*var(--p));padding:calc(3*var(--p)) 0 0;text-align:center;font-size:calc(18*var(--p));line-height:1}.how-slot.cur{background:var(--sun)}
+.how-line{width:calc(132*var(--p));height:var(--p);background:var(--ink)}.how-word.alarm{background:var(--sun)}
+.how-button{background:#fff;outline:var(--p) solid var(--ink);padding:0 calc(10*var(--p));font-size:calc(12*var(--p));font-weight:800;line-height:1.8}.how-button.hit{background:var(--sun)}
+.note,.nono{font-size:calc(16*var(--p));line-height:1.2}
+.how-bin{width:calc(42*var(--p));height:calc(34*var(--p));border:calc(3*var(--p)) solid #fff;outline:var(--p) solid var(--ink)}
+.how-cell{width:calc(36*var(--p));height:calc(36*var(--p));background:var(--sand);outline-color:#d9b05c;outline-offset:calc(-1*var(--p))}
+.how-bot .px{transition:rotate .3s steps(4)}.how-prog{width:calc(108*var(--p));height:calc(24*var(--p));background:#262336}
+.how-arrow{padding:var(--p);background:#fff}.how-arrow.now{background:var(--sun)}
+.stage .how-piece,.stage .how-tray{--c:calc(10*var(--p))}.how-tray{width:calc(34*var(--p));height:calc(23*var(--p))}
+.how-piece i{position:absolute;left:calc(var(--x)*var(--c));bottom:calc(var(--y)*var(--c));width:var(--c);height:var(--c)}
+.how-piece .brick{background:var(--f);box-shadow:inset 0 0 0 var(--p) var(--ink),inset 0 calc(3*var(--p)) #fff6}.how-piece .dark{background:#262336;opacity:.45}
+.how-load{width:calc(32*var(--p));height:calc(28*var(--p))}.how-load .s-tie{position:absolute}.how-beam{width:calc(90*var(--p));height:calc(4*var(--p));background:#9a6236;outline:var(--p) solid var(--ink);transition:rotate .3s steps(4)}
+.how-tap{width:calc(26*var(--p));height:calc(24*var(--p));font-size:calc(17*var(--p));line-height:1.2}.how-tap.ready{background:var(--sun)}
+.how-torch{background:#fff;outline:var(--p) solid var(--ink);padding:calc(2*var(--p));display:flex;gap:calc(2*var(--p));min-width:calc(24*var(--p));justify-content:center}
+
+/* The parents' page, in English */
+#words{overflow:auto;direction:ltr;background:#fff;padding:12px;font:400 18px/1.4 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-content:flex-start;user-select:text}
+#words section{flex:1 1 320px;max-width:520px}#words h2{margin:0;font-size:26px}#words p{margin:0 0 9px}
+#words table{width:100%;border-collapse:collapse}#words td,#words th{padding:3px 9px;text-align:left;border-bottom:1px solid #ddd}
+#words .weak{background:#ffc9bf}#words .learning{background:#fff0a8}#words .known{background:#c5efb8}
 #who .first{background:#fff3b0;outline:calc(var(--u)*3) solid var(--sun);outline-offset:var(--p)}
-@media(prefers-reduced-motion:reduce){#stage>*{transition:none}.candle .px,.idle,.step,.gem .px,.go,kbd.ask,#deck kbd.ask,#fall.wet,#pad.hint kbd,.cheer,.walk,.new,.bubbles,.temple::before,.temple::after,#present .s-giftbox{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.dusk,.icy{transition:none}.alive,.shrug,.shout,.choose span,.idle,.step,.burn,.flake,.tumble .px,.word-tag .tag,.streak,.ask:is(.load,.coil,.pipe,.tapper),.saycards .ask,.zoom .px,.go-here,.ghost,.rink .look .px,.legs .px,.stock .px,.keypad .ask,.tap .s-mouse,.child .idle,.gem .px,.go,kbd.ask,.deck kbd.ask,#fall.wet,#pad.hint kbd,.sign kbd b,.cheer,.walk,.new,.bubbles,.temple::before,.temple::after,#present .s-giftbox{animation:none!important}}
 </style>
+<link rel="stylesheet" href="farm/a.css"><link rel="stylesheet" href="farm/b.css"><link rel="stylesheet" href="farm/c.css"><link rel="stylesheet" href="farm/d.css"><link rel="stylesheet" href="farm/door.css">
 </head>
 <body>
 
@@ -265,16 +454,20 @@ kbd.ask{animation:ask 1s steps(2) infinite}
   <div class="row"><button id="specs"></button><button class="main" id="ready2">جَاهِزُونَ!</button></div>
 </section>
 
+<section id="words" class="screen" lang="en" hidden></section>
+
 <section id="map" class="screen" hidden>
   <canvas id="sea"></canvas>
   <div id="isle">
     <div id="gBack"></div>
-    <a href="#words" data-g="words" class="place" style="--x:170;--y:84"></a>
+    <a href="#house" data-g="words" class="place" style="--x:170;--y:84"></a>
     <a href="#keys" data-g="keys" class="place" style="--x:266;--y:88"></a>
     <div id="heroes"></div>
     <a href="#mouse" data-g="mouse" class="place" style="--x:80;--y:128"></a>
     <a href="#robot" data-g="robot" class="place" style="--x:264;--y:144"></a>
+    <a href="#land" data-g="land" class="place" style="--x:222;--y:117"></a>
     <a href="../rubik/index.html" target="_blank" rel="noopener" class="place" style="--x:170;--y:158"></a>
+    <div id="found" class="at stones" style="--x:100;--y:143"></div>
     <div id="gFront"></div>
   </div>
   <div id="top"><button id="me"></button><button id="dress" aria-label="الْمَلَابِسُ"></button><button id="sound"></button><button class="full"></button><div id="gift" class="box"><div id="team"></div><div class="bar"><i id="giftBar"></i></div></div></div>
@@ -284,9 +477,10 @@ kbd.ask{animation:ask 1s steps(2) infinite}
 </section>
 
 <section id="play" class="screen" hidden>
-  <div id="bar"><span id="player" style="display:contents"></span><button id="quit">الْجَزِيرَةُ</button><p id="task"></p><p class="note box"></p><button id="again">اِسْمَعُوا</button><div class="bar"><i id="prgs"></i></div></div>
+  <div id="bar"><span id="player" style="display:contents"></span><button id="quit">الْجَزِيرَةُ</button><p id="task"></p><button id="again">اِسْمَعُوا</button><button id="askhow" aria-label="كَيْفَ نَلْعَبُ؟" hidden>؟</button><div class="bar"><i id="prgs"></i></div></div>
   <div id="area"></div>
   <div id="side"></div>
+  <div id="how" hidden><div class="demo"><div class="stage"></div><div class="hands-on"></div></div><p class="box"></p><div class="row"><button class="main"></button><span class="dots"></span><button id="howskip" aria-label="تَخَطَّوْا"></button></div></div>
 </section>
 
 <dialog id="lesson" class="temple" tabindex="-1">
@@ -296,56 +490,112 @@ kbd.ask{animation:ask 1s steps(2) infinite}
 <dialog id="levels" class="temple"><h1 id="gname"></h1><div id="chosen"></div><div id="pick"></div><button id="shut">رُجُوعٌ</button></dialog>
 <dialog id="won" class="temple"><div data-hero="0"></div><div><div class="stars" id="got"></div><h1>أَحْسَنْتُمْ!</h1><p id="news"></p><div class="row"><button class="main" id="nextL">التَّالِي</button><button id="redo">مَرَّةً ثَانِيَةً</button><button id="home">الْجَزِيرَةُ</button></div></div><div data-hero="1"></div></dialog>
 
-<dialog id="swap" class="temple" tabindex="-1"><p id="did"></p><h1 id="now"></h1><div id="stage"></div>
-  <div id="begin"><p></p><div><kbd data-code="KeyF">F</kbd><div class="bar"><i id="hold"></i></div><kbd data-code="KeyJ">J</kbd><button class="main" id="mine">هَيَّا!</button></div></div></dialog>
-
-<dialog id="present" class="temple"><div data-hero="0"></div><div><div class="gift"></div><h1>مُفَاجَأَةٌ!</h1><p>أَنِيس أَرْسَلَ لَكُمْ شَيْئًا جَدِيدًا!</p><button class="main" id="open">اِفْتَحُوا الْهَدِيَّةَ</button></div><div data-hero="1"></div></dialog>
+<dialog id="present" class="temple"><div data-hero="0"></div><div><div class="gift"></div><h1>مُفَاجَأَةٌ!</h1><p>وَصَلَ إِلَيْكُمْ شَيْءٌ جَدِيدٌ!</p><button class="main" id="open">اِفْتَحُوا الْهَدِيَّةَ</button></div><div data-hero="1"></div></dialog>
 
 <script src="art.js"></script>
+<script src="sound.js"></script><script src="music.js"></script><script src="how.js"></script><script src="sound/fx.js"></script>
 <script>
 const VERSION = 1;  // ship.sh changes this number
 const $ = id => document.getElementById(id);
+// The games with stars. "land" is not one of them: there they build something that stays.
 const GAMES = {mouse:'بِرْكَةُ الْفُقَّاعَاتِ', keys:'مَنَارَةُ الْحُرُوفِ', words:'بَيْتُ الْكَلِمَاتِ', robot:'وَرْشَةُ الرُّوبُوتِ'};
+const LANDNAME = 'أَرْضُنَا';
 const PLAYERS = [{name:'الْبَطَل', age:'6 سَنَوَاتٍ', big:false, glasses:false}, {name:'الْبَطَلَة', age:'8 سَنَوَاتٍ', big:true, glasses:true}];
 
-// Every line here, and every key of ARABIC, is also a recorded file: sound/<key>.mp3 (tools/voice.py reads them from here)
+// Every line here, and every key of ARABIC, is also a recorded file: sound/<key>.mp3 (tools/voice.py reads them from here, and from the scenes in farm/)
+// The keys of ARABIC also have a slow one, <key>-slow.mp3, and every single word has its Arabic, <word>-ar.mp3. tools/hear.py checks that every file is there and says the right words.
 const LINES = {
-  who:'مَنْ يَلْعَبُ الْآنَ؟', map:'اِخْتَارُوا مَكَانًا فِي الْجَزِيرَةِ.', good:'أَحْسَنْتُمْ!', gift:'هَدِيَّةٌ جَدِيدَةٌ فِي جَزِيرَتِكُمْ!',
-  hand:'ضَعُوا الْيَدَ الْيُسْرَى عَلَى الْمَفَاتِيحِ، كَمَا فِي الصُّورَةِ.', goleft:'اِضْغَطُوا بِالْبِنْصِرِ لِتَذْهَبُوا إِلَى الْيَسَارِ.', goup:'اِضْغَطُوا بِالْإِصْبَعِ الْوُسْطَى لِتَصْعَدُوا.',
-  godown:'اِضْغَطُوا بِالْإِصْبَعِ الْوُسْطَى لِتَنْزِلُوا.', goright:'اِضْغَطُوا بِالسَّبَّابَةِ لِتَذْهَبُوا إِلَى الْيَمِينِ.', gospace:'اِضْغَطُوا بِالْإِبْهَامِ لِتَدْخُلُوا.',
-  gostar:'اِمْشُوا إِلَى النَّجْمَةِ، وَانْظُرُوا إِلَى الشَّاشَةِ.', two:'اِضْغَطُوا عَلَى مِفْتَاحَيْنِ مَعًا!',
-  pop:'اُنْقُرُوا عَلَى كُلِّ الْفُقَّاعَاتِ.', move:'الْفُقَّاعَاتُ تَتَحَرَّكُ! اُنْقُرُوا عَلَيْهَا.', hatch:'اُنْقُرُوا مَرَّتَيْنِ بِسُرْعَةٍ عَلَى كُلِّ بَيْضَةٍ.',
-  drag:'اِضْغَطُوا عَلَى الْكُرَةِ وَلَا تَتْرُكُوا الزِّرَّ. ضَعُوهَا فِي سَلَّةِ لَوْنِهَا.', hog:'اُنْقُرُوا عَلَى الْفُقَّاعَاتِ، وَلَا تَلْمِسُوا الْقُنْفُذَ!',
-  letter:'اِضْغَطُوا بِالْإِصْبَعِ الْمُلَوَّنَةِ، وَانْظُرُوا إِلَى الشَّاشَةِ.', type:'اُكْتُبُوا بِالْأَصَابِعِ الْمُلَوَّنَةِ، وَانْظُرُوا إِلَى الشَّاشَةِ.',
-  home:'ضَعُوا أَصَابِعَكُمْ عَلَى F وَ J، وَاضْغَطُوا.', bumps:'ضَعُوا أَصَابِعَكُمْ عَلَى F وَ J، وَاضْغَطُوا. تَحَسَّسُوا الْخَطَّيْنِ الْبَارِزَيْنِ، وَلَا تَنْظُرُوا إِلَى أَيْدِيكُمْ.',
-  shift:'لِلْحَرْفِ الْكَبِيرِ، اِضْغَطُوا عَلَى Shift بِالْيَدِ الْأُخْرَى.', magic:'أَيْدِيكُمْ سِحْرِيَّةٌ! اُكْتُبُوا الْآنَ فِي الظَّلَامِ.',
-  learn:'اُنْقُرُوا عَلَى كُلِّ صُورَةٍ وَاسْمَعُوا الْكَلِمَةَ.', find:'أَيْنَ الصُّورَةُ الصَّحِيحَةُ؟', spell:'اُكْتُبُوا الْكَلِمَةَ الَّتِي تَسْمَعُونَهَا.', order:'ضَعُوا الْكَلِمَاتِ فِي مَكَانِهَا كَمَا تَسْمَعُونَهَا.',
-  arrows:'ضَعُوا الْأَسْهُمَ، ثُمَّ اضْغَطُوا «اِنْطَلِقْ»، لِيَصِلَ الرُّوبُوتُ إِلَى النَّجْمَةِ.', rocks:'اِبْتَعِدُوا عَنِ الصُّخُورِ، وَاذْهَبُوا إِلَى النَّجْمَةِ.',
-  turns:'الرُّوبُوتُ يَتَقَدَّمُ وَيَدُورُ. أَوْصِلُوهُ إِلَى النَّجْمَةِ.', power:'خُذُوا الْبَطَّارِيَّةَ أَوَّلًا، ثُمَّ اذْهَبُوا إِلَى النَّجْمَةِ.',
-  minute:'بَقِيَتْ دَقِيقَةٌ وَاحِدَةٌ.', last:'أَكْمِلُوا هٰذِهِ اللُّعْبَةَ، ثُمَّ نُبَدِّلُ.',
-  // 0 = to the first player, 1 = to the second
-  now0:'اَلْآنَ، دَوْرُ الْبَطَل!', now1:'اَلْآنَ، دَوْرُ الْبَطَلَة!', bravo0:'أَحْسَنْتَ يَا بَطَل!', bravo1:'أَحْسَنْتِ يَا بَطَلَة!',
-  gems0:'يَا بَطَل، عُدَّ الْجَوَاهِرَ مَعِي بِصَوْتٍ عَالٍ!', gems1:'يَا بَطَلَة، عُدِّي الْجَوَاهِرَ مَعِي بِصَوْتٍ عَالٍ!',
-  count0:'يَا بَطَل، عُدَّ مَعِي بِصَوْتٍ عَالٍ!', count1:'يَا بَطَلَة، عُدِّي مَعِي بِصَوْتٍ عَالٍ!',
-  words0:'يَا بَطَل، قُلِ الْكَلِمَاتِ الْإِنْجِلِيزِيَّةَ مَعِي!', words1:'يَا بَطَلَة، قُولِي الْكَلِمَاتِ الْإِنْجِلِيزِيَّةَ مَعِي!',
-  find0:'يَا بَطَل، أَشِرْ إِلَى الْمِفْتَاحِ التَّالِي بِإِصْبَعِكَ فِي الْهَوَاءِ!', find1:'يَا بَطَلَة، أَشِيرِي إِلَى الْمِفْتَاحِ التَّالِي بِإِصْبَعِكِ فِي الْهَوَاءِ!'};
+  lastdoor:'بَابٌ بِقُفْلَيْنِ! لِكُلِّ وَاحِدٍ قُفْلٌ.', torch:'الْمِشْعَلُ يُظْهِرُ الْحَرْفَ الْأَوَّلَ.',
+  comesback:'سَتَعُودُ الْكَلِمَةُ بَعْدَ قَلِيلٍ.', lockopen:'اِنْفَتَحَ الْقُفْلُ!', sunny:'رَجَعَ النُّورُ!',
+  shine:'حَجَرٌ يَلْمَعُ، وَعَلَيْهِ حَرْفٌ!', hungry:'الْحَيَوَانَاتُ جَائِعَةٌ!',
+  who:'مَنْ يَلْعَبُ الْآنَ؟', map:'اِخْتَارُوا مَكَانًا.', good:'أَحْسَنْتُمْ!', gift:'هَدِيَّةٌ جَدِيدَةٌ!',
+  hand:'ضَعُوا الْيَدَ الْيُسْرَى كَمَا فِي الصُّورَةِ.', goleft:'اِضْغَطُوا لِتَذْهَبُوا إِلَى الْيَسَارِ.', goup:'اِضْغَطُوا لِتَصْعَدُوا.',
+  godown:'اِضْغَطُوا لِتَنْزِلُوا.', goright:'اِضْغَطُوا لِتَذْهَبُوا إِلَى الْيَمِينِ.', gospace:'اِضْغَطُوا لِتَدْخُلُوا.',
+  gostar:'اِمْشُوا إِلَى النَّجْمَةِ.', two:'مِفْتَاحَانِ مَعًا!',
+  pop:'اُنْقُرُوا عَلَى الْفُقَّاعَاتِ.', move:'الْفُقَّاعَاتُ تَتَحَرَّكُ!', hatch:'اُنْقُرُوا مَرَّتَيْنِ بِسُرْعَةٍ!',
+  drag:'اِسْحَبُوا كُلَّ كُرَةٍ إِلَى سَلَّةِ لَوْنِهَا.', hog:'لَا تَلْمِسُوا الْقُنْفُذَ!',
+  letter:'اِضْغَطُوا بِالْإِصْبَعِ الْمُلَوَّنَةِ.', type:'اُكْتُبُوا بِالْأَصَابِعِ الْمُلَوَّنَةِ.',
+  home:'اِضْغَطُوا عَلَى F وَ J مَعًا.', bumps:'تَحَسَّسُوا الْخَطَّيْنِ، ثُمَّ اضْغَطُوا عَلَى F وَ J.',
+  shift:'لِلْحَرْفِ الْكَبِيرِ، اِضْغَطُوا عَلَى Shift.', magic:'أَيْدِيكُمْ سِحْرِيَّةٌ! اُكْتُبُوا فِي الظَّلَامِ.',
+  learn:'اُنْقُرُوا عَلَى الصُّوَرِ وَاسْمَعُوا.', find:'أَيْنَ الصُّورَةُ؟', spell:'اُكْتُبُوا مَا تَسْمَعُونَ.', order:'رَتِّبُوا الْكَلِمَاتِ.',
+  arrows:'ضَعُوا الْأَسْهُمَ، ثُمَّ اضْغَطُوا «اِنْطَلِقْ».', rocks:'اِبْتَعِدُوا عَنِ الصُّخُورِ.',
+  turns:'الرُّوبُوتُ يَتَقَدَّمُ وَيَدُورُ.', power:'خُذُوا الْبَطَّارِيَّةَ أَوَّلًا.',
+  cold:'هَيَّا نُشْعِلُ النَّارَ!', copy:'اُكْتُبُوا الْكَلِمَةَ.', recall:'اُكْتُبُوا مِنَ الذَّاكِرَةِ!',
+  slide:'اِنْزَلِقُوا وَأَحْضِرُوا الْقِطْعَةَ!', block:'ضَعُوا الثَّلْجَ لِيَقِفَ الْبَطَلُ.', think:'فَكِّرُوا مَعًا!',
+  rub:'حَرِّكُوا الْفَأْرَةَ بِسُرْعَةٍ!', blow:'اُنْقُرُوا عَلَى النَّارِ!', lit:'اِشْتَعَلَتِ النَّارُ!',
+  warm:'كُلُّ كَلِمَةٍ فِي مَكَانِهَا.', stole:'سَرَقَ زَوْبَعَةُ الْكَلِمَاتِ!', unknown:'مَنْ هُوَ؟ تَرَكَ لَكُمْ خَرِيطَةً!',
+  trail:'اُنْقُرُوا عَلَى الْمَكَانِ الْمُضِيءِ.',
+  build:'هَيَّا نَبْنِي الْبَيْتَ!', pick:'اِخْتَارُوا قِطْعَةً، ثُمَّ ضَعُوهَا فِي الظِّلِّ.',
+  around:'اِبْنُوا حَوْلَ الْبَابِ.', onroof:'وَالْآنَ السَّقْفُ!', sneeze:'عَطَسَ زَوْبَعَةُ! جَرِّبُوا مَرَّةً ثَانِيَةً.', built:'بَنَيْتُمُ الْبَيْتَ!',
+  tie:'هَيَّا نَرْبِطُ الْأَشْيَاءَ!', sneak:'اِمْشُوا عِنْدَمَا لَا يَنْظُرُ!',
+  weigh:'زِنُوا الْأَشْيَاءَ، وَارْبِطُوا الْخَفِيفَةَ.', trick:'اِنْتَبِهُوا! زَوْبَعَةُ يَخْدَعُكُمْ.', ready:'اِضْغَطُوا عَلَى الْمِفْتَاحِ الطَّوِيلِ!',
+  flew:'طَارَتِ الْأَشْيَاءُ! زِنُوهَا مَرَّةً ثَانِيَةً.', safe:'كُلُّ شَيْءٍ فِي مَكَانِهِ!',
+  lead:'هَيَّا نَسْقِي الْبَذْرَةَ!', turn:'أَدِيرُوا الْأَنَابِيبَ.',
+  gates:'اِضْغَطُوا عَلَى الْحَرْفِ لِتَفْتَحُوا الْبَوَّابَةَ.', warmfirst:'الْمَاءُ السَّاخِنُ أَوَّلًا!', melted:'وَالْآنَ الْمَاءُ الْبَارِدُ.',
+  together:'مَعًا! الْمِفْتَاحُ الطَّوِيلُ وَالْحَنَفِيَّةُ.', leak:'تَسَرَّبَ الْمَاءُ!', nowater:'لَمْ يَصِلِ الْمَاءُ!',
+  grown:'كَبِرَتِ الشَّجَرَةُ!',
+  sentence:'اِصْنَعُوا الْجُمْلَةَ!', change:'غَيِّرُوا كَلِمَةً وَاحِدَةً!', mixed:'جَرِّبُوا مَرَّةً ثَانِيَةً.',
+  // how to play, see how.js
+  'how-hover':'حَرِّكُوا الْفَأْرَةَ إِلَى الْفُقَّاعَةِ.', 'how-left':'اِضْغَطُوا عَلَى يَسَارِ الْفَأْرَةِ.', 'how-follow':'اِلْحَقُوا بِالْفُقَّاعَةِ، ثُمَّ انْقُرُوا.',
+  'how-egg':'حَرِّكُوا الْفَأْرَةَ إِلَى الْبَيْضَةِ.', 'how-grab':'اِضْغَطُوا عَلَى الْكُرَةِ، وَلَا تَتْرُكُوهَا.',
+  'how-find':'اِسْمَعُوا الْكَلِمَةَ، ثُمَّ انْقُرُوا عَلَى صُورَتِهَا.', 'how-again':'اُنْقُرُوا هُنَا لِتَسْمَعُوا مَرَّةً ثَانِيَةً.', 'how-order':'اُنْقُرُوا عَلَى الْكَلِمَاتِ بِالتَّرْتِيبِ.',
+  'how-plan':'ضَعُوا الْأَسْهُمَ بِالتَّرْتِيبِ.', 'how-run':'اِضْغَطُوا عَلَى الْمِفْتَاحِ الطَّوِيلِ لِيَمْشِيَ الرُّوبُوتُ.',
+  'how-slide':'يَنْزَلِقُ الْبَطَلُ حَتَّى تُوقِفَهُ صَخْرَةٌ.', 'how-crack':'اُنْقُرُوا كَثِيرًا لِتَكْسِرُوا الْجَلِيدَ.',
+  'how-piece':'اِخْتَارُوا قِطْعَةً بِالْفَأْرَةِ.', 'how-steer':'حَرِّكُوا الْقِطْعَةَ وَأَدِيرُوهَا.', 'how-drop':'أَنْزِلُوا الْقِطْعَةَ فِي الظِّلِّ.',
+  // 0 = to the hero, 1 = to the heroine
+  now0:'دَوْرُ الْبَطَل!', now1:'دَوْرُ الْبَطَلَة!',
+  gems0:'يَا بَطَل، عُدَّ الْجَوَاهِرَ مَعِي!', gems1:'يَا بَطَلَة، عُدِّي الْجَوَاهِرَ مَعِي!',
+  count0:'يَا بَطَل، عُدَّ مَعِي!', count1:'يَا بَطَلَة، عُدِّي مَعِي!',
+  words0:'يَا بَطَل، قُلِ الْكَلِمَاتِ مَعِي!', words1:'يَا بَطَلَة، قُولِي الْكَلِمَاتِ مَعِي!',
+  find0:'يَا بَطَل، أَشِرْ إِلَى الْمِفْتَاحِ التَّالِي!', find1:'يَا بَطَلَة، أَشِيرِي إِلَى الْمِفْتَاحِ التَّالِي!'};
+// What Zawba'a means. He has no words, only sounds (zawbaa-*.mp3), so nobody says this aloud: it stands in his bubble.
+const BUBBLES = {boss:'لَنْ تَغْلِبُونِي أَبَدًا!', mine:'كُلُّ الْكَلِمَاتِ لِي!', ice:'سَأُجَمِّدُ كُلَّ شَيْءٍ!', blow:'سَأُطَيِّرُ بَيْتَكُمْ!', wind:'سَأُطَيِّرُ كُلَّ شَيْءٍ!', dry:'سَأُجَفِّفُ كُلَّ شَيْءٍ!'};
 const WORDS = [
   {cat:'🐱', dog:'🐶', fish:'🐟', bird:'🐦', lion:'🦁', rabbit:'🐰'},
   {apple:'🍎', banana:'🍌', bread:'🍞', milk:'🥛', egg:'🥚', cheese:'🧀'},
   {red:'🔴', blue:'🔵', green:'🟢', yellow:'🟡', black:'⚫', white:'⚪'},
   {book:'📕', chair:'🪑', door:'🚪', bed:'🛏️', car:'🚗', house:'🏠'}];
+// The scenes of our land: each word, 0 = new (both children type it) or 1 = from memory (one child), and who begins: 0 = the child who begins the scene.
+// A word never comes twice in a row. The puzzle of the scene stands between the new words and the words from memory.
+const THINGS = Object.assign({wood:'🪵', stone:'🪨', fire:'🔥', wall:'🧱', roof:px('roof'), wind:'💨', hat:'👒', rope:'🪢', seed:'🌰', water:'💧', tree:'🌳'}, ...WORDS);
+const LAND = [[['wood',0,0], ['stone',0,1], ['fire',0,0], ['stone',1,1], ['wood',1,0], ['fire',1,0]],
+  [['wall',0,0], ['door',0,1], ['roof',0,0], ['door',1,1], ['wall',1,0], ['roof',1,0]],
+  [['wind',0,0], ['hat',0,1], ['rope',0,0], ['hat',1,1], ['wind',1,0], ['rope',1,0]],
+  [['seed',0,0], ['water',0,1], ['tree',0,0], ['water',1,1], ['seed',1,0], ['tree',1,0]]];
+// The ice puzzles of the fire scene, 7x5: S start, G the frozen thing, # rock. blocks: the snow blocks of the mouse child.
+// art: the thing. to: its places in the fireplace [x, y, z]. tools/ice-test.cjs proves that each one needs all its blocks.
+const ICE = [
+  {blocks:0, tell:'slide', art:'log', to:[[-14,-14,2]], map:'..#..S.' + '.......' + '.#G....' + '...#...' + '.......'},
+  {blocks:1, tell:'block', art:'pebble', to:[[-31,-9,6], [18,-9,6]], map:'.#..#..' + '#......' + '...G...' + '...#...' + '....S..'},
+  {blocks:2, tell:'think', art:'log', to:[[-12,-20,2]], map:'S....#.' + '.......' + '....#G.' + '..#...#' + '.......'}];
+// The places of level 1, in the order of LAND: x from the middle, y from the floor, the picture before and after
+const TRAIL = [
+  {name:'اَلنَّارُ', x:118, y:-6, art:['camp', 'campfire']}, {name:'اَلْبَيْتُ', x:62, y:-40, art:['ruin', 'home']}, {name:'اَلرِّيحُ', x:0, y:-6, art:['gust', 'tied']},
+  {name:'اَلشَّجَرَةُ', x:-62, y:-40, art:['stump', 'tree']}, {name:'اَلْبَابُ', x:-118, y:-6, art:['gate', 'gateOpen']}];
 const SENTENCES = {
   small:[['I see a cat','🐱'], ['I like milk','🥛'], ['The car is red','🚗'], ['This is my house','🏠'], ['The lion is big','🦁']],
   big:[['The cat is on the bed','🐱🛏️'], ['I eat bread and cheese','🍞🧀'], ['The bird can fly','🐦'], ['My red car is very fast','🚗'], ['The rabbit likes to run','🐰']]};
-// The Arabic of every word and sentence, only to read
+// The sentences of each scene of our land, in the order of LAND. The first is built from cards, then the children change one word.
+// Every sentence here is correct English and has its Arabic in ARABIC.
+const SAY = [['I see fire', 'I see wood', 'I see stone'],
+  ['I open the door', 'I see the door', 'I see the roof', 'I see the wall'],
+  ['I have a hat', 'I have a rope', 'I see a hat', 'I see a rope'],
+  ['I see a tree', 'I see a seed', 'I have a seed', 'I have a tree']];
+// The picture of the last word of a sentence
+const SHOWN = {fire:'campfire', wood:'log', stone:'pebble', door:'gate', roof:'roof', wall:'bricks', hat:'bighat', rope:'rope', tree:'tree', seed:'kernel'};
+// The Arabic of every word and sentence. The words are also spoken, the sentences are only to read
 const ARABIC = {
   cat:'قِطَّة', dog:'كَلْب', fish:'سَمَكَة', bird:'عُصْفُور', lion:'أَسَد', rabbit:'أَرْنَب',
   apple:'تُفَّاحَة', banana:'مَوْزَة', bread:'خُبْز', milk:'حَلِيب', egg:'بَيْضَة', cheese:'جُبْن',
   red:'أَحْمَر', blue:'أَزْرَق', green:'أَخْضَر', yellow:'أَصْفَر', black:'أَسْوَد', white:'أَبْيَض',
-  book:'كِتَاب', chair:'كُرْسِيّ', door:'بَاب', bed:'سَرِير', car:'سَيَّارَة', house:'بَيْت',
+  book:'كِتَاب', chair:'كُرْسِيّ', door:'بَاب', bed:'سَرِير', car:'سَيَّارَة', house:'بَيْت', wall:'جِدَار', roof:'سَقْف', wind:'رِيح', hat:'قُبَّعَة', rope:'حَبْل', seed:'بَذْرَة', water:'مَاء', tree:'شَجَرَة', wood:'خَشَب', stone:'حَجَر', fire:'نَار',
   'I see a cat':'أَرَى قِطَّةً', 'I like milk':'أُحِبُّ الْحَلِيبَ', 'The car is red':'السَّيَّارَةُ حَمْرَاءُ', 'This is my house':'هٰذَا بَيْتِي', 'The lion is big':'الْأَسَدُ كَبِيرٌ',
   'The cat is on the bed':'الْقِطَّةُ عَلَى السَّرِيرِ', 'I eat bread and cheese':'آكُلُ الْخُبْزَ وَالْجُبْنَ', 'The bird can fly':'الْعُصْفُورُ يَسْتَطِيعُ الطَّيَرَانَ',
-  'My red car is very fast':'سَيَّارَتِي الْحَمْرَاءُ سَرِيعَةٌ جِدًّا', 'The rabbit likes to run':'الْأَرْنَبُ يُحِبُّ الْجَرْيَ'};
+  'My red car is very fast':'سَيَّارَتِي الْحَمْرَاءُ سَرِيعَةٌ جِدًّا', 'The rabbit likes to run':'الْأَرْنَبُ يُحِبُّ الْجَرْيَ',
+  'I see fire':'أَرَى نَارًا', 'I see wood':'أَرَى خَشَبًا', 'I see stone':'أَرَى حَجَرًا',
+  'I open the door':'أَفْتَحُ الْبَابَ', 'I see the door':'أَرَى الْبَابَ', 'I see the roof':'أَرَى السَّقْفَ', 'I see the wall':'أَرَى الْجِدَارَ',
+  'I have a hat':'عِنْدِي قُبَّعَةٌ', 'I have a rope':'عِنْدِي حَبْلٌ', 'I see a hat':'أَرَى قُبَّعَةً', 'I see a rope':'أَرَى حَبْلًا',
+  'I see a tree':'أَرَى شَجَرَةً', 'I see a seed':'أَرَى بَذْرَةً', 'I have a seed':'عِنْدِي بَذْرَةٌ', 'I have a tree':'عِنْدِي شَجَرَةٌ'};
 // The lessons of the lighthouse. keys: new keys, each three times. mix: the keys (or words) after that.
 // back: after each key the home key of the same finger. caps: with Shift.
 const HOME = 'ASDFGHJKL', TOP = 'QWERTYUIOP', LOW = 'ZXCVBNM';
@@ -377,14 +627,51 @@ const GIFTS = [
   {need:112, name:'قَصْرٌ', art:'castle', x:92, y:48, back:1}];
 
 // ---------- saving ----------
-// first: the last day they played and whose card was lit. haul: [stars, gems] of each child in this turn.
+// land: the scenes of our land that are done, by both children together. story: they have seen the opening
+// farm: the scenes of the farm that are done, as in FARM
+// small: the small letters each child has already seen turn, as text
+// memory: for each child and word {n: days it went right from memory without help, got: the last day that changed n,
+//   seen: last day typed at all, last: last day typed from memory, weak: the last try from memory had a mistake}
+// first: the last day they played and whose card was lit.
+// nomic: the last day the microphone did not work or somebody said no. The game does not ask again on that day
+// how: the lines of the how-to-play steps each child has gone through (seen is the number of gifts they have seen, so it can't hold them)
 // wasd: who has finished the first walking lesson. hands: the levels of the new lighthouse each child has finished. magic: who has the badge
-let save = {names:['',''], stars:[{},{}], seen:0, look:[null,null], sound:true, wasd:[false,false], hands:[[],[]], magic:[false,false], first:{day:'', who:1}, haul:[[0,0],[0,0]]};
+let save = {names:['',''], stars:[{},{}], seen:0, look:[null,null], sound:true, wasd:[false,false], hands:[[],[]], magic:[false,false], how:[[],[]], land:[], farm:[], story:false, small:['',''], memory:[{},{}], first:{day:'', who:1}, nomic:''};
 try { const s = JSON.parse(localStorage.island); if (s.stars?.length === 2 && s.names) save = {...save, ...s}; } catch {}
 save.names = PLAYERS.map(p => p.name);  // always these two, also in an old save
 const store = () => { try { localStorage.island = JSON.stringify(save); } catch {} };
 let me = 0, game, level, ctl;
 const starsOf = (p, g) => save.stars[p][g] || [];
+
+// ---------- the words each child knows ----------
+const KNOWN = 3;   // days
+const memo = (p, w) => save.memory[p][w] ??= {n:0, got:'', seen:'', last:'', weak:false};
+function typedWord(p, w) { memo(p, w).seen = today(); store(); }
+// A word typed from memory. A mistake takes one day off, and that day never counts as a right one.
+function recalled(p, w, right) {
+  const m = memo(p, w), d = today();
+  if (!right) { m.n = Math.max(0, m.n - 1); m.got = d; }
+  else if (m.got !== d) { m.n = Math.min(KNOWN, m.n + 1); m.got = d; }
+  m.seen = m.last = d; m.weak = !right; store();
+}
+// The parrot or the turtle said the word: this day never counts as a right one.
+function noCount(p, w) { memo(p, w).got = today(); typedWord(p, w); }
+// Every word child p has met, without those in "not": first the weak ones, then the ones not seen for the longest time.
+// The words of the learning cards count only for the levels this child has finished.
+function oldWords(p, not) {
+  const cards = WORDS.filter((_, l) => starsOf(p, 'words')[l] != null).flatMap(Object.keys), m = w => save.memory[p][w] || {seen:''};
+  return mix([...new Set([...Object.keys(save.memory[p]), ...cards])].filter(w => THINGS[w] && !not.includes(w)))
+    .sort((a, b) => !!m(b).weak - !!m(a).weak || m(a).seen.localeCompare(m(b).seen));
+}
+// Pictures that small children mix up, also with the words of the next scenes of the farm
+const ALIKE = ['cat lion dog fox', 'dog cow sheep', 'bird hen', 'house roof wall door gate', 'wood stone seed egg bread', 'water milk wind cup', 'tree grass', 'banana corn cheese'].map(g => g.split(' '));
+const alike = (a, b) => a === b || ALIKE.some(g => g.includes(a) && g.includes(b));
+// Two wrong pictures for the word w, without those in "not": first words they have met, then others of the game. No colours: those are only circles.
+function wrongOnes(w, not) {
+  const met = mix([0, 1].flatMap(p => oldWords(p, []))), got = [];
+  for (const x of [...met, ...mix(Object.keys(THINGS))]) if (got.length < 2 && !(x in WORDS[2]) && !not.includes(x) && ![w, ...got].some(g => alike(g, x))) got.push(x);
+  return got;
+}
 const sum = a => a.reduce((x, y) => x + (y || 0), 0);
 const total = p => sum(Object.keys(GAMES).map(g => sum(starsOf(p, g))));
 const team = () => total(0) + total(1);
@@ -392,46 +679,20 @@ const starRow = (n, on = 'mini', off = 'nomini') => px(on).repeat(n) + px(off).r
 // The clothes of a player: o = outfit 0 to 2, g = glasses. An old save has none.
 const lookOf = p => { const l = save.look?.[p]; return {o:[0,1,2].includes(l?.o) ? l.o : 0, g:typeof l?.g === 'boolean' ? l.g : PLAYERS[p].glasses}; };
 
-// ---------- sound ----------
-let voice, line, ac;
-function say(key) {
-  voice?.pause(); voice = null;
-  if (!save.sound) return;
-  const v = voice = new Audio(`sound/${key.toLowerCase().replaceAll(' ', '-')}.mp3`);
-  // over when it ends, stops or fails (browsers block sound before the first click), at most after 9 s
-  v.over = new Promise(r => { v.onended = v.onpause = v.onerror = r; v.play().catch(r); setTimeout(r, 9000); });
-  v.over.then(() => v.done = true);
-}
-// Waits for the sound that plays now, and for the one that replaces it. Without a sound it goes on at once.
-async function quiet() { for (let v; v !== voice;) { v = voice; await v?.over; } }
-// Says a line when nothing else is being said, so it never cuts a word of a game. ok: is the line still true then?
-async function later(key, ok) {
-  do { await quiet(); await new Promise(r => setTimeout(r, 400)); } while (voice && !voice.done);
-  if (ok()) say(key);
-}
-// Short 8-bit sounds: [note, start, length, loudness] in Hz and seconds
-const SFX = {
-  click:[[660,0,.05]], minute:[[880,0,.12,.03],[660,.15,.2,.03]], soft:[[262,0,.09,.02]], right:[[784,0,.08],[1175,.08,.14]], wrong:[[196,0,.1],[139,.1,.18]],
-  win:[[523,0,.1],[659,.1,.1],[784,.2,.1],[1047,.3,.12],[784,.42,.08],[1047,.5,.3]],
-  gem:[[988,0,.06],[1319,.06,.16]],
-  gift:[[392,0,.08],[523,.08,.08],[659,.16,.08],[784,.24,.08],[1047,.32,.08],[1319,.4,.08],[1568,.48,.35]]};
-function sfx(name) {
-  if (!save.sound) return;
-  ac ??= new AudioContext();
-  for (const [f, at, long, loud = .06] of SFX[name]) {
-    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at;
-    o.type = 'square'; o.frequency.value = f; o.connect(g).connect(ac.destination);
-    g.gain.setValueAtTime(loud, t); g.gain.setValueAtTime(loud, t + long * .7); g.gain.linearRampToValueAtTime(0, t + long);
-    o.start(t); o.stop(t + long);
-  }
-}
-const task = key => { line = key; $('task').textContent = LINES[key]; say(key); };
+let line;
+// The how-to-play has just read this line: then it only stands there
+const task = key => { line = key; $('task').textContent = LINES[key]; if (!justSaid.includes(key)) say(key); justSaid = []; };
 
 // ---------- screens ----------
-const show = id => ['who','closet','map','play'].forEach(s => $(s).hidden = s !== id);
+// The background of each screen and game. A scene may choose another one with background('its-own') in set().
+const AIR = {map:'sea', farm:'meadow', farmmap:'meadow'};
+// And the music, see music.js. A scene of the farm chooses its own with tune:'name'. The old games have none yet.
+const TUNE = {closet:'island', map:'island', film:'island', trail:'night', land:'night', farm:'farm', farmmap:'farm'};
+const sceneTune = () => game === 'land' && level === TRAIL.length - 1 ? 'door' : game === 'farm' && farm[level]?.tune || TUNE[game];
+const show = id => { hush(); held = stopped = false; levels(); background(AIR[id === 'play' ? game : id]); music(id === 'play' ? sceneTune() : TUNE[id]); ['who','closet','map','play'].forEach(s => $(s).hidden = s !== id); };
 function who() {
-  show('who'); rest();
-  const lit = left[starter()] > 0 ? starter() : 1 - starter();
+  show('who');
+  const lit = starter();
   $('cards').innerHTML = PLAYERS.map((p, i) => `<div class="card box${i === lit ? ' first' : ''}">${heroPx(i, lookOf(i))}<b></b>
     <div>${p.age} · ${total(i)} ${px('mini')}</div><button class="main" data-i="${i}">هَيَّا!</button></div>`).join('');
   document.querySelectorAll('.card').forEach((c, i) => {
@@ -461,9 +722,9 @@ document.querySelectorAll('.full').forEach(b => {
 const PLACES = {words:px('temple'), keys:px('tower'), mouse:px('pond') + px('bubbles', 'bubbles'), robot:px('workshop')};
 document.querySelectorAll('#map .place').forEach(a => {
   const g = a.dataset.g;
-  a.innerHTML = (g ? `${PLACES[g]}<div class="tag box">${GAMES[g]}<div class="n"></div></div>` : `${px('cube')}<div class="tag box">الْمُكَعَّبُ</div>`) + '<kbd class="go">Space</kbd>';
+  a.innerHTML = (g ? `${PLACES[g] || ''}<div class="tag box">${GAMES[g] || LANDNAME}<div class="n"></div></div>` : `${px('cube')}<div class="tag box">الْمُكَعَّبُ</div>`) + '<kbd class="go">Space</kbd>';
 });
-$('dress').innerHTML = px('hanger');
+$('dress').innerHTML = px('hanger'); $('howskip').innerHTML = px('right').repeat(2);
 document.querySelector('#present .gift').innerHTML = px('giftbox');
 
 // The size of one art pixel follows the window: the island needs 340x170 of them.
@@ -485,13 +746,12 @@ size(); addEventListener('resize', size);
 setInterval(() => { if (!$('map').hidden && !still.matches) { wave = 1 - wave; flow(); } }, 700);
 
 const soundIcon = () => { $('sound').innerHTML = px(save.sound ? 'speaker' : 'mute'); $('sound').setAttribute('aria-label', save.sound ? 'أَوْقِفُوا الصَّوْتَ' : 'شَغِّلُوا الصَّوْتَ'); };
-$('sound').onclick = () => { save.sound = !save.sound; store(); soundIcon(); if (!save.sound) voice?.pause(); sfx('click'); };
+$('sound').onclick = () => { save.sound = !save.sound; store(); soundIcon(); if (!save.sound) hush(); levels(); sfx('click'); };
 // Every button clicks, but not in a game: there right and wrong have their own sound.
-document.addEventListener('click', ev => { if (ev.target.closest('button, a') && !ev.target.closest('#area, #sound')) sfx('click'); }, true);
+document.addEventListener('click', ev => { if (ev.target.closest('button, a') && !ev.target.closest('#area, #sound, #words')) sfx('click'); }, true);
 const cheer = id => document.querySelectorAll(`#${id} [data-hero]`).forEach(d => d.innerHTML = heroPx(+d.dataset.hero, lookOf(+d.dataset.hero), 'cheer'));
 
 function map() {
-  if (left[me] <= 0) return change();
   ctl?.abort(); show('map'); news(); soundIcon();
   $('area').replaceChildren();
   $('me').innerHTML = `${heroPx(me, lookOf(me)).replace('hero idle', 'face')}<b></b>`; $('me').querySelector('b').textContent = PLAYERS[me].name;
@@ -502,54 +762,79 @@ function map() {
   save.seen = open.length; store();
   $('team').innerHTML = `نُجُومُ الْفَرِيقِ ${t} ${px('mini')} ` + (next ? `الْهَدِيَّةُ الْقَادِمَةُ بَعْدَ ${next.need - t}` : 'الْجَزِيرَةُ كَامِلَةٌ!');
   $('giftBar').style.width = (next ? (t - from) / (next.need - from) * 100 : 100) + '%';
-  document.querySelectorAll('#map [data-g]').forEach(a => a.querySelector('.n').innerHTML = `${sum(starsOf(me, a.dataset.g))} مِنْ 15 ${px('mini')}`);
+  document.querySelectorAll('#map [data-g]').forEach(a => a.querySelector('.n').innerHTML = a.dataset.g === 'land' ? (save.land.length ? '' : '<span class="fresh">جَدِيد</span>') : `${sum(starsOf(me, a.dataset.g))} مِنْ 15 ${px('mini')}`);
+  const camp = document.querySelector('[data-g=land]'); if (camp.firstChild.matches('.px')) camp.firstChild.remove();
+  camp.querySelectorAll('.s-home, .s-tied').forEach(e => e.remove());
+  camp.insertAdjacentHTML('afterbegin', px(save.land.includes(0) ? 'campfire' : 'camp', 'burn'));
+  if (save.land.includes(1)) camp.insertAdjacentHTML('afterbegin', px('home'));
+  if (save.land.includes(2)) camp.insertAdjacentHTML('beforeend', px('tied'));
+  $('found').innerHTML = save.land.includes(TRAIL.length - 1) ? stoneRow() : '';
   walk();
 }
 function pick(g) {
-  game = g; $('gname').textContent = GAMES[g];
+  game = g; if (g === 'land') return save.farm.length ? theFarm() : save.story || save.land.length ? ourLand() : film();
+  $('gname').textContent = GAMES[g];
   const s = starsOf(me, g);
   $('pick').innerHTML = [0,1,2,3,4].map(i => `<button data-l="${i}" ${i && !s[i-1] ? 'disabled aria-label="مُغْلَقٌ"' : ''}>${i + 1}<span class="stars">${i && !s[i-1] ? px('lock') : starRow(s[i] || 0)}</span>${g === 'keys' && (!i || s[i-1]) && !save.hands[me].includes(i) ? '<span class="fresh box">جَدِيد</span>' : ''}</button>`).join('');
   $('chosen').innerHTML = heroPx(me, lookOf(me)) + (g === 'keys' && save.magic[me] ? BADGE : '');
   $('levels').showModal();
 }
-function play(l) {
-  if (left[me] <= 0) return change();
+// Our land begins with the opening, once. After that, the map of the level.
+const film = () => { game = 'film'; play(0); }, ourLand = () => { game = 'trail'; play(0); }, theFarm = () => { game = 'farmmap'; play(0); }, OURS = ['land', 'film', 'trail', 'farm', 'farmmap'];
+// again: the next level or the same one, without going back to the island. Then the how-to-play comes only when a step in it is new.
+function play(l, again) {
   level = l; ctl?.abort(); ctl = new AbortController();
   document.querySelectorAll('dialog[open]').forEach(d => d.close());
-  show('play'); $('prgs').style.width = 0;
+  show('play'); $('prgs').style.width = 0; $('play').className = `screen ${game}${game === 'farm' ? ' farm-' + l : ''}`;
   const area = $('area'), signal = ctl.signal; area.replaceChildren();
   $('player').innerHTML = heroPx(me, lookOf(me)).replace('hero idle', 'bust');
-  scenery(area); help(HELP[game]);
+  scenery(area);
   let miss = 0;
-  RUN[game]({area, level, signal, big: PLAYERS[me].big,
-    on: (type, fn, el = window) => el.addEventListener(type, fn, {signal}),
-    loop: fn => { let last = performance.now(); const f = now => { if (signal.aborted) return; fn(Math.min(.05, (now - last) / 1000)); last = now; requestAnimationFrame(f); }; requestAnimationFrame(f); },
-    wait: ms => new Promise(r => setTimeout(() => signal.aborted || r(), ms)),  // never resolves after leaving the game
-    said: () => quiet().then(() => signal.aborted ? new Promise(() => {}) : 0),
+  // While the how-to-play is open, everything waits: no clock, no try, no win
+  const on = (type, fn, el = window) => el.addEventListener(type, fn, {signal}), here = async () => { await asking; if (signal.aborted) await new Promise(() => {}); }, said = () => quiet().then(here);
+  // steps: as in how.js. keys: the child on the keyboard, when two play. open: false only brings the "?" button. Without steps the button goes away.
+  const how = async (steps, keys, open = true) => { guide = steps && {steps, keys, signal}; $('askhow').hidden = !steps; if (steps && open) { howTo(); await here(); } };
+  how();
+  const parts = {area, level, signal, on, said, how, big: PLAYERS[me].big,
+    // The instruction: to its end, or until a click. A click on a button does only what the button does.
+    told: () => Promise.race([said(), new Promise(r => on('pointerdown', ev => ev.target.closest('button') || r()))]).then(here),
+    loop: fn => { let last = performance.now(); const f = now => { if (signal.aborted) return; if (!asking) fn(Math.min(.05, (now - last) / 1000)); last = now; requestAnimationFrame(f); }; requestAnimationFrame(f); },
+    wait: ms => new Promise(r => setTimeout(() => here().then(r), ms)),  // never resolves after leaving the game
     step: (n, of) => { $('prgs').style.width = n / of * 100 + '%'; sfx('right'); },
     miss: (el, sound = 'wrong') => { miss++; sfx(sound); if (el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); } },
-    win: () => { if (signal.aborted) return; ctl.abort(); finish(miss <= 2 ? 3 : miss <= 6 ? 2 : 1); }});
+    win: () => here().then(() => { ctl.abort(); finish(miss <= 2 ? 3 : miss <= 6 ? 2 : 1); })};
+  const run = RUN[game], steps = game in GAMES && HOW[game](l, parts.big);
+  if (steps) how(steps, undefined, !again || !knowsHow(steps)).then(() => run(parts)); else run(parts);
+  if (HELP[game]) help(HELP[game]);
 }
-// The picture behind the game, on the same grid as the things in it (3 px)
+// The picture behind the game, on the same grid as the things in it: 3 px, on our land as big as the window allows
 function scenery(area) {
-  const c = {mouse:deep, keys:shore, words:wall, robot:wall}[game](Math.ceil(area.clientWidth / 3), Math.ceil(area.clientHeight / 3));
-  area.style.backgroundImage = `url(${c.toDataURL()})`; area.style.backgroundSize = `${c.width * 3}px ${c.height * 3}px`;
+  const p = OURS.includes(game) ? Math.max(3, Math.floor(Math.min(area.clientHeight / 140, area.clientWidth / 250))) : 3;
+  const c = {mouse:deep, keys:shore, words:wall, robot:wall, land:night, film:night, trail:night, farm:meadow, farmmap:meadow}[game](Math.ceil(area.clientWidth / p), Math.ceil(area.clientHeight / p));
+  area.style.setProperty('--p', p + 'px'); area.className = '';
+  area.style.backgroundImage = `url(${c.toDataURL()})`; area.style.backgroundSize = `${c.width * p}px ${c.height * p}px`;
 }
 function finish(stars) {
-  const s = [...starsOf(me, game)]; s[level] = Math.max(s[level] || 0, stars);
-  save.stars[me][game] = s; save.haul[me][0] += stars; store();
+  const land = game === 'land', scene = game === 'farm' && farm[level];
+  if (land) save.land = [...new Set([...save.land, level])];
+  else if (scene) save.farm = [...new Set([...save.farm, level])];
+  else { const s = [...starsOf(me, game)]; s[level] = Math.max(s[level] || 0, stars); save.stars[me][game] = s; }
+  store();
   const gift = GIFTS.filter(g => g.need <= team()).slice(save.seen);
-  $('got').innerHTML = starRow(stars, 'star', 'nostar'); cheer('won');
-  $('news').textContent = gift.length ? `هَدِيَّةٌ جَدِيدَةٌ: ${gift.map(g => g.name).join(' وَ')}! اُنْظُرُوا إِلَى الْجَزِيرَةِ.` : stars < 3 ? 'اِلْعَبُوا مَرَّةً ثَانِيَةً لِتَأْخُذُوا 3 نُجُومٍ.' : '';
-  $('nextL').hidden = level === 4;
-  sfx(gift.length ? 'gift' : 'win'); say(gift.length ? 'gift' : 'good');
-  $('won').showModal(); clock();
+  $('got').innerHTML = scene ? px(scene.art[1], 'burn') : land ? px(['campfire', 'home', 'tied', 'tree', 'gateOpen'][level], 'burn') : starRow(stars, 'star', 'nostar'); cheer('won');
+  $('news').textContent = gift.length ? `هَدِيَّةٌ جَدِيدَةٌ: ${gift.map(g => g.name).join(' وَ')}! اُنْظُرُوا إِلَى الْجَزِيرَةِ.` : scene ? LINES[level + '-done'] : land ? LINES[['lit', 'built', 'safe', 'grown', 'sunny'][level]] : stars < 3 ? 'اِلْعَبُوا مَرَّةً ثَانِيَةً لِتَأْخُذُوا 3 نُجُومٍ.' : '';
+  music('win'); sfx('applause'); const here = ctl; setTimeout(() => ctl === here && $('won').open && say(gift.length ? 'gift' : 'good'), 2600);   // after the tune
+  $('nextL').hidden = !land && level === 4;   // after the last level there is only one way on
+  $('won').showModal();
 }
 $('me').onclick = () => { who(); say('who'); };
-$('quit').onclick = () => { voice?.pause(); map(); }; $('again').onclick = () => say(line);
+$('quit').onclick = map; $('askhow').onclick = () => howTo();
+// "Listen" on an English word or sentence: every second time slowly
+let normal;
+$('again').onclick = () => { const slow = ARABIC[line] && normal === line; normal = slow ? '' : line; say(slow ? line + '-slow' : line); };
 $('shut').onclick = () => $('levels').close();
 $('pick').onclick = ev => { const b = ev.target.closest('button'); if (b) play(+b.dataset.l); };
-$('nextL').onclick = () => play(level + 1); $('redo').onclick = () => play(level);
+$('nextL').onclick = () => game === 'land' ? ourLand() : game === 'farm' ? theFarm() : play(level + 1, true); $('redo').onclick = () => play(level, true);
 $('home').onclick = () => { $('won').close(); map(); };
 $('won').oncancel = ev => { ev.preventDefault(); $('home').click(); };
 document.querySelectorAll('#map [data-g]').forEach(a => a.onclick = ev => { ev.preventDefault(); pick(a.dataset.g); });
@@ -562,13 +847,13 @@ const down = new Set();
 const lights = () => document.querySelectorAll('[data-code]').forEach(k => k.classList.toggle('on', down.has(k.dataset.code)));
 const release = () => { down.clear(); lights(); };
 // The feet cannot go into these: [left, top, right, bottom] of each place, in the order of the page
-const SOLID = {words:[149, 0, 191, 84], keys:[245, 0, 287, 88], mouse:[50, 95, 110, 128], robot:[243, 97, 285, 144], cube:[157, 134, 183, 158]};
+const SOLID = {words:[149, 0, 191, 84], keys:[245, 0, 287, 88], mouse:[50, 95, 110, 128], robot:[243, 97, 285, 144], land:[209, 90, 235, 117], cube:[157, 134, 183, 158]};
 const places = [...document.querySelectorAll('#map .place')].map(a => ({a, box:SOLID[a.dataset.g || 'cube']}));
 const free = (x, y) => land(x, y) && !places.some(({box:[l, t, r, b]}) => x > l - 6 && x < r + 6 && y > t && y <= b);
 // Gems: place, and the two keys that must be down together
-const GEMS = [[128, 92, 'KeyW', 'KeyA'], [218, 88, 'KeyW', 'KeyD'], [196, 139, 'KeyA', 'KeyS'], [38, 126], [144, 143], [92, 145], [298, 126], [122, 114]];
+const GEMS = [[128, 92, 'KeyW', 'KeyA'], [198, 92, 'KeyW', 'KeyD'], [196, 139, 'KeyA', 'KeyS'], [38, 126], [144, 143], [92, 145], [298, 126], [122, 114]];
 const GOAL = [128, 98], SPEED = 62;
-const feet = [[200, 112], [200, 112]];   // where each child stands; stays when they come back from a game
+const feet = [[176, 120], [176, 120]];   // where each child stands; stays when they come back from a game
 let gems = [], near, told, walking = false;
 
 const enter = () => { map(); if (!$('lesson').open) { say(save.wasd?.[me] ? 'map' : 'gostar'); if (save.wasd?.[me]) help('gems'); } };
@@ -601,7 +886,7 @@ function go(dx, dy, far) {
   for (let k = 1; k < 9; k++) for (const s of [k, -k])
     if (free(at[0] + dx * far + dy * s, at[1] + dy * far + dx * s) && to(dy * Math.sign(s) * far, dx * Math.sign(s) * far)) return true;
 }
-let last;
+let last, stepped = 0;
 function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   if ($('map').hidden) return walking = false;
@@ -610,6 +895,7 @@ function frame(now) {
   if (!document.querySelector('dialog[open]')) for (const k of down) if (WASD[k]) { dx += WASD[k][0]; dy += WASD[k][1]; }
   const moved = (dx || dy) && go(dx, dy, SPEED * dt / Math.hypot(dx, dy)), pose = moved ? 'step' : 'idle', w = $('walker');
   if (w.pose !== pose) { w.pose = pose; w.innerHTML = heroPx(me, lookOf(me), pose); }
+  if (moved && now - stepped > 300) { stepped = now; sfx('step'); }
   if (!dx && !dy) return;
   stand();
   const [x, y] = feet[me], hit = gems.find(g => Math.abs(g.x - x) < 11 && Math.abs(g.y - y) < 8);
@@ -617,7 +903,7 @@ function frame(now) {
   if (!hit.keys.every(k => down.has(k))) { if (!told) { told = true; say('two'); } return; }
   hit.el.remove(); gems.splice(gems.indexOf(hit), 1);
   if (hit.star) { save.wasd = [0, 1].map(p => p === me || !!save.wasd?.[p]); store(); things(); sfx('win'); say('good'); return help('gems'); }
-  save.haul[me][1]++; store(); count(); sfx(gems.length ? 'gem' : 'win');
+  count(); sfx(gems.length ? 'gem' : 'win');
 }
 
 // The first lesson, once for each child: the left hand, each key in turn, then a walk to a star.
@@ -656,7 +942,6 @@ addEventListener('keydown', ev => {
   if (ev.repeat || ev.ctrlKey || ev.altKey || ev.metaKey) return;
   down.add(ev.code); lights();
   if (open === $('lesson')) return answer(ev.code);
-  if (open === $('swap') && ev.code === 'Escape') ev.preventDefault();
   if (open || $('map').hidden) return;
   if (ev.code === 'Space') near?.click();
   if (ev.code.startsWith('Arrow')) { $('pad').classList.remove('hint'); void $('pad').offsetWidth; $('pad').classList.add('hint'); setTimeout(() => $('pad').classList.remove('hint'), 900); }
@@ -665,98 +950,13 @@ addEventListener('keyup', ev => { down.delete(ev.code); lights(); });
 addEventListener('blur', release);
 document.addEventListener('visibilitychange', release);
 
-// ---------- turns: 10 minutes each, so nobody fights ----------
-const TURN = 600, GRACE = 120, PAUSE = 30 * 60000;  // seconds; GRACE = longest wait for a level to end; PAUSE = ms without playing, then both start fresh
-// left: seconds of each child, never 0 for both. at: the last second somebody played. over: seconds after 0:00
-let left = [TURN, TURN], at = 0, over = 0;
-try { const t = JSON.parse(localStorage.islandTurn); if (t.left?.length === 2 && t.left.every(Number.isFinite) && Math.max(...t.left) > 0) { left = t.left.map(s => Math.min(s, TURN)); at = t.at || 1; } } catch {}
-const keep = () => { at = Date.now(); try { localStorage.islandTurn = JSON.stringify({left, at}); } catch {} };
-function rest() {
-  if (!at || Date.now() - at < PAUSE) return;
-  left = [TURN, TURN]; over = 0; at = Date.now(); save.haul = [[0,0],[0,0]]; note('');
-}
+// ---------- who plays ----------
 // The card that is lit changes on each day they play.
 const today = () => new Date().toLocaleDateString('sv'), starter = () => save.first.day === today() ? save.first.who : 1 - save.first.who;
-
-['map', 'closet', 'bar', 'lesson', 'levels', 'won'].forEach(id => $(id).insertAdjacentHTML('afterbegin', '<aside class="clock box"><span></span><b></b><em class="note box"></em></aside>'));
-function clock() {
-  const s = left[me], late = s <= 0, head = heroPx(me, lookOf(me)).replace('hero idle', 'face');
-  document.querySelectorAll('.clock').forEach(c => {
-    if (c.head !== head) { c.head = head; c.firstChild.outerHTML = `<span style="display:contents"><span class="candle">${px('flame')}<u></u></span>${head}</span>`; }
-    c.querySelector('u').style.setProperty('--wax', Math.ceil(s / TURN * 13));   // 13 art pixels for 10 minutes
-    c.querySelector('b').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
-    c.classList.toggle('soon', s <= 60 && !late); c.classList.toggle('over', late);
-  });
-  // After the last level there is only one way on
-  $('nextL').hidden = late || level === 4; $('redo').hidden = late; $('home').textContent = late ? 'نُبَدِّلُ' : 'الْجَزِيرَةُ';
-}
-let hint;
-function note(key) {
-  clearTimeout(hint); document.body.classList.toggle('noted', !!key);
-  document.querySelectorAll('.note').forEach(n => n.textContent = LINES[key] || '');
-  if (!key) return;
-  const mine = hint = setTimeout(() => { if (key === 'minute') note(''); }, 10000);
-  sfx('minute'); later(key, () => hint === mine && !$('swap').open && !$('won').open);
-}
-setInterval(() => {
-  if (document.hidden || !$('who').hidden || $('swap').open || $('present').open) return;  // only playing time counts
-  rest();
-  const level = !$('play').hidden;   // a level or its result
-  if (left[me] > 0) {
-    left[me]--;
-    if (!left[me] && left[1 - me] <= 0) left[1 - me] = TURN;
-    keep();
-    if (save.first.day !== today()) { save.first = {day:today(), who:starter()}; store(); }
-    if (left[me] === 60) note('minute');
-    if (!left[me] && level && !$('won').open) note('last');
-  } else over = Math.max(over + 1, $('won').open ? GRACE - 6 : 0);   // the result stays 6 seconds
-  if (left[me] <= 0 && (!level || over >= GRACE)) return change();
-  clock();
-}, 1000);
-
-// A child begins to play, from their card or after the change.
 function start(i) {
-  me = i; rest(); note('');
-  if (left[i] <= 0) return change(true);   // their time is over: no new minutes for anyone
-  clock(); save.look?.[i] ? enter() : closet();
+  if (save.first.day !== today()) { save.first = {day:today(), who:starter()}; store(); }
+  me = i; helped.clear(); save.look?.[i] ? enter() : closet();
 }
-
-// The change. again: a child whose time was over took their own card
-let turning;
-async function change(again) {
-  const old = me, next = 1 - me, mine = turning = {}, [stars, gems] = save.haul[old], box = $('swap').classList;
-  ctl?.abort(); voice?.pause(); note(''); release();   // F and J must be pressed anew
-  document.querySelectorAll('dialog[open]').forEach(d => d.close());
-  over = 0; helped.clear(); save.haul[old] = [0, 0]; store(); keep();
-  $('did').innerHTML = again ? '' : LINES['bravo' + old] + (stars ? ` ${stars} ${px('star')}` : '') + (gems ? ` ${gems} ${px('gem')}` : '');
-  $('now').textContent = LINES['now' + next]; $('begin').firstElementChild.textContent = LINES.home; $('hold').style.width = 0;
-  // The first player (0) comes from the right, the second from the left. The keyboard is a third thing on the stage.
-  const stage = $('stage'), from = [250, 0], to = [163, 87];
-  stage.className = ''; stage.innerHTML = `<div></div><div></div><div>${px('board')}</div>${px('star')}`; stage.lastChild.style.setProperty('--at', 154);
-  const put = (x, holds, slow = '1.2s') => { [x[0], x[1], x[holds] + 16].forEach((v, i) => stage.children[i].style.setProperty('--at', v)); stage.style.setProperty('--slow', slow); };
-  const pose = (a, b = a) => [a, b].forEach((name, i) => { const p = i ? next : old; stage.children[p].innerHTML = heroPx(p, lookOf(p), name); });
-  const until = ms => new Promise(r => setTimeout(() => turning === mine && r(), ms));
-  box.remove('ready'); put(from, old); pose('step'); $('swap').showModal(); $('swap').focus();
-  if (!again) say('bravo' + old);
-  if (!still.matches) {
-    await until(50); put(to, old);
-    await until(1250); pose('five'); stage.className = 'five'; sfx('gem');
-    await until(800); pose('idle'); stage.className = ''; put(to, next, '.6s');
-    await until(900);
-  } else put(to, next);
-  pose('cheer', 'idle'); box.add('ready'); sfx('win');
-  // Without this wait "well done" is cut
-  quiet().then(() => { if (turning !== mine) return; say('now' + next); later('home', () => turning === mine); });
-  let held = 0;
-  const begin = () => { if (turning !== mine) return; turning = null; clearInterval(look); voice?.pause(); $('swap').close(); start(next); };
-  const look = setInterval(() => {
-    held = down.has('KeyF') && down.has('KeyJ') ? held + 50 : 0; $('hold').style.width = held / 10 + '%';
-    if (held >= 1000) { sfx('gem'); begin(); }
-  }, 50);
-  $('mine').onclick = begin;
-}
-$('swap').oncancel = ev => ev.preventDefault();
-$('swap').onclose = () => { if (turning && !$('swap').open) $('swap').showModal(); };   // a browser can close it on the second Escape
 
 // The other hero gives the child who waits one task: aloud once in a turn for each kind, on the island and in the games
 const HELP = {mouse:'count', keys:'find', words:'words', robot:'find'}, helped = new Set();
@@ -770,10 +970,10 @@ function help(kind) {
     $('helper').innerHTML = heroPx(1 - me, lookOf(1 - me)).replace('hero idle', 'face') + `<span>${LINES[key]}</span>`;
     $('helper').hidden = false; bubble = setTimeout(() => $('helper').hidden = true, 15000);
   }
-  later(key, () => !$(there).hidden && ctl === run && !document.querySelector('dialog[open]'));
+  Promise.resolve(asking).then(() => later(key, () => !$(there).hidden && ctl === run && !asking && !document.querySelector('dialog[open]')));
 }
 
-// ---------- a new version from Anis ----------
+// ---------- a new version ----------
 // version.js sits beside this page and holds one line: window.LATEST = <number>. A script tag works on file://, fetch does not.
 function news() {
   const s = document.createElement('script');
@@ -855,6 +1055,8 @@ const FINGERS = ['AQZ', 'SWX', 'DEC', 'FRVTGB', 'JHYNUM', 'KI,', 'LO.', ';P/', '
 const fingerOf = k => FINGERS.findIndex(f => f.includes(k));
 const DECK = [...ROWS.flatMap(([x, r], j) => [...r].map((k, i) => ({k, code:codeOf(k), x:x + i * 22, y:5 + j * 19, w:20, f:fingerOf(k)}))),
   {k:'Shift', code:'ShiftLeft', x:0, y:43, w:40, f:0}, {k:'Shift', code:'ShiftRight', x:262, y:43, w:38, f:7}, {k:'', code:'Space', x:87, y:62, w:108, f:8}];
+// The drawn keyboard and the hands over it
+const deckKeys = () => DECK.map(d => `<kbd data-code="${d.code}" class="${d.k === 'F' || d.k === 'J' ? 'bump' : d.w > 20 ? 'wide' : 'ZX'.includes(d.k) ? 'aside' : ''}" style="--x:${d.x};--y:${d.y};--w:${d.w};--f:${HUES[d.f]}">${d.k}</kbd>`).join('') + '<canvas width="300" height="110"></canvas>';
 const BADGE = `<span class="magic box">${px('magic')}أَيْدٍ سِحْرِيَّةٌ</span>`;
 const arabicKey = ev => { if (!/[\u0600-\u06ff]/.test(ev.key)) return false; $('task').textContent = 'لَوْحَةُ الْمَفَاتِيحِ بِالْعَرَبِيَّةِ. غَيِّرُوهَا إِلَى الْإِنْجِلِيزِيَّةِ.'; return true; };
 const typed = ev => ev.repeat || ev.ctrlKey || ev.altKey || ev.metaKey || ev.key.length !== 1 ? '' : (ev.preventDefault(), arabicKey(ev) ? '' : ev.key.toLowerCase());
@@ -865,9 +1067,9 @@ RUN.keys = ({area, level, big, on, loop, step, miss, win}) => {
   const list = [...keys].flatMap(k => [k, k, k].flatMap(pair)), taught = list.length;
   if (words) list.push(...words(mix)); else list.push(...mix([...pool]).concat(mix([...pool]), mix([...pool])).slice(0, back ? 6 : 12).flatMap(pair));
   area.innerHTML = `<i id="dim"></i><i class="lamp"></i><i class="lamp"></i><div id="fall"></div>
-    <div id="deck">${DECK.map(d => `<kbd data-code="${d.code}" class="${d.k === 'F' || d.k === 'J' ? 'bump' : d.w > 20 ? 'wide' : 'ZX'.includes(d.k) ? 'aside' : ''}" style="--x:${d.x};--y:${d.y};--w:${d.w};--f:${HUES[d.f]}">${d.k}</kbd>`).join('')}<canvas id="hands" width="300" height="110"></canvas></div>`;
+    <div id="deck" class="deck">${deckKeys()}</div>`;
   area.classList.remove('night');
-  const lamps = area.querySelectorAll('.lamp'), el = $('fall'), hands = twoHands($('hands').getContext('2d'));
+  const lamps = area.querySelectorAll('.lamp'), el = $('fall'), hands = twoHands(area.querySelector('canvas').getContext('2d'));
   lamps[0].style.left = '96px'; lamps[1].style.left = (Math.ceil(area.clientWidth / 3) - 42) * 3 + 'px';
   let i = 0, at = 0, y = 0, held = 0, since = 0, row = 0, dark = 0, resting = true, spoken;
   const want = () => list[i][at], isCap = () => caps && want() !== want().toLowerCase();
@@ -919,16 +1121,14 @@ RUN.keys = ({area, level, big, on, loop, step, miss, win}) => {
       night(true); save.magic = [0, 1].map(p => p === me || !!save.magic[p]); store();
       if (!area.querySelector('.magic')) { area.insertAdjacentHTML('beforeend', BADGE); say('magic'); }
     }
-    if (++at < list[i].length) { sfx('click'); return draw(); }
+    if (++at < list[i].length) { sfx('letter', at - 1, list[i].length); return draw(); }
     since = list[i].length > 1 ? 4 : since + 1; step(++i, list.length);
     if (i === list.length) { save.hands = [0, 1].map(p => p === me ? [...new Set([...save.hands[p], level])] : save.hands[p]); return win(); }
     if (since >= 4) { since = 0; home(); } else letters();
   });
 };
 
-RUN.words = ({area, level, big, on, step, miss, win, wait, said}) => {
-  // The instruction: to its end, or until a click. A click on a button does only what the button does.
-  const told = () => Promise.race([said(), new Promise(r => on('pointerdown', ev => ev.target.closest('button') || r()))]);
+RUN.words = ({area, level, big, on, step, miss, win, wait, said, told}) => {
   const arabic = text => `<b class="ar" lang="ar" dir="rtl">${ARABIC[text]}</b>`;
   if (level === 4) return sentences();
   const set = WORDS[level], words = Object.keys(set);
@@ -943,13 +1143,13 @@ RUN.words = ({area, level, big, on, step, miss, win, wait, said}) => {
   const right = async () => { busy = true; step(++i, quiz.length); say(quiz[i-1]); await Promise.all([said(), wait(big ? 1000 : 1500)]); busy = false; i === quiz.length ? win() : ask(); };
   let at = 0;
   function ask() {
-    const w = quiz[i]; line = w; say(w); at = 0;
+    const w = quiz[i]; line = w; say(w); at = 0; missed = false;
     if (big) return spell();
     const four = mix([w, ...mix(words.filter(x => x !== w)).slice(0, 3)]);
     area.innerHTML = `<div class="mid"><div class="word box">${w}${arabic(w)}</div><div class="pics four">${four.map(x => `<button data-w="${x}" aria-label="${x}">${set[x]}</button>`).join('')}</div></div>`;
     area.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { if (busy) return; if (b.dataset.w !== w) return miss(b); b.className = 'seen'; area.querySelector('.word').classList.add('known'); right(); });
   }
-  let bad = 0;
+  let bad = 0, missed = false;
   function spell() {
     const w = quiz[i];
     area.innerHTML = `<div class="mid"><div class="pic">${set[w]}${arabic(w)}</div><div class="slots">${[...w].map((c, k) => `<span class="${k === at ? 'cur' : ''}">${k < at || (k === at && bad > 1) ? c : ''}</span>`).join('')}</div></div>`;
@@ -957,8 +1157,10 @@ RUN.words = ({area, level, big, on, step, miss, win, wait, said}) => {
   if (big) on('keydown', ev => {
     if (busy || !area.querySelector('.pic')) return;
     const k = typed(ev); if (!k) return;
-    if (k !== quiz[i][at]) { bad++; spell(); return miss(area.querySelector('.cur')); }  // after 2 mistakes the letter shows
-    bad = 0; at++; spell(); if (at === quiz[i].length) right(); else sfx('click');
+    if (k !== quiz[i][at]) { if (!missed) recalled(me, quiz[i], false); missed = true; bad++; spell(); return miss(area.querySelector('.cur')); }  // after 2 mistakes the letter shows
+    bad = 0; at++; spell(); if (at < quiz[i].length) return sfx('letter', at - 1, quiz[i].length);
+    if (!missed) recalled(me, quiz[i], true);
+    right();
   });
 
   async function sentences() {
@@ -978,6 +1180,952 @@ RUN.words = ({area, level, big, on, step, miss, win, wait, said}) => {
       });
     }
   }
+};
+
+// The word parts, the same in every scene: a sign with the picture, the letters, the parrot (says the word) and the turtle (says it slowly).
+// learn, first the meaning, then the letters: they see and hear the word in both languages, child p picks its picture out of 3, says it to the parrot and types it with all letters shown,
+// then the other child picks again, says it and types it with only the first letter shown.
+// recall: p sees the picture and hears and reads only the Arabic, and types the word into empty boxes. With the help of the parrot or the turtle it does not count as known.
+// Both end when the word is typed. crew: who has the keyboard and who the mouse; 'board' or 'mouse' lights the one who works now, 'both' lights both.
+const wordParts = ({area, signal, on, miss, wait, said, told}) => {
+  const sign = area.appendChild(div('sign box', `<span></span><div></div><button aria-label="اِسْمَعُوا">${px('parrot')}</button><button aria-label="اِسْمَعُوا بِبُطْءٍ">${px('turtle')}</button><b class="ar" lang="ar" dir="rtl"></b>`));
+  const [pic, boxes, parrot, turtle, arabic] = sign.children, spoken = new Set();
+  let word, typist, shown, at, bad, missed, written, called, blind, lit;
+  // Without sound they say nothing, so they are no help either
+  const speak = slow => { if (blind && written && save.sound) { lit = true; noCount(typist, word); } say(word + slow); };
+  parrot.onclick = () => speak(''); turtle.onclick = () => speak('-slow');
+  // The word in English, then in Arabic
+  const both = async w => { say(w); await said(); await wait(200); say(w + '-ar'); await said(); };
+  // Says an instruction the first time, after that it only stands there
+  const tell = key => { if (spoken.has(key)) { $('task').textContent = LINES[key]; return false; } spoken.add(key); task(key); return true; };
+  const crew = (tool, keys = typist) => { typist = keys; $('side').innerHTML = [0, 1].map(p => { const has = p === typist ? 'board' : 'mouse'; return `<div class="crew box${tool === 'both' || has === tool ? ' on' : ''}">${heroPx(p, lookOf(p))}<b>${PLAYERS[p].name}</b>${px(has)}</div>`; }).join(''); };
+  // Child p gets the keyboard. Says so when it is a change, and waits for the line, a click, or done.
+  const call = async (p, done = new Promise(() => {})) => { if (called !== p) { called = p; task('now' + p); await Promise.race([told(), done]); } };
+  // Only the open boxes change: a letter that still turns, and a button that is being pressed, must stay
+  const draw = () => [...boxes.children].forEach((box, k) => {
+    box.className = k < at ? 'on' : k === at && written ? 'cur' : '';
+    if (k >= at) box.textContent = k >= shown && !(k === at && bad > 1) ? '' : save.small[typist].includes(word[k]) ? word[k] : word[k].toUpperCase();
+  });
+  function show(w, p, n = w.length) {
+    word = w; typist = p; shown = n; at = bad = 0; missed = lit = false; blind = !n;
+    pic.innerHTML = THINGS[w]; pic.className = ''; sign.dataset.word = w; arabic.textContent = ARABIC[w]; boxes.innerHTML = '<kbd></kbd>'.repeat(w.length); draw();
+  }
+  async function type(w, p, n) {
+    const done = new Promise(r => written = r);
+    show(w, p, n); crew('board'); if (n < w.length) hold(true);
+    await call(p, done);
+    if (written && tell(n ? 'copy' : 'recall')) await Promise.race([told(), done]);
+    if (written) say(line = n ? w : w + '-ar');   // from memory they start from the meaning
+    await done; hold(false); pic.className = 'alive'; await Promise.all([both(w), wait(1200)]);   // the last letter lands, and they see the whole word
+    return !missed;
+  }
+  // A new word: the big picture and both languages
+  async function meet(w) {
+    const card = area.appendChild(div('meet box', `<span>${THINGS[w]}</span><p>${w}</p><b class="ar" lang="ar" dir="rtl">${ARABIC[w]}</b>`));
+    line = w; await Promise.all([both(w), wait(2000)]); await wait(300); card.remove();
+  }
+  // Child p hears the word and clicks its picture. at: its place, from 0. Only the mouse works here.
+  async function choose(w, wrong, at) {
+    const all = [...wrong]; all.splice(at, 0, w); word = w;
+    const box = area.appendChild(div('choose', `<div class="box"><button aria-label="اِسْمَعُوا">${px('parrot')}</button><p>${w}</p><button aria-label="اِسْمَعُوا بِبُطْءٍ">${px('turtle')}</button></div>${all.map(x => `<button data-w="${x}"><span>${THINGS[x]}</span></button>`).join('')}`));
+    const [normal, slow] = box.firstChild.querySelectorAll('button'); normal.onclick = () => say(w); slow.onclick = () => say(w + '-slow');
+    let busy = false, tries = 0;
+    const right = new Promise(go => box.querySelectorAll('[data-w]').forEach(b => b.onclick = async ev => {
+      if (busy || !ev.detail) return;   // detail is 0 when a key pressed the button
+      busy = true; tries++;
+      if (b.dataset.w === w) { b.classList.add('yes'); sfx('right'); return go(); }
+      // It does something silly and says what it is
+      const name = div('ar box', ARABIC[b.dataset.w], 'b'); name.lang = 'ar'; name.dir = 'rtl';
+      b.className = 'silly' + tries % 3; b.append(name); sfx('bonk'); say(b.dataset.w + '-ar');
+      await Promise.all([said(), wait(1300)]);
+      b.className = ''; name.remove(); busy = false; say(w);
+    }));
+    if (tell('find')) await Promise.race([told(), right]);
+    line = w; if (!tries) say(w);
+    await right; await wait(500); box.remove();
+  }
+  // Child p says the word to the parrot, and it says it back in a funny way. The game only checks that somebody spoke, never how.
+  // Without a microphone or after a "no" they go on, and the game does not ask again on that day.
+  async function echo(w, p) {
+    if (!save.sound || save.nomic === today()) return;
+    const box = area.appendChild(div('echo box', `<span>${THINGS[w]}</span><p>${w}</p><i class="bird"></i><i class="ear" hidden>${px('mic')}</i>`)), [, , bird, ear] = box.children;
+    const look = (how, cls = '') => bird.innerHTML = px('parrot-' + how, cls), mouth = f => bird.style.setProperty('--f', f);
+    const shout = on => bird.firstChild.classList.toggle('shout', on);
+    let sound = null;
+    look('ear', 'burn'); if (tell('words' + p)) await told();
+    try {
+      for (let k = 0; k < 2 && !sound; k++) {
+        say(line = w); await said();
+        sound = await hear(signal, loud => { ear.hidden = false; ear.style.setProperty('--loud', Math.min(1, loud * 6).toFixed(2)); });
+        ear.hidden = true;
+      }
+      if (sound) {
+        mouth(0); look('talk'); await wait(350);   // it fills its cheeks
+        shout(true); await squawk(sound, signal, loud => mouth(loud > .5 ? 4 + Math.floor(performance.now() / 80) % 2 : loud > .25 ? 3 : loud > .08 ? 2 : 1)); sound = null;
+        for (const f of [5, 4, 5, 3, 1]) { mouth(f); await wait(70); }   // and shuts the beak again
+        shout(false); mouth(6); await wait(400);
+        let over = false; say(w); said().then(() => over = true);
+        for (let i = 0; !over; i++) { mouth([1, 2, 3, 2][i % 4]); await wait(80); }
+        mouth(6); await wait(300);
+      }
+      else { look('shrug', 'shrug'); sfx('soft'); await wait(1300); }
+    } catch { if (signal.aborted) return new Promise(() => {}); save.nomic = today(); store(); }
+    box.remove();
+  }
+  async function learn(w, p) {
+    const spot = Math.floor(rnd(3)), wrong = wrongOnes(w, []);
+    for (const k of [0, 1]) {
+      const child = k ? 1 - p : p;
+      sign.hidden = true; crew('mouse', 1 - child); await call(child);
+      if (!k) await meet(w);
+      await choose(w, k ? wrongOnes(w, wrong) : wrong, (spot + k * (1 + Math.floor(rnd(2)))) % 3);
+      await echo(w, child);
+      sign.hidden = false; await type(w, child, k ? 1 : w.length);
+    }
+  }
+  // The torch of the last door: the first letter of a word from memory. Then the word does not count as known.
+  const light = () => { if (!written || at || shown || bad > 1) return false; shown = 1; lit = true; draw(); return true; };
+  on('keydown', ev => {
+    if (!written) return;
+    const k = typed(ev); if (!k) return;
+    if (k !== word[at]) { if (blind && !missed) recalled(typist, word, false); missed = true; bad++; draw(); return miss(boxes.querySelector('.cur')); }   // after 2 mistakes the letter shows
+    const fresh = !save.small[typist].includes(k);
+    boxes.children[at].innerHTML = fresh ? `<b>${k.toUpperCase()}</b><b>${k}</b>` : k;
+    if (fresh) { save.small[typist] += k; store(); }
+    sfx('letter', at, word.length); bad = 0; at++;
+    if (at < word.length) return draw();
+    if (!blind || (lit && !missed)) typedWord(typist, word); else if (!missed) recalled(typist, word, true);
+    const go = written; written = null; draw(); line = word; go();
+  });
+  return {tell, crew, call, show, type, light, learn, recall: (w, p) => type(w, p, 0)};
+};
+
+// The stage of our land, the same for the opening and for every scene.
+// first: the hero on the left. warm: 1 when the fire already burns. x from the middle of the fireplace, y from the floor, in art pixels.
+const cast = ({area, wait, on}, first, warm = 0) => {
+  const P = parseInt(area.style.getPropertyValue('--p')), cx = Math.round(area.clientWidth / P / 2), floor = Math.round(area.clientHeight / P) - 16;
+  const put = (x, y, html, cls = '', z = 1) => { const d = div('thing ' + cls, html); d.style.cssText = `--x:${cx + x};--y:${floor + y};z-index:${z}`; area.append(d); return d; };
+  const heroes = (left, right = left) => { area.querySelectorAll('.child').forEach(c => c.remove()); put(-84, -36, heroPx(first, lookOf(first), left), 'child', 3); put(46, -36, heroPx(1 - first, lookOf(1 - first), right), 'child', 3); };
+  const go = (el, x, y, ms = 0) => { el.style.transition = ms && !still.matches ? `left ${ms}ms steps(${Math.ceil(ms / 50)}),top ${ms}ms steps(${Math.ceil(ms / 50)})` : 'none'; el.style.setProperty('--x', cx + x); el.style.setProperty('--y', floor + y); return wait(ms); };
+  const sparks = (x, y, n = 6) => { for (let k = 0; k < n; k++) { const s = put(x, y, '', 'spark', 6); s.style.setProperty('--a', rnd(360) + 'deg'); s.onanimationend = () => s.remove(); } };
+  const snow = () => area.insertAdjacentHTML('beforeend', Array.from({length:16}, (_, i) => `<i class="flake" style="left:${i * 6.3 + 1}%;animation-delay:${-i * 37 % 60 / 10}s"></i>`).join(''));
+  area.style.setProperty('--heat', warm); area.innerHTML = '<i class="frost"></i><i class="glow"></i>';
+  const flame = put(0, -5, '', 'flame', 4);
+  const heat = n => { flame.innerHTML = n ? px('blaze' + n, 'burn', () => [0, 1, 2].map(f => blaze(n, f))) : ''; area.style.setProperty('--heat', n / 6); };
+
+  // Zawba'a. face: a key of ZFACE, fat: how many words he has in his belly
+  let storm, belly = 0;
+  const face = (mood, fat = belly) => { belly = fat; storm.firstChild.innerHTML = px(`zawbaa-${mood}${fat}`, 'burn', () => [0, 1, 2].map(f => zawbaa(mood, f, fat))); };
+  const fly = (x, y, ms) => go(storm, x, y, ms);
+  // He whirls in and boasts. In a scene the children press his bubble to go on, in the opening a click skips everything.
+  async function arrive(bubble, fat = 0) {
+    music('zawbaa');
+    storm = put(200, -10, '<b></b>', 'actor cloud', 5); face('grumpy', fat); heroes('idle'); sfx('whirl'); await fly(68, -44, 900);
+    face('boast'); say('zawbaa-laugh'); const b = put(4, -78, `<span>${BUBBLES[bubble]}</span>${bubble === 'mine' ? '<kbd>abc</kbd>' : px('mouse')}`, 'bubble box', 8); b.style.setProperty('--e', 'var(--p)');
+    if (game === 'film') await wait(3300);
+    else { b.classList.add('tap'); await new Promise(go => { b.onclick = go; on('keydown', ev => ['Space', 'Enter'].includes(ev.code) && !ev.repeat && go()); }); sfx('click'); }
+    b.remove();
+  }
+  // He breathes in the words. words: [{el: the sign of the word, gone(): its thing disappears}]
+  async function spoil(bubble, words) {
+    await arrive(bubble);
+    face('suck'); heroes('shock'); sfx('suck'); await wait(700);
+    for (const w of words) { go(w.el, 68, -62, 450); await wait(450); w.el.remove(); w.gone(); face('suck', belly + 1); sfx('gulp'); await wait(150); }
+    await wait(300); face('boast'); say('zawbaa-giggle');
+  }
+  // He wants to leave like a winner, falls on his head over the fireplace, cries, and flies up to x, y
+  async function trip(x, y) {
+    await fly(26, -4, 500); face('shock'); sfx('fall'); music('trip'); sparks(10, -4, 10); storm.classList.add('tumble'); say('zawbaa-scared'); await fly(-4, -46, 300); await fly(-6, 8, 300);
+    storm.classList.replace('tumble', 'over'); face('dizzy'); heroes('laugh'); await wait(1700);
+    storm.classList.remove('over'); face('cry'); say('zawbaa-sad1'); await wait(1900);
+    face('grumpy'); say('zawbaa-angry'); sfx('whirl'); await fly(x, y, 600);
+  }
+
+  // The masked man: time stops, he is at one place after the other, and gone. spots: [x, y, pose, what happens there]
+  async function visit(spots) {
+    const hush = div('hush'); area.append(hush); area.classList.add('stop'); freeze(); await wait(1400);
+    const man = put(0, 0, '<b></b>', 'actor', 8);
+    const beam = async order => { sfx('warp'); for (const f of still.matches ? order.slice(-1) : order) { man.firstChild.innerHTML = px(`beam${f}`, '', () => [teleport(masked('arms'), f)]); await wait(90); } };
+    for (const [x, y, pose, act] of spots) {
+      go(man, x, y); await beam([3, 2, 1]);
+      man.firstChild.innerHTML = px('masked-' + pose, 'burn', () => [0, 1, 2, 3].map(f => masked(pose, f)));
+      await wait(500); await act?.(); await wait(700); await beam([1, 2, 3]); man.firstChild.innerHTML = ''; await wait(120);
+    }
+    man.remove(); hush.remove(); area.classList.remove('stop'); thaw();
+  }
+  return {P, cx, floor, put, heroes, sparks, snow, flame, heat, go, face, fly, arrive, spoil, trip, visit, storm:() => storm};
+};
+
+// The opening of the story, about 35 s. A click or a key skips it.
+RUN.film = async parts => {
+  const {area, on, wait, said} = parts, {P, put, heroes, sparks, snow, heat, go, face, fly, spoil, trip, visit, storm} = cast(parts, 0, 1);
+  const end = () => { save.story = true; store(); ourLand(); };
+  area.classList.add('warm');   // before the evening is there, so it does not fade in
+  area.insertAdjacentHTML('beforeend', `<i class="dusk"></i><button class="skip" aria-label="تَخَطَّوُا الْقِصَّةَ">${px('right').repeat(2)}</button>`);
+  const dusk = night(Math.ceil(area.clientWidth / P), Math.ceil(area.clientHeight / P), true);
+  area.querySelector('.dusk').style.cssText = `background-image:url(${dusk.toDataURL()});background-size:${dusk.width * P}px ${dusk.height * P}px`;
+  on('pointerdown', end, area); on('keydown', ev => { if (!ev.repeat && ['Escape', 'Space', 'Enter'].includes(ev.code)) { ev.preventDefault(); end(); } });
+  const caption = async (key, ms) => { const c = div('caption box', LINES[key]); area.append(c); say(key); await Promise.all([said(), wait(ms)]); c.remove(); };
+
+  heat(6); heroes('cheer');
+  put(-32, -18, px('hearth')); put(-32, -18, px('hearthFront'), '', 5);
+  const [house, tree] = [['home', -128], ['tree', 128]].map(([art, x]) => { const a = put(x, -8, '<b></b>', 'actor', 1); a.firstChild.innerHTML = px(art); return a; });
+  const logs = [put(-14, -14, px('log'), '', 2), put(-12, -20, px('log'), '', 2)], stones = [put(-31, -9, px('pebble'), '', 6), put(18, -9, px('pebble'), '', 6)];
+  const word = (w, x, y, gone) => ({el:put(x, y, `<b class="tag box">${w}</b>`, 'word-tag', 7), gone});
+  const words = [word('house', -128, -54, () => house.firstChild.innerHTML = px('ruin')), word('tree', 128, -56, () => tree.firstChild.innerHTML = px('stump')),
+    word('stone', -34, 14, () => stones.forEach(s => s.remove())), word('wood', 34, 14, () => logs.forEach(l => l.remove())), word('fire', 0, -62, () => { heat(0); area.classList.remove('warm'); snow(); })];
+  await caption('warm', 3400);
+  await spoil('mine', words); await wait(700);
+  heroes('tears'); await caption('stole', 3400);
+  await trip(-84, -42);
+  let map;
+  await visit([[128, -10, 'arms'],
+    [-127, -44, 'point', async () => { sfx('gulp'); storm().classList.add('over'); }],   // one finger, and Zawba'a stands on his head
+    [0, 0, 'arms', async () => { map = put(0, 13, '<b></b>', 'actor', 9); map.firstChild.innerHTML = px('scroll'); sparks(0, 0, 8); sfx('gem'); }]]);
+  face('shock'); say('zawbaa-scared'); heroes('shock'); music('island'); await fly(-240, -70, 700);
+  heroes('cheer'); await caption('unknown', 3200);
+  await go(map, 0, -30, 200); map.classList.add('zoom'); sfx('gift'); await wait(650); end();
+};
+
+// The secret: one shining stone for each level, 4 places. Level 1 gives the letter a.
+const STONE = letter => `<span>${px(letter ? 'shinestone' : 'nostone')}${letter ? `<b>${letter}</b>` : ''}</span>`;
+const stoneRow = () => [save.land.includes(TRAIL.length - 1) || game === 'land' ? 'a' : '', '', '', ''].map(STONE).join('');
+
+// The map of a level. Done places stay built, the next one is lit, the others are dark.
+// places: x, y, name and art as in TRAIL. state: 0 dark, 1 the next one, 2 done. choose: what a click on a place does, with its number.
+// farm: true draws the farm behind it.
+function trailMap(area, places, state, choose, farm) {
+  const P = parseInt(area.style.getPropertyValue('--p')), w = Math.ceil(area.clientWidth / P), h = Math.ceil(area.clientHeight / P), cx = Math.round(area.clientWidth / P / 2), floor = Math.round(area.clientHeight / P) - 16;
+  area.style.backgroundImage = `url(${field(w, h, places.map((t, i) => [cx + t.x, floor + t.y, state(i)]), farm).toDataURL()})`;
+  area.innerHTML = places.map((t, i) => `<button class="thing spot ${['', 'next', 'done'][state(i)]}" data-i="${i}" style="--x:${cx + t.x};--y:${floor + t.y}" ${state(i) ? '' : 'disabled'} aria-label="${t.name}">${px(t.art[+(state(i) === 2)], 'burn')}${state(i) ? `<b class="tag box">${t.name}</b>` : ''}${state(i) === 1 ? px('here', 'go-here') : ''}</button>`).join('');
+  if (farmOpen()) area.insertAdjacentHTML('beforeend', `<div class="foundrow corner box stones">${stoneRow()}</div>`);
+  $('prgs').style.width = places.filter((_, i) => state(i) === 2).length / places.length * 100 + '%'; task('trail');
+  area.querySelectorAll('.spot').forEach(b => b.onclick = () => { sfx('click'); choose(+b.dataset.i); });
+  area.querySelector('.next')?.focus({preventScroll:true});
+}
+// The farm opens after the last door of level 1
+const farmOpen = () => save.land.includes(TRAIL.length - 1);
+RUN.trail = ({area}) => {
+  const P = parseInt(area.style.getPropertyValue('--p')), next = TRAIL.findIndex((_, i) => !save.land.includes(i));
+  trailMap(area, TRAIL, i => save.land.includes(i) ? 2 : +(i === next), i => { game = 'land'; play(i); });
+  area.insertAdjacentHTML('beforeend', `<button class="replay" style="--p:${P / 2}px" aria-label="شَاهِدُوا الْقِصَّةَ مَرَّةً ثَانِيَةً">${px('zawbaa-boast0', 'burn', () => [0, 1, 2].map(f => zawbaa('boast', f)))}${px('right')}${save.story ? '' : '<span class="fresh">جَدِيد</span>'}</button>`);
+  area.querySelector('.replay').onclick = film;
+  if (!farmOpen()) return;
+  area.insertAdjacentHTML('beforeend', `<button class="onward" aria-label="إِلَى الْمَزْرَعَةِ">${px('left')}${px('cow')}${save.farm.length ? '' : '<span class="fresh">جَدِيد</span>'}</button>`);
+  area.querySelector('.onward').onclick = theFarm; area.querySelector('.onward').focus({preventScroll:true});
+};
+RUN.farmmap = ({area}) => {
+  // A scene whose file is not there stays dark, and the next one opens.
+  const places = FARM.map((id, i) => ({name:'', art:['rock', 'rock'], ...farm[id], x:TRAIL[i].x, y:TRAIL[i].y})), next = FARM.findIndex(id => farm[id] && !save.farm.includes(id));
+  trailMap(area, places, i => !farm[FARM[i]] ? 0 : save.farm.includes(FARM[i]) ? 2 : +(i === next), i => { game = 'farm'; play(FARM[i]); }, true);
+  area.insertAdjacentHTML('beforeend', `<button class="onward" style="--p:${parseInt(area.style.getPropertyValue('--p')) / 2}px" aria-label="إِلَى الْخَرِيطَةِ الْأُولَى">${px('campfire', 'burn')}${px('right')}</button>`);
+  area.querySelector('.onward').onclick = ourLand;
+};
+
+// ---------- the ice puzzle ----------
+// The hero slides over the ice until a rock or a snow block stops him. Cells are numbers, 0 to 34, row after row.
+const HARD = 8;   // clicks to break the ice around the thing
+const WIDE = 7, WAYS = {KeyW:-WIDE, KeyA:-1, KeyS:WIDE, KeyD:1};
+// The cells he slides over from cell p. The last one is -1 when nothing stops him and he ends in the snow beside the ice.
+function glide(map, blocks, p, way) {
+  for (const cells = [];;) {
+    const next = p + way;
+    if (!map[next] || (Math.abs(way) === 1 && Math.floor(next / WIDE) !== Math.floor(p / WIDE))) return [...cells, -1];
+    if (map[next] === '#' || blocks.includes(next)) return cells;
+    cells.push(p = next);
+  }
+}
+// The shortest way to G with the snow blocks that are left: its number of slides and the first one, {n, way, block}.
+// block: the cell where a snow block must lie before this slide. null: there is no way from here.
+function solve(map, blocks, p, left) {
+  const goal = map.indexOf('G'), queue = [{p, blocks, left, n:0}], seen = new Set();
+  for (const s of queue) for (const way of Object.values(WAYS)) {
+    const cells = glide(map, s.blocks, s.p, way), stops = cells.length && cells.at(-1) >= 0 ? [[cells.at(-1)]] : [];
+    if (s.left) for (let i = 1; i < cells.length; i++) if (cells[i] >= 0 && cells[i] !== goal) stops.push([cells[i - 1], cells[i]]);
+    for (const [to, block] of stops) {
+      const next = {p:to, blocks:block === undefined ? s.blocks : [...s.blocks, block], left:s.left - (block !== undefined), n:s.n + 1, first:s.first || {way, block}};
+      if (to === goal) return {n:next.n, ...next.first};
+      const key = to + '|' + [...next.blocks].sort(); if (!seen.has(key)) { seen.add(key); queue.push(next); }
+    }
+  }
+  return null;
+}
+// One round. keys: the child on the ice, with W A S D and Backspace. The other child has the mouse: breaks the ice around the thing,
+// puts the snow blocks, and pulls the hero out of the snow.
+const iceRound = ({area, on, wait}, {P, cx, floor, put, sparks, face, fly}, {map, blocks:all, art}, keys) => new Promise(done => {
+  const goal = map.indexOf('G'), watcher = 1 - keys, half = P / 2;
+  const board = div('rink'), top = Math.round((area.clientHeight / P - 132) / 2); area.append(board);
+  board.style.cssText = `--p:${half}px;left:${(cx - 86) * P}px;top:${top * P}px;background-image:url(${rink().toDataURL()})`;
+  const at = (el, c, r) => { el.style.setProperty('--x', 32 + c * 40); el.style.setProperty('--y', 32 + r * 40); }, col = p => p % WIDE, row = p => Math.floor(p / WIDE);
+  const cell = (p, html, cls = '', z = 1) => { const d = div('thing ' + cls, html); d.style.zIndex = z; at(d, col(p), row(p)); board.append(d); return d; };
+  [...map].forEach((c, p) => c === '#' && cell(p, px('boulder')));
+  const thing = cell(goal, '', 'look'), hero = cell(map.indexOf('S'), '', '', 4), snow = board.appendChild(div('')), help = board.appendChild(div('')), aim = cell(0, px('snowblock'), 'aim', 2);
+  const pose = name => { hero.classList.remove('legs'); hero.innerHTML = heroPx(keys, lookOf(keys), name); };
+  const other = put(94, floor > 0 ? -28 : 0, '', '', 7), stock = put(105, -56, '', 'stock', 7), robot = put(90, -122, '', '', 7), pad = put(-144, -42, '', 'keypad', 7);
+  const watch = name => other.innerHTML = heroPx(watcher, lookOf(watcher), name);
+  pad.innerHTML = [['KeyW', 'W', 18, 0], ['KeyA', 'A', 0, 19], ['KeyS', 'S', 18, 19], ['KeyD', 'D', 36, 19], ['Backspace', 'Backspace', 0, 38]].map(([code, name, x, y]) => `<kbd data-code="${code}" style="left:${x * P}px;top:${y * P}px">${name}</kbd>`).join('');
+  // state: where he stands, the snow blocks, and how many of them are frozen because he slid after they were put. past: one state for each move.
+  let state = {p:map.indexOf('S'), blocks:[], fixed:0}, past = [], tries = 0, cracks = 0, busy = false, stuck = false, hint = null;
+  const free = () => all - state.blocks.length, may = p => free() && p !== goal && p !== state.p && map[p] && map[p] !== '#' && !state.blocks.includes(p);
+  function draw() {
+    snow.replaceChildren(); state.blocks.forEach(p => snow.append(cell(p, px('snowblock'), '', 2)));
+    stock.innerHTML = px('snowblock').replace('<i ', `<i style="--p:${half}px" `).repeat(free()); aim.hidden = true;
+    const broken = Math.floor(cracks / 2); thing.innerHTML = px(`${art}Ice${broken}`, '', () => [frozen(SPRITES[art], broken)]) + (cracks ? '' : px('mouse'));
+    // in front of the hero who waits there, so the mouse child sees what to do
+    thing.style.zIndex = state.p === goal ? 5 : 1; thing.style.opacity = state.p === goal ? .7 : 1;
+    // After 3 failed tries the robot shows the next move, until they make it
+    help.replaceChildren(); robot.innerHTML = ''; hint = null; calm(tries >= 3); pad.querySelectorAll('.ask').forEach(k => k.classList.remove('ask'));
+    if (tries < 3 || state.p === goal) return;
+    hint = stuck ? {} : solve(map, state.blocks, state.p, free()) || {};
+    robot.innerHTML = px('robot');
+    if (hint.block !== undefined) return help.append(cell(hint.block, px('snowblock'), 'ghost', 3));
+    const code = Object.keys(WAYS).find(k => WAYS[k] === hint.way) || 'Backspace';
+    pad.querySelector(`[data-code=${code}]`).classList.add('ask');
+    if (hint.way) help.append(cell(state.p + hint.way, px({KeyW:'up', KeyA:'left', KeyS:'down', KeyD:'right'}[code]), 'look', 5));
+  }
+  const change = next => { past.push(state); state = next; };
+  function back(own) {
+    if (busy || !past.length) return;
+    if (own && !stuck && !hint) tries++;
+    state = past.pop(); stuck = false; hero.style.transition = 'none'; at(hero, col(state.p), row(state.p)); pose('idle'); watch('idle'); face('grumpy'); sfx('gulp'); draw();
+  }
+  async function finish() {
+    if (state.p !== goal || cracks < HARD || busy) return;
+    busy = true; thing.remove(); pose('cheer'); watch('cheer'); face('shock'); say('zawbaa-scared'); sfx('win'); await wait(1500);
+    [board, other, stock, robot, pad].forEach(e => e.remove()); done();
+  }
+  async function slide(way) {
+    const cells = glide(map, state.blocks, state.p, way);
+    if (!cells.length) { sfx('soft'); return; }
+    const good = hint && hint.block === undefined && hint.way === way, end = cells.at(-1), from = state.p + way * (cells.length - 1);
+    busy = true; aim.hidden = true; help.replaceChildren(); sfx('whirl'); pose('cheer');
+    const c = end < 0 ? col(from) + (Math.abs(way) === 1 ? way * .9 : 0) : col(end), r = end < 0 ? row(from) + (Math.abs(way) === 1 ? 0 : Math.sign(way) * .9) : row(end), ms = cells.length * 130;
+    hero.style.transition = still.matches ? 'none' : `left ${ms}ms steps(${cells.length * 6}),top ${ms}ms steps(${cells.length * 6})`; at(hero, c, r); await wait(ms);
+    busy = false;
+    if (end < 0) {
+      change(state); stuck = true; tries++; hero.classList.add('legs'); hero.innerHTML = px(`heap${keys}${lookOf(keys).o}`, '', () => heap(keys, lookOf(keys).o)).replace('<i ', `<i style="--p:${P}px;margin:${-30 * half}px ${-20 * half}px" `);
+      sfx('bonk'); watch('laugh'); face('boast'); say('zawbaa-giggle'); return draw();
+    }
+    if (good) tries = 2; else if (past.some(s => s.p === end && s.blocks.length === state.blocks.length)) tries++;   // he only goes round and round
+    change({p:end, blocks:state.blocks, fixed:state.blocks.length}); sfx('click'); pose('idle'); draw(); finish();
+  }
+  on('keydown', ev => {
+    if (!board.isConnected || ev.repeat || ev.ctrlKey || ev.altKey || ev.metaKey) return;
+    const key = pad.querySelector(`[data-code="${ev.code}"]`); if (!key) return;
+    ev.preventDefault(); key.classList.add('hit'); setTimeout(() => key.classList.remove('hit'), 150);
+    if (busy || state.p === goal) return;
+    if (ev.code === 'Backspace') back(true); else if (!stuck) slide(WAYS[ev.code]);
+  });
+  const under = ev => { const b = board.getBoundingClientRect(), c = Math.floor(((ev.clientX - b.x) / half - 32) / 40), r = Math.floor(((ev.clientY - b.y) / half - 32) / 40); return c >= 0 && c < WIDE && r >= 0 && r < 5 ? r * WIDE + c : -1; };
+  board.onpointermove = ev => { const p = under(ev); aim.hidden = busy || stuck || p < 0 || !may(p); if (p >= 0) at(aim, col(p), row(p)); };
+  board.onpointerleave = () => aim.hidden = true;
+  board.onpointerdown = ev => {
+    if (stuck && ev.target.closest('.legs')) return back();
+    const p = under(ev);
+    if (p === goal && cracks < HARD) { cracks++; sfx(cracks < HARD ? 'click' : 'gem'); draw(); return finish(); }
+    if (busy || stuck || p < 0 || state.p === goal) return;
+    const i = state.blocks.indexOf(p);
+    if (i >= state.fixed) change({...state, blocks:state.blocks.filter(b => b !== p)});
+    else if (may(p)) change({...state, blocks:[...state.blocks, p]});
+    else return i >= 0 && sfx('soft');
+    sfx('gem'); draw();
+  };
+  pose('idle'); watch('idle'); face('grumpy'); fly(-117, -50, 500); draw();
+});
+
+// ---------- the house puzzle ----------
+// Falling blocks. A cell is x + 8 * y, y from the floor. A piece comes in from row SPAWN, the sneeze row.
+const PIECES = {I:['xxxx'], O:['xx', 'xx'], L:['x.', 'x.', 'xx'], J:['.x', '.x', 'xx'], T:['xxx', '.x.'], S:['.xx', 'xx.'], Z:['xx.', '.xx'], i:['xx']};
+// map: the top row first, x the shadow of the house, D the door. queue: the pieces, the first 3 that are left can be picked.
+const HOUSE = [
+  {tell:'pick', queue:'LIJ', map:['.xxxxxx.', '.xxxxxx.']},
+  {tell:'around', queue:'iLOI', map:['.xxxxxx.', '.xxDDxx.', '.xxDDxx.']},
+  {tell:'onroof', queue:'TZTOS', map:['...xx...', '..xxxx..', '.xxxxxx.', 'xxxxxxxx']}];
+const BW = 8, SPAWN = 4;
+function turned(name, r) {
+  let cells = PIECES[name].flatMap((row, j, all) => [...row].flatMap((c, i) => c === 'x' ? [[i, all.length - 1 - j]] : []));
+  for (let k = 0; k < r % 4; k++) { const wide = Math.max(...cells.map(c => c[0])); cells = cells.map(([x, y]) => [y, wide - x]); }
+  return cells;
+}
+const fits = (full, cells, x, y) => cells.every(([a, b]) => x + a >= 0 && x + a < BW && y + b >= 0 && !full.has(x + a + BW * (y + b)));
+const dropped = (full, cells, x, y) => { while (fits(full, cells, x, y - 1)) y--; return y; };
+const ids = (cells, x, y) => cells.map(([a, b]) => x + a + BW * (y + b));
+const cellsOf = (map, sign) => new Set(map.flatMap((row, j) => [...row].flatMap((c, i) => c === sign ? [i + BW * (map.length - 1 - j)] : [])));
+// The next move of a way that fills the shadow: {i: the piece in the queue, r: its turns, x}. null: there is none.
+// full: the taken cells (with the door), left: the places in the queue that are not used yet, in order.
+function plan(shadow, full, queue, left) {
+  for (const i of left.slice(0, 3)) for (let r = 0; r < 4; r++) {
+    const cells = turned(queue[i], r);
+    for (let x = 0; x < BW; x++) {
+      if (!fits(full, cells, x, SPAWN)) continue;
+      const put = ids(cells, x, dropped(full, cells, x, SPAWN));
+      if (put.every(c => shadow.has(c)) && (left.length === 1 || plan(shadow, new Set([...full, ...put]), queue, left.filter(k => k !== i)))) return {i, r, x};
+    }
+  }
+  return null;
+}
+// One round of the house. keys: the child who steers with A D W S. The other child picks the next piece with the mouse.
+const houseRound = ({area, on, wait, loop}, {P, cx, floor, put, face}, {map, queue}, keys, tell) => new Promise(done => {
+  const shadow = cellsOf(map, 'x'), door = cellsOf(map, 'D'), roof = map.length === 4;
+  const board = div('house'); area.append(board); board.style.cssText = `left:${(cx - 60) * P}px;top:${(floor - 120) * P}px`;
+  const cell = (c, cls, fill) => { const d = div(cls, '', 'i'); d.style.cssText = `--x:${c % BW};--y:${Math.floor(c / BW)};--f:${fill}`; return d; };
+  const colour = i => (roof ? ['#d9433b', '#f0706a', '#a8322c'] : ['#d9873f', '#e8b05c', '#b8623a'])[i % 3];
+  const watcher = 1 - keys, other = put(94, -36, '', '', 7), writer = put(-101, -92, '', '', 7), robot = put(-122, -130, '', '', 7), pad = put(-121, -48, '', 'keypad four', 7);
+  const watch = (a, b) => { other.innerHTML = heroPx(watcher, lookOf(watcher), a); writer.innerHTML = heroPx(keys, lookOf(keys), b || a); };
+  pad.innerHTML = [['KeyW', 'W', 18, 0], ['KeyA', 'A', 0, 19], ['KeyS', 'S', 18, 19], ['KeyD', 'D', 36, 19]].map(([code, name, x, y]) => `<kbd data-code="${code}" style="left:${x * P}px;top:${y * P}px">${name}</kbd>`).join('');
+  const tray = [0, 1, 2].map(k => { const b = put(64, -122 + k * 36, '', 'piece box', 7); b.outerHTML = `<button class="thing piece box" style="${b.style.cssText}"></button>`; return area.lastElementChild; });
+  // cur: the falling piece. past: the pieces that lie, with their cells. tries: sneezes.
+  let cur = null, past = [], tries = 0, busy = false, over = false, time = 0, hint = null;
+  const left = () => [...queue].map((_, i) => i).filter(i => !past.some(p => p.i === i));
+  const full = () => new Set([...door, ...past.flatMap(p => p.cells)]);
+  const next = () => plan(shadow, full(), queue, left());
+  function draw() {
+    board.replaceChildren(...[...shadow].map(c => cell(c, 'shade')), ...[...door].map(c => cell(c, 'door')), ...past.flatMap(p => p.cells.map(c => cell(c, 'brick', colour(p.i)))));
+    hint = tries >= 3 && !busy && !over ? next() : null; robot.innerHTML = hint ? px('robot') : ''; calm(tries >= 3);
+    if (hint) { const cells = turned(queue[hint.i], hint.r); board.append(...ids(cells, hint.x, dropped(full(), cells, hint.x, SPAWN)).map(c => cell(c, 'aim'))); }
+    if (cur) board.append(...ids(turned(queue[cur.i], cur.r), cur.x, cur.y).map(c => cell(c, 'brick falling', colour(cur.i))));
+    const show = left().filter(i => !over).slice(0, 3);
+    tray.forEach((b, k) => {
+      const i = show[k]; b.hidden = i === undefined; if (b.hidden) return;
+      const cells = turned(queue[i], 0), w = Math.max(...cells.map(c => c[0])) + 1, h = Math.max(...cells.map(c => c[1])) + 1;
+      b.dataset.i = i; b.className = 'thing piece box' + (cur?.i === i ? ' on' : '') + (hint?.i === i && cur?.i !== i ? ' ask' : '');
+      b.innerHTML = `<span style="--w:${w};--h:${h}">${cells.map(([x, y]) => `<i class="brick" style="--x:${x};--y:${y};--f:${colour(i)}"></i>`).join('')}</span>`;
+    });
+    // the key the robot wants now
+    let ask = '';
+    if (hint && cur?.i === hint.i) ask = String(turned(queue[cur.i], cur.r).sort()) !== String(turned(queue[cur.i], hint.r).sort()) ? 'KeyW' : cur.x > hint.x ? 'KeyA' : cur.x < hint.x ? 'KeyD' : 'KeyS';
+    pad.querySelectorAll('kbd').forEach(k => k.classList.toggle('ask', k.dataset.code === ask));
+  }
+  // Zawba'a sneezes: the last 3 pieces fly off, and more if the house still cannot be finished with what lies.
+  async function sneeze() {
+    busy = true; tries++; face('suck'); watch('shock'); sfx('suck'); await wait(700);
+    let off = past.splice(-3); while (!next()) off = [...past.splice(-1), ...off];
+    face('boast'); say('zawbaa-scared'); sfx('whirl'); watch('laugh'); draw();
+    const flying = off.flatMap(p => p.cells.map(c => cell(c, 'brick', colour(p.i)))); board.append(...flying); void board.offsetWidth; flying.forEach(f => f.classList.add('blown'));
+    await wait(1100); busy = false; face('grumpy'); watch('idle'); draw(); tell('sneeze');
+  }
+  async function land() {
+    past.push({i:cur.i, cells:ids(turned(queue[cur.i], cur.r), cur.x, cur.y)}); cur = null; sfx('put');
+    const all = past.flatMap(p => p.cells);
+    if (all.length === shadow.size && all.every(c => shadow.has(c))) {
+      over = busy = true; draw(); watch('cheer'); face('shock'); say('zawbaa-scared'); sfx('win'); await wait(1800);
+      [board, other, writer, robot, pad, ...tray].forEach(e => e.remove()); return done();
+    }
+    if (!left().length || all.some(c => c >= BW * SPAWN) || (tries >= 3 && !next())) { draw(); return sneeze(); }
+    draw();
+  }
+  tray.forEach(b => b.onclick = () => { if (busy || cur?.i === +b.dataset.i) return; cur = {i:+b.dataset.i, r:0, x:3, y:SPAWN}; time = 0; sfx('pick'); draw(); });
+  on('keydown', ev => {
+    if (!board.isConnected || ev.repeat || ev.ctrlKey || ev.altKey || ev.metaKey) return;
+    const key = pad.querySelector(`[data-code="${ev.code}"]`); if (!key) return;
+    ev.preventDefault(); key.classList.add('hit'); setTimeout(() => key.classList.remove('hit'), 150);
+    if (busy || !cur) return;
+    if (ev.code === 'KeyS') { cur.y = dropped(full(), turned(queue[cur.i], cur.r), cur.x, cur.y); return land(); }
+    const r = cur.r + (ev.code === 'KeyW'), cells = turned(queue[cur.i], r), step = {KeyA:[-1], KeyD:[1], KeyW:[0, -1, 1, -2, 2, -3]}[ev.code].find(d => fits(full(), cells, cur.x + d, cur.y));
+    if (step === undefined) return sfx('soft');
+    cur.r = r % 4; cur.x += step; sfx('click'); draw();
+  });
+  // One row in 1.5 s, never faster. While the robot shows the way the piece waits.
+  loop(dt => {
+    if (!cur || busy || over || hint || (time += dt) < 1.5) return;
+    time = 0; if (!fits(full(), turned(queue[cur.i], cur.r), cur.x, cur.y - 1)) return land();
+    cur.y--; draw();
+  });
+  watch('idle'); face('grumpy'); draw();
+});
+
+// ---------- the wind puzzle ----------
+// ropes: as many as there are light things. art: [picture, weight], the lightest first; without weights they are dealt out anew each time.
+// away: how long he looks away, in seconds. fake: how often he only pretends to turn round. tools/wind-test.cjs proves that a slow child can do each round.
+const WIND = [
+  {tell:'sneak', ropes:1, away:[2.6, 3.6], fake:0, art:[['giftbox', 1], ['pebble', 2]]},
+  {tell:'weigh', ropes:2, away:[2.2, 3], fake:0, art:[['bighat', 1], ['crate', 2], ['log', 3], ['boulder', 4]]},
+  {tell:'trick', ropes:2, away:[1.8, 2.6], fake:.5, art:[['sack0'], ['sack1'], ['sack2'], ['sack3'], ['sack4']]}];
+const lightest = (weights, n) => weights.map((_, i) => i).sort((a, b) => weights[a] - weights[b]).slice(0, n);
+// The hero walks from START to REACH. WARN: his head turns before he looks. MERCY: a step in the first moment of the look is forgiven.
+const START = -140, REACH = 58, PACE = 38, BACK = 50, WARN = 1, MERCY = .35;
+const between = ([a, b]) => a + Math.random() * (b - a);
+// One moment of the sneaking. s: {x, mood: away, warn, look or fake, left: seconds of this mood, open: how long he looks already, fakes: in a row}
+// Gives 'caught', 'there' or nothing.
+function sneak(s, walks, dt, round) {
+  if ((s.left -= dt) <= 0) {
+    if (s.mood === 'away') { s.mood = 'warn'; s.left = WARN; s.fakes = 0; }
+    else if (s.mood === 'look' && round.fake && !s.fakes && (!s.tricked || Math.random() < round.fake)) { s.mood = 'fake'; s.left = .8; s.fakes++; s.tricked = true; }
+    else if (s.mood === 'look') { s.mood = 'away'; s.left = between(round.away); }
+    else { s.mood = 'look'; s.open = 0; s.left = between([1.4, 2]); }
+  }
+  if (s.mood === 'look') s.open += dt;
+  if (!walks) return;
+  if (s.mood === 'look') { if (s.open < MERCY) return; s.x = Math.max(START, s.x - BACK); s.mood = 'away'; s.left = between(round.away); return 'caught'; }
+  s.x += PACE * dt;
+  if (s.x >= REACH) return 'there';
+}
+// The wind itself: white lines over the whole screen
+const gale = area => { for (let i = 0; i < 14; i++) { const d = div('streak', '', 'i'); d.style.top = 4 + i * 6.8 + '%'; d.style.animationDelay = -i * 37 % 50 / 100 + 's'; area.append(d); } };
+// One round. keys: the child who sneaks to Zawba'a with D and takes the ropes back, and calls the wind with the long key. The other child weighs and ties.
+const windRound = ({area, on, wait, loop}, {P, cx, floor, put, face, fly, go, sparks}, round, keys, tell) => new Promise(done => {
+  const weights = round.art.map(a => a[1]), order = mix(round.art.map((_, i) => i)); if (!weights[0]) mix(round.art.map((_, i) => i + 1)).forEach((w, i) => weights[i] = w);
+  const light = lightest(weights, round.ropes), watcher = 1 - keys;
+  area.classList.add('windy');
+  const gaze = put(-134, -30, '', 'gaze', 2), alarm = put(82, -26, '', 'word-tag alarm', 8), pad = put(-146, -122, '', 'keypad two', 7), robot = put(-144, -80, '', '', 7);
+  const prop = put(-4, -80, '', 'prop', 5), beam = put(-60, -84, '', 'beam', 6), hero = put(START, -28, '', '', 4), other = put(106, -88, '', '', 7);
+  pad.innerHTML = [['KeyD', 'D', 14, 0], ['Space', 'Space', 0, 19]].map(([code, name, x, y]) => `<kbd data-code="${code}" style="left:calc(${x}*var(--p));top:calc(${y}*var(--p))">${name}</kbd>`).join('');
+  const [dKey, space] = pad.children;
+  const button = (cls, html, act) => { const b = div('thing ' + cls, html, 'button'); b.onclick = act; area.append(b); return b; };
+  const at = (el, x, y) => { el.style.setProperty('--x', cx + x); el.style.setProperty('--y', floor + y); };
+  let pose = ''; const looks = (name, his = name) => { if (pose !== name) hero.innerHTML = heroPx(keys, lookOf(keys), pose = name); other.innerHTML = heroPx(watcher, lookOf(watcher), his); };
+  // tied: things with a rope. pans: the left and the right thing on the seesaw. won: ropes the children have. hand: the mouse child holds a rope.
+  const s = {x:START, mood:'away', left:round.away[1], fakes:0}, tied = new Set(), pans = [null, null];
+  let won = 0, hand = false, held = false, busy = false, stun = false, caught = 0, wrong = 0, oldest = 0, shown = '', hint = null;
+  const loads = round.art.map(([art], i) => button('load box', px(art, '').replace('<i ', `<i style="--p:${art === 'boulder' ? P / 2 : P}px" `), () => press(i)));
+  const coils = Array.from({length:round.ropes}, (_, k) => button('coil box', px('rope'), () => { if (busy || k >= won || !left()) return; hand = !hand; sfx('click'); draw(); }));
+  const left = () => won - tied.size;
+  function draw() {
+    const [a, b] = pans.map(i => i === null ? 0 : weights[i]), tilt = Math.sign(b - a), wide = order.length * 36;
+    if (!left()) hand = false;
+    beam.style.setProperty('--tilt', tilt * 8 + 'deg');
+    order.forEach((i, k) => {
+      const pan = pans.indexOf(i), el = loads[i];
+      if (pan < 0) at(el, k * 36 - wide / 2 + 1, -64); else at(el, pan ? 25 : -59, -115 + (pan ? tilt : -tilt) * 6);
+      el.classList.remove('fly'); el.querySelector('.s-tie')?.remove(); if (tied.has(i)) el.insertAdjacentHTML('beforeend', px('tie'));
+    });
+    // ropes: first the ones on the shelf of the mouse child, then the ones Zawba'a keeps. A rope around a thing is not here.
+    coils.forEach((c, k) => { c.hidden = k < won && k >= left(); at(c, k < won ? 94 + k * 27 : 64 - (k - won) * 26, k < won ? -122 : -8); c.classList.toggle('on', hand && k === left() - 1); });
+    area.classList.toggle('rope', hand);
+    const ready = won === round.ropes && !left(); space.classList.toggle('ask', ready && !busy); if (ready && !busy) tell('ready');
+    // After 3 wrong storms the robot shows the next move of the mouse child: take off, take a rope, tie
+    hint = null; if (wrong >= 3 && !busy) { const off = [...tied].find(i => !light.includes(i)); hint = off !== undefined ? loads[off] : !left() ? null : hand ? loads[light.find(i => !tied.has(i))] : coils[left() - 1]; }
+    [...loads, ...coils].forEach(e => e.classList.toggle('ask', e === hint));
+    const helps = caught >= 3 && won < round.ropes || wrong >= 3; robot.innerHTML = helps ? px('robot') : ''; calm(helps);
+  }
+  function press(i) {
+    if (busy) return;
+    const pan = pans.indexOf(i);
+    if (tied.has(i)) { tied.delete(i); sfx('soft'); }
+    else if (hand) { tied.add(i); hand = false; if (pan >= 0) pans[pan] = null; sfx('gem'); }
+    else if (pan >= 0) { pans[pan] = null; sfx('soft'); }
+    else { const to = pans.includes(null) ? pans.indexOf(null) : oldest; pans[to] = i; oldest = 1 - to; sfx('click'); }
+    draw();
+  }
+  // He blows him back over the snow: a big face, head over heels
+  async function tumble(x) { stun = true; sfx('fall'); looks('shock', 'laugh'); hero.classList.add('tumble'); await go(hero, x, -28, 600); hero.classList.remove('tumble'); hero.style.transition = 'none'; looks('laugh'); await wait(700); if (!busy) looks('idle'); stun = false; }
+  async function take() {
+    held = false; s.x = START; s.mood = 'away'; s.left = round.away[1]; caught = 0; won++; sfx('gem'); draw(); sparks(REACH + 20, 0, 8);
+    show('shock'); say('zawbaa-angry'); tell('weigh'); await tumble(START); show('away');
+  }
+  const show = mood => { shown = mood; face({warn:'side', fake:'side', look:'grumpy'}[mood] || mood); gaze.classList.toggle('on', mood === 'look'); alarm.innerHTML = mood === 'warn' || mood === 'fake' ? '<b class="tag box">!</b>' : ''; };
+  // The storm. What is light and has no rope flies away, the first one onto a head.
+  async function blow() {
+    busy = true; held = false; pans.fill(null); draw(); looks('shock'); show('suck'); sfx('suck'); await wait(800);
+    sfx('whirl'); gale(area); const off = light.filter(i => !tied.has(i)), onto = wrong % 2 ? [109, -114] : [START + 3, -56];
+    off.forEach((i, k) => { loads[i].classList.add('fly'); loads[i].querySelector('.s-tie')?.remove(); k ? at(loads[i], -240, -90) : at(loads[i], ...onto); });
+    await wait(1300); area.querySelectorAll('.streak').forEach(e => e.remove());
+    if (!off.length) {
+      show('dizzy'); looks('cheer'); say('zawbaa-sad1'); sfx('win'); await wait(1800);
+      area.classList.remove('windy', 'rope'); [gaze, alarm, pad, robot, prop, beam, hero, other, ...loads, ...coils].forEach(e => e.remove()); return done();
+    }
+    wrong++; sfx('bonk'); show('boast'); say('zawbaa-laugh'); looks('laugh'); await wait(2200);
+    // He takes one rope back, so the other child has to sneak again. Not when the robot helps.
+    tied.clear(); won = round.ropes - (wrong < 3); s.x = START; s.mood = 'away'; s.left = round.away[1];
+    busy = false; looks('idle'); show('away'); draw(); tell('flew');
+  }
+  on('keydown', ev => {
+    if (!hero.isConnected || ev.ctrlKey || ev.altKey || ev.metaKey) return;
+    if (ev.code === 'Space') { ev.preventDefault(); if (ev.repeat || busy || stun) return; if (won === round.ropes && !left()) blow(); else sfx('soft'); }
+    if (ev.code === 'KeyD' && !ev.repeat) held = !busy;
+  });
+  on('keyup', ev => { if (ev.code === 'KeyD') held = false; }); on('blur', () => held = false);
+  loop(dt => {
+    if (!hero.isConnected || busy || stun) return;
+    const active = won < round.ropes, walks = held && active;
+    dKey.classList.toggle('hit', walks);
+    if (!active) { if (shown !== 'away') show('away'); dKey.classList.remove('ask', 'no'); return looksIdle(); }
+    const old = s.x, what = sneak(s, walks, dt, round);
+    if (caught >= 3) { dKey.classList.toggle('ask', s.mood === 'away'); dKey.classList.toggle('no', s.mood !== 'away'); }
+    if (what === 'there') { dKey.classList.remove('ask', 'no'); return take(); }
+    if (what === 'caught') { held = false; caught++; draw(); show('boast'); say('zawbaa-giggle'); return tumble(s.x).then(() => show(s.mood)); }
+    if (shown !== s.mood) { show(s.mood); if (s.mood === 'warn') sfx('minute'); }
+    if (s.x !== old) { hero.style.setProperty('--x', cx + Math.round(s.x)); if (pose !== 'step') looks('step', 'idle'); } else looksIdle();
+  });
+  const looksIdle = () => { if (pose !== 'idle') looks('idle'); };
+  fly(118, 8, 500); looks('idle'); show('away'); draw();
+});
+
+// ---------- the pipe puzzle ----------
+// sol: every pipe as it must stand, type + quarter turns. I straight, L corner, T fork. src: where water comes in {c: cell, side, warm}, seed: where it must go out.
+// gates: pipes the keyboard child opens and closes with a letter. They and the frozen one cannot be turned.
+// Sides: 0 up, 1 right, 2 down, 3 left. tools/pipes-test.cjs proves that each round can be solved.
+const ENDS = {I:[0, 2], L:[0, 1], T:[1, 2, 3]};
+const PIPES = [
+  {tell:'turn', w:3, sol:['L2 I1 L1', 'L0 I1 L2', 'L3 I0 L0'], src:[{c:0, side:3}], seed:{c:8, side:1}, gates:[]},
+  {tell:'gates', w:4, sol:['L1 I1 L2 I0', 'I1 T0 I1 L3', 'L2 L0 L2 I1', 'I0 L1 L0 I1'], src:[{c:4, side:3}], seed:{c:15, side:1}, gates:[{c:6, key:'W', open:true}]},
+  {tell:'warmfirst', w:5, sol:['I1 L2 L1 I1 L0', 'L0 I0 I1 L3 I0', 'I1 T2 L2 I0 L1', 'L1 I1 L0 I1 L3'], src:[{c:0, side:3, warm:true}, {c:10, side:3}], seed:{c:14, side:1},
+    gates:[{c:0, key:'A', open:false}, {c:10, key:'W', open:false}], frozen:18}];
+const cellsIn = R => R.sol.join(' ').split(' ').map(t => ({type:t[0], rot:+t[1]}));
+const endsOf = (type, rot) => ENDS[type].map(d => (d + rot) % 4);
+const fixed = (R, c) => c === R.frozen || R.gates.some(g => g.c === c);
+// Where the water goes. rot: the turns of every cell, open: one flag for each gate, frozen: the frozen cell or null.
+function waterFlow(R, rot, open, frozen) {
+  const cells = cellsIn(R), h = R.sol.length, shut = c => R.gates.some((g, k) => g.c === c && !open[k]);
+  const on = R.src.filter(s => !shut(s.c)), warm = on.length > 0 && on.every(s => s.warm), queue = on.map(s => [s.c, s.side]), wet = [];
+  let leak = null, reached = false, melted = false;
+  for (let i = 0; i < queue.length; i++) {
+    const [c, from] = queue[i], ends = endsOf(cells[c].type, rot[c]);
+    if (shut(c)) continue;
+    if (!ends.includes(from)) { leak ??= {c, side:from}; continue; }
+    if (wet.includes(c)) continue;
+    if (c === frozen) { if (warm) { melted = true; wet.push(c); } continue; }   // the warm water stays there and melts it
+    wet.push(c);
+    for (const d of ends) {
+      if (d === from) continue;
+      if (c === R.seed.c && d === R.seed.side) { reached = true; continue; }
+      if (R.src.some(s => s.c === c && s.side === d)) continue;
+      const x = c % R.w + [0, 1, 0, -1][d], y = Math.floor(c / R.w) + [-1, 0, 1, 0][d];
+      if (x < 0 || x >= R.w || y < 0 || y >= h) leak ??= {c, side:d}; else queue.push([x + R.w * y, (d + 2) % 4]);
+    }
+  }
+  return {wet, warm, leak, reached, melted};
+}
+// The next move of the way in sol: {cell} to turn, {gate} to press, or {tap}. A frozen pipe needs the first gate (warm) alone, then the second.
+function pipeHint(R, rot, open, frozen) {
+  const cells = cellsIn(R), want = R.gates.map((g, k) => !!R.frozen && (frozen === null ? k === 1 : k === 0));
+  const c = waterFlow(R, cells.map(e => e.rot), want, frozen).wet.find(c => !fixed(R, c) && String(endsOf(cells[c].type, rot[c]).sort()) !== String(endsOf(cells[c].type, cells[c].rot).sort()));
+  if (c !== undefined) return {cell:c};
+  const k = want.findIndex((w, k) => w !== open[k]);
+  return k < 0 ? {tap:true} : {gate:k};
+}
+// One pipe: its picture, and the letter of its gate
+const pipeArt = (type, key) => { const d = ENDS[type].map(d => 'M13 13' + ['V0', 'H26', 'V26', 'H0'][d]).join(''); return `<svg viewBox="0 0 26 26" shape-rendering="crispEdges"><path d="${d}" stroke="#1b1426" stroke-width="12"/><path class="water" d="${d}" stroke-width="8"/></svg>${key ? `<kbd>${key}</kbd>` : ''}`; };
+// The pipes on the screen. keys: the child who opens the gates and holds the long key. The other child turns the pipes and clicks the tap: both together start the water.
+const pipeRound = ({area, on, wait}, {P, cx, floor, put, face, go, sparks}, R, keys, tell) => new Promise(done => {
+  const cells = cellsIn(R), h = R.sol.length, gx = -R.w * 13, gy = -h * 26 - 16, watcher = 1 - keys, at = c => [gx + c % R.w * 26, gy + Math.floor(c / R.w) * 26];
+  const open = R.gates.map(g => g.open); let rot, frozen = R.frozen ?? null, tries = 0, busy = false, held = false;
+  do rot = cells.map((e, c) => fixed(R, c) ? e.rot : Math.floor(rnd(4))); while (waterFlow(R, rot, R.gates.map(() => false), null).reached);
+  const button = (x, y, cls, html, act) => { const b = div('thing ' + cls, html, 'button'); b.style.cssText = `--x:${cx + x};--y:${floor + y}`; b.onclick = act; area.append(b); return b; };
+  const pipes = cells.map((e, c) => {
+    return button(...at(c), 'pipe' + (fixed(R, c) ? ' fixed' : ''), pipeArt(e.type, R.gates.find(g => g.c === c)?.key),
+      () => { if (busy || fixed(R, c)) return sfx('soft'); rot[c]++; sfx('click'); draw(); });
+  });
+  const ends = [...R.src.map(s => put(at(s.c)[0] - 18, at(s.c)[1], s.warm ? '🔥' : '💧', 'end', 6)), put(at(R.seed.c)[0] + 26, at(R.seed.c)[1], '🌰', 'end', 6)];
+  const tap = button(96, -110, 'tapper box', '🚰', () => { if (busy) return; if (held) return run(); sfx('soft'); tell('together'); });
+  const pad = put(-136, -112, R.gates.map((g, k) => `<kbd data-code="Key${g.key}" style="left:calc(${k * 19}*var(--p));top:0">${g.key}</kbd>`).join('') + '<kbd data-code="Space" style="left:0;top:calc(19*var(--p))">Space</kbd>', 'keypad', 7);
+  const writer = put(-132, -66, '', '', 4), other = put(92, -68, '', '', 4), robot = put(-130, -28, '', '', 7);
+  const watch = (a, b = a) => { writer.innerHTML = heroPx(keys, lookOf(keys), a); other.innerHTML = heroPx(watcher, lookOf(watcher), b); };
+  function draw() {
+    pipes.forEach((p, c) => { p.firstChild.style.setProperty('--r', rot[c]); p.classList.toggle('ice', c === frozen); p.classList.toggle('shut', R.gates.some((g, k) => g.c === c && !open[k])); });
+    const hint = tries >= 3 && !busy ? pipeHint(R, rot, open, frozen) : null, space = pad.querySelector('[data-code="Space"]');
+    robot.innerHTML = tries >= 3 ? px('robot') : ''; calm(tries >= 3);
+    pipes.forEach((p, c) => p.classList.toggle('ask', hint?.cell === c));
+    R.gates.forEach((g, k) => pad.querySelector(`[data-code="Key${g.key}"]`).classList.toggle('ask', hint?.gate === k));
+    space.classList.toggle('ask', !!hint?.tap && !held); space.classList.toggle('hit', held);
+    tap.classList.toggle('ready', held); tap.classList.toggle('ask', !!hint?.tap);
+  }
+  // The water, cell after cell. A leak sprays Zawba'a and the child at the tap in turn.
+  async function run() {
+    busy = true; draw(); sfx('suck'); const f = waterFlow(R, rot, open, frozen);
+    for (const c of f.wet) { pipes[c].classList.add('wet'); pipes[c].classList.toggle('warm', f.warm); sfx('click'); await wait(130); }
+    await wait(400);
+    if (f.leak) {
+      const [x, y] = at(f.leak.c), onto = tries % 2 ? [112, -48] : [115, -16], drop = put(x + 13, y + 13, '💦', 'drop', 9);
+      tries++; sfx('whirl'); await wait(50); await go(drop, ...onto, 500); drop.remove(); sparks(...onto, 8); sfx('bonk');
+      if (tries % 2) { face('shock'); say('zawbaa-scared'); } else watch('idle', 'shock');
+      tell('leak'); await wait(1200);
+    } else if (f.melted) {
+      frozen = null; sfx('gift'); sparks(at(R.frozen)[0] + 13, at(R.frozen)[1] + 13, 10); tell('melted'); await wait(900);
+    } else if (f.reached) {
+      sfx('win'); watch('cheer'); face('shock'); say('zawbaa-scared'); sparks(at(R.seed.c)[0] + 36, at(R.seed.c)[1] + 13, 10); await wait(1800);
+      [...pipes, ...ends, tap, pad, writer, other, robot].forEach(e => e.remove()); return done();
+    } else { tries++; face('boast'); say('zawbaa-laugh'); tell(frozen !== null && f.wet.length ? 'warmfirst' : 'nowater'); await wait(1200); }
+    pipes.forEach(p => p.classList.remove('wet', 'warm')); face('grumpy'); watch('idle'); busy = false; draw();
+  }
+  on('keydown', ev => {
+    if (!pad.isConnected || ev.ctrlKey || ev.altKey || ev.metaKey) return;
+    if (ev.code === 'Space') { ev.preventDefault(); if (!ev.repeat) { held = true; draw(); } return; }
+    const k = R.gates.findIndex(g => 'Key' + g.key === ev.code);
+    if (k >= 0 && !ev.repeat && !busy) { open[k] = !open[k]; sfx('gem'); draw(); }
+  });
+  const let_go = () => { if (pad.isConnected) { held = false; draw(); } };
+  on('keyup', ev => { if (ev.code === 'Space') let_go(); }); on('blur', let_go);
+  watch('idle'); face('grumpy'); draw();
+});
+
+// ---------- the sentence of a scene ----------
+const oneWord = (a, b) => { const x = a.split(' '), y = b.split(' '); return x.length === y.length && x.filter((w, i) => w !== y[i]).length === 1; };
+const TALL = ['gate', 'campfire', 'tree'];   // twice as big they would reach the sentence
+// The children lay the word cards in order, one card each in turn, and the heroes do what the sentence says, right or wrong.
+// Then each of them changes one word. first: the child who lays the first card, and the hero on the left.
+// list: the sentences. acts: what the heroes do for a verb that is not in act(): {like: async (thing, noun) => [the things that go away after it]}
+async function sentence({area, wait, said}, {P, put, heroes, sparks, go}, list, first, tell, acts = {}) {
+  area.querySelectorAll('.thing:not(.child), .flake').forEach(e => e.remove()); heroes('idle');
+  const box = area.appendChild(div('say box', `<button aria-label="اِسْمَعُوا">${px('parrot')}</button><p></p><button aria-label="اِسْمَعُوا بِبُطْءٍ">${px('turtle')}</button><b class="ar" lang="ar" dir="rtl"></b>`));
+  const [parrot, row, turtle, arabic] = box.children, deck = area.appendChild(div('saycards'));
+  let now = list[0], turn = first, tries = 0;
+  parrot.onclick = () => say(now); turtle.onclick = () => say(now + '-slow');
+  const show = (words, lit) => { row.innerHTML = words.map((w, i) => `<kbd class="${i === lit ? 'cur' : ''}">${w || ''}</kbd>`).join('') + '<i>.</i>'; arabic.textContent = ARABIC[now]; };
+  const whose = p => $('side').innerHTML = [0, 1].map(i => `<div class="crew box${i === p ? ' on' : ''}">${heroPx(i, lookOf(i))}<b>${PLAYERS[i].name}</b>${px('mouse')}</div>`).join('');
+  const lay = words => deck.innerHTML = words.map(w => `<button>${w}</button>`).join('');
+  const pick = () => new Promise(r => deck.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; deck.onclick = null; sfx('click'); say(b.textContent); r(b); });
+  const thing = (word, x, y, size, art = SHOWN[word]) => { const a = put(x, y, '<b></b>', 'actor', 6); a.firstChild.innerHTML = px(art, 'burn').replace('<i ', `<i style="--p:${Math.round((size > 1 && TALL.includes(art) ? 1.5 : size) * P)}px" `); return a; };
+  const kids = () => area.querySelectorAll('.child');   // the first is the child "first", on the left
+  async function act() {
+    const [, verb, ...rest] = now.split(' '), noun = rest.at(-1), made = [];
+    if (acts[verb]) made.push(...await acts[verb](thing, noun));
+    if (verb === 'see') { made.push(thing(noun, 0, 2, 2)); sfx('gem'); sparks(0, -30, 10); heroes('shock'); await wait(1200); heroes('cheer'); }
+    if (verb === 'have') { for (const x of [-64, 66]) { made.push(thing(noun, x, -35, 1)); sparks(x, -44, 6); } heroes('cheer'); sfx('gift'); }
+    if (verb === 'open') { const gate = thing(noun, 0, 2, 2); made.push(gate); await wait(700); heroes('step'); await Promise.all([go(kids()[0], -64, -36, 600), go(kids()[1], 26, -36, 600)]); gate.firstChild.innerHTML = px('gateOpen').replace('<i ', `<i style="--p:${Math.round(1.5 * P)}px" `); sfx('gift'); sparks(0, -40, 14); heroes('cheer'); }
+    await Promise.all([said(), wait(1800)]);
+    made.forEach(e => e.remove()); heroes('idle');
+  }
+  // Wrong order: the thing lands on the head of the child who laid the last card, the other one laughs
+  async function flop(p) {
+    const x = p === first ? -64 : 66, it = thing(now.split(' ').at(-1), x, -110, 2);
+    await wait(50); await go(it, x, -8, 300); sfx('bonk'); sparks(x, -40, 10);
+    heroes(...(p === first ? ['shock', 'laugh'] : ['laugh', 'shock'])); await wait(1600);
+    it.remove(); heroes('idle');
+  }
+
+  const want = now.split(' ');
+  box.dataset.want = now; tell('sentence'); later(now, () => box.isConnected && !row.querySelector('kbd:not(:empty)'));
+  for (;;) {
+    let mixed; do mixed = mix([...want]); while (mixed.join(' ') === now);
+    const laid = []; let last;
+    lay(mixed); show(want.map(() => ''), 0);
+    while (laid.length < want.length) {
+      whose(turn);
+      if (tries >= 3) [...deck.children].find(b => !b.disabled && b.textContent === want[laid.length]).classList.add('ask');   // the robot shows the next card
+      const b = await pick(); b.disabled = true; b.classList.remove('ask'); laid.push(b.textContent); last = turn; turn = 1 - turn;
+      show(want.map((_, i) => laid[i]), laid.length);
+    }
+    await wait(900);
+    if (laid.join(' ') === now) break;
+    deck.innerHTML = ''; await flop(last); tries++; tell('mixed');
+    if (tries === 3) area.insertAdjacentHTML('beforeend', `<div class="helps">${px('robot')}</div>`);
+  }
+  deck.innerHTML = ''; box.dataset.want = ''; area.querySelector('.helps')?.remove(); sfx('right'); say(now); await act();
+  const had = [now];
+  for (let k = 0; k < 2; k++) {
+    const next = list.filter(s => !had.includes(s) && oneWord(now, s)), newWord = s => s.split(' ').find((w, i) => w !== now.split(' ')[i]);
+    if (!next.length) break;
+    whose(turn); lay(next.map(newWord)); tell('change');
+    const word = (await pick()).textContent, to = next.find(s => newWord(s) === word), at = to.split(' ').indexOf(word);
+    deck.innerHTML = ''; now = to; had.push(to); show(to.split(' '), at); turn = 1 - turn;
+    await wait(900); say(now); await act();
+  }
+  box.remove(); deck.remove();
+}
+
+// The words from memory of a scene, with 2 old words between them, one for each child. words: as in LAND, used: the words of the scene.
+function withOld(words, used, first) {
+  const pools = [first, 1 - first].map(p => oldWords(p, used)), old = [], all = [...words];
+  for (const by of [1, 0, 1, 0]) { const w = pools[by].find(w => !old.some(o => o[0] === w)); if (w && old.length < 2) old.push([w, 1, by]); }
+  old.forEach((e, k) => all.splice(1 + k * 2, 0, e));
+  return all;
+}
+
+// Our land: the new words, the puzzle of the scene, and the words from memory.
+let swapped = true;   // the other child begins each time they play a scene
+RUN.land = parts => {
+  const {area, level, on, step, win, wait, said, told, how} = parts;
+  if (level === TRAIL.length - 1) return lastDoor(parts);
+  swapped = !swapped;
+  const list = LAND[level], first = swapped ? 1 - me : me, stage = cast(parts, first), {P, put, heroes, sparks, snow, flame, heat, face, fly, arrive, storm} = stage;
+  const house = level === 1, windy = level === 2, dry = level === 3, ground = area.appendChild(div('icy off', '', 'i')), ice = icy(Math.ceil(area.clientWidth / P)); ground.style.backgroundImage = `url(${ice.toDataURL()})`;
+  snow(); let home;
+  if (house || windy || dry) home = put(house ? -44 : -38, -80, '', 'homepic', 2); else { put(-32, -18, px('hearth')); put(-32, -18, px('hearthFront'), '', 5); }
+  const stands = art => home.innerHTML = px(art, 'burn').replace('<i ', `<i style="--p:${2 * P}px" `);
+  if (house) stands('home'); if (windy) stands('tied'); if (dry) stands('wet');
+  heroes('idle');
+  const {tell, crew, call, show, learn, recall} = wordParts(parts), sign = area.querySelector('.sign');
+  heat(0); sign.hidden = true; if (level) area.style.setProperty('--heat', .5);
+
+  const rub = () => new Promise(done => {
+    const pair = put(-17, -44, px('pebble') + px('pebble'), 'flint', 7);
+    let way = 0, old = null, next = 40;
+    const move = ev => {
+      const box = pair.getBoundingClientRect(), near = Math.hypot(ev.clientX - box.x - box.width / 2, ev.clientY - box.y - box.height / 2) < 50 * P;
+      if (near && old) way += Math.hypot(ev.clientX - old[0], ev.clientY - old[1]) / P;
+      old = near ? [ev.clientX, ev.clientY] : null;
+      pair.style.setProperty('--rub', Math.floor(way / 6) % 2 * 3);
+      if (way > next) { next += 40; sfx('click'); sparks(0, -36); }
+      if (way > 600 && pair.isConnected) { pair.remove(); heat(1); sfx('gift'); done(); }
+    };
+    on('pointermove', move, area);
+  });
+  const blow = () => new Promise(done => { let n = 1; flame.classList.add('press'); flame.onclick = () => { if (n > 5) return; heat(++n); sfx('gem'); sparks(0, -20 - n * 5, 8); if (n === 6) { flame.classList.remove('press'); done(); } }; });
+  const fresh = list.filter(e => !e[1]), again = withOld(list.filter(e => e[1]), list.map(e => e[0]), first);
+  const word = ([w, blind, by]) => (blind ? recall : learn)(w, by ? 1 - first : first);
+  // A round of the puzzle begins. Before the first one: how to play
+  const begin = async (round, i, keys) => { area.classList.add('sliding'); music('puzzle', i + 2); crew('both', keys); await call(keys); await how(HOW.land[level], keys, !i); tell(round.tell); };
+  const rooms = HOUSE.map((round, i) => async () => {
+    const keys = i < 2 ? first : 1 - first;   // they change places in the middle
+    await begin(round, i, keys);
+    fly(-175, -100, 500); await houseRound(parts, stage, round, keys, tell);
+    area.classList.remove('sliding'); music('puzzle', i + 3); sign.hidden = true; fly(118, -34, 500); heroes('cheer'); sfx('right');
+    if (i === 2) { stands('home'); sfx('gift'); sparks(0, -40, 14); }
+    await wait(900); heroes('idle');
+  });
+  const storms = WIND.map((round, i) => async () => {
+    const keys = i < 2 ? first : 1 - first;   // they change places in the middle
+    await begin(round, i, keys);
+    await windRound(parts, stage, round, keys, tell);
+    area.classList.remove('sliding'); music('puzzle', i + 3); sign.hidden = true; face('grumpy'); fly(118, -34, 500); heroes('cheer'); sfx('right');
+    if (i === 2) { stands('tied'); sfx('gift'); sparks(0, -40, 14); }
+    await wait(900); heroes('idle');
+  });
+  const waters = PIPES.map((round, i) => async () => {
+    const keys = i < 2 ? first : 1 - first;   // they change places in the middle
+    await begin(round, i, keys);
+    fly(115, 10, 500); await pipeRound(parts, stage, round, keys, tell);
+    area.classList.remove('sliding'); music('puzzle', i + 3); sign.hidden = true; face('grumpy'); fly(118, -34, 500); heroes('cheer'); sfx('right');
+    if (i === 2) { stands('sprout'); sfx('gift'); sparks(0, -40, 14); }
+    await wait(900); heroes('idle');
+  });
+  const puzzle = ICE.map((round, i) => async () => {
+    const keys = i < 2 ? first : 1 - first;   // they change places in the middle
+    await begin(round, i, keys);
+    await iceRound(parts, stage, round, keys);
+    area.classList.remove('sliding'); music('puzzle', i + 3); sign.hidden = true; fly(118, -34, 500); heroes('cheer');
+    for (const [x, y, z] of round.to) { put(x, y, px(round.art), '', z); sfx('right'); sparks(x + 12, y + 5, 4); await wait(350); }
+    await wait(600); heroes('idle');
+  });
+  const work = (key, act) => async () => { crew('mouse'); tell(key); await act(); };
+  const queue = [...fresh.map(e => () => word(e)), ...(house ? rooms : windy ? storms : dry ? waters : [...puzzle, work('rub', rub)]), ...again.map(e => () => word(e)), ...(level ? [] : [work('blow', blow)])];
+  (async () => {
+    crew('', first);
+    if (house) {
+      await arrive('blow'); face('suck'); sfx('suck'); await wait(700); sfx('whirl'); stands('ruin'); sparks(0, -30, 16); face('boast'); say('zawbaa-laugh'); heroes('shock'); await wait(1200);
+      heroes('tears'); await wait(1200); face('grumpy'); heroes('idle'); fly(118, -34, 500); music('night'); tell('build'); await told();
+    } else if (windy) {
+      await arrive('wind'); face('suck'); sfx('suck'); await wait(700); sfx('whirl'); gale(area); stands('gust'); heroes('shock'); await wait(1400); area.querySelectorAll('.streak').forEach(e => e.remove());
+      face('boast'); say('zawbaa-laugh'); heroes('tears'); await wait(1200); face('grumpy'); heroes('idle'); fly(118, -34, 500); music('night'); tell('tie'); await told();
+    } else if (dry) {
+      await arrive('dry'); face('suck'); sfx('suck'); await wait(700); sfx('gulp'); stands('seed'); sparks(0, -30, 16); face('boast'); say('zawbaa-laugh'); heroes('shock'); await wait(1200);
+      heroes('tears'); await wait(1200); face('grumpy'); heroes('idle'); fly(118, -34, 500); music('night'); tell('lead'); await told();
+    } else {
+      await arrive('ice', 3); sfx('stop'); say('zawbaa-laugh'); ground.classList.remove('off'); heroes('shock'); await wait(1200);
+      heroes('tears'); await wait(1200); face('grumpy'); heroes('idle'); fly(118, -34, 500); music('night'); tell('cold'); await told();
+    }
+    for (const [i, act] of queue.entries()) { sign.hidden = false; await act(); how(); step(i + 1, queue.length + 1); await wait(500); }
+    ground.classList.add('off'); music('night');
+    if (dry) {   // the tree grows in steps, up into the sky, and Zawba'a is in the way
+      home.remove(); sign.hidden = true; face('boast'); await fly(0, -62, 500);
+      const tree = put(0, -10, '', 'actor', 4);
+      for (const n of [1, 2, 3, 4]) { tree.innerHTML = px('tree').replace('<i ', `<i style="--p:${n * P}px" `); sfx('gem'); sparks(0, -n * 30, 8); if (n === 3) { face('shock'); sfx('bonk'); say('zawbaa-scared'); storm().classList.add('tumble'); fly(96, -80, 500); } await wait(700); }
+      storm().classList.remove('tumble'); face('dizzy'); await wait(900);
+    }
+    face('shock'); say('zawbaa-scared'); fly(260, -80, 900);
+    area.querySelectorAll('.flake').forEach(f => f.remove()); heroes('cheer'); sfx('win'); await wait(900); tell(house ? 'built' : windy ? 'safe' : dry ? 'grown' : 'lit'); await Promise.all([said(), wait(3000)]);
+    sign.hidden = true; await sentence(parts, stage, SAY[level], first, tell); step(1, 1); await wait(600); win();
+  })();
+};
+
+// The last door of level 1: one lock for each child, 6 of the 12 words from memory each. The other child has a torch for the first letter.
+const TORCHES = 2;
+async function lastDoor(parts) {
+  const {area, on, step, win, wait, said, told, how} = parts;
+  swapped = !swapped;
+  const first = swapped ? 1 - me : me, stage = cast(parts, first), {P, cx, floor, put, heroes, sparks, snow, go, arrive, trip, visit, storm} = stage;
+  const dusk = night(Math.ceil(area.clientWidth / P), Math.ceil(area.clientHeight / P), true);
+  area.insertAdjacentHTML('beforeend', `<i class="dusk" style="background-image:url(${dusk.toDataURL()});background-size:${dusk.width * P}px ${dusk.height * P}px"></i>`);
+  snow(); heroes('idle'); area.style.setProperty('--heat', .5);
+  const {tell, crew, call, type, light} = wordParts(parts), sign = area.querySelector('.sign');
+  sign.hidden = true;
+  const door = put(0, 2, '', 'actor', 1); door.innerHTML = px('lastdoor');
+  const locks = [-15, 15].map((x, k) => { const p = k ? 1 - first : first; return put(x, -34, `<span class="lock">${px('lock')}${heroPx(p, lookOf(p)).replace('hero idle', 'face')}</span>`, 'onlock', 2); });
+  const torch = div('torch box', '', 'button'); area.append(torch);
+  let torches = TORCHES, lights;
+  const flames = () => { torch.innerHTML = px('torch', 'burn').repeat(torches) + px('mouse'); torch.disabled = !torches; };
+  torch.setAttribute('aria-label', 'أَضِيئُوا الْحَرْفَ الْأَوَّلَ');
+  torch.onclick = () => { if (!torches || !light()) return; torches--; flames(); sfx('gem'); sparks(-20, -70, 8); };
+  flames(); torch.hidden = true;
+  const caption = async (key, ms = 2500) => { const c = div('caption box', LINES[key]); area.append(c); line = key; $('task').textContent = LINES[key]; say(key); await Promise.all([said(), wait(ms)]); c.remove(); };
+  const words = mix([...new Set(LAND.flat().map(e => e[0]))]);
+  let done = 0;
+
+  crew('', first);
+  tell('lastdoor'); await told(); crew('both', first); await how(HOW.land[level], first);
+  for (const [k, p] of [first, 1 - first].entries()) {
+    const queue = words.slice(6 * k, 6 * k + 6).map(w => ({w, tries:0}));
+    // only the lock of the child who types shows its lights: nobody sees a score of the other one
+    lights = put(k ? 15 : -15, -16, '', 'lights', 3);
+    const count = () => lights.innerHTML = `<span>${px('mini').repeat(6 - queue.length)}${px('nomini').repeat(queue.length)}</span>`;
+    count(); torches = TORCHES; flames();
+    await call(p); how(HOW.land[level], p, false);
+    while (queue.length) {
+      const e = queue.shift();
+      sign.hidden = false; torch.hidden = false; torch.disabled = !torches;
+      // from memory twice, then with the first letter, then with all letters
+      if (await type(e.w, p, e.tries < 2 ? 0 : e.tries === 2 ? 1 : e.w.length)) { step(++done, words.length); count(); }
+      else { e.tries++; queue.push(e); sign.hidden = true; tell('comesback'); await Promise.all([said(), wait(1500)]); }
+    }
+    sign.hidden = true; torch.hidden = true; lights.remove();
+    locks[k].innerHTML = ''; sparks(k ? 15 : -15, -28, 10); sfx('gift'); heroes('cheer'); tell('lockopen'); await Promise.all([said(), wait(1500)]); heroes('idle');
+  }
+  how(); $('side').innerHTML = ''; locks.forEach(l => l.remove());
+  door.innerHTML = px('lastdoorOpen'); sfx('door'); sfx('win'); await wait(2000);
+  await arrive('boss');
+  await trip(300, -90); storm().remove(); music('island');
+  area.querySelectorAll('.flake').forEach(f => f.remove()); area.classList.add('warm'); heroes('cheer'); sfx('win'); await caption('sunny');
+  // The masked man: one finger under the door, then a stone with the first letter of a secret
+  const stone = put(0, -30, `<span class="stones">${STONE('a')}</span>`, 'found', 9); stone.hidden = true;
+  await visit([[0, 4, 'point', async () => { sfx('gulp'); await go(door, 0, -50, 900); sparks(0, -46, 8); }],
+    [0, 4, 'arms', async () => { stone.hidden = false; sfx('gem'); await go(stone, -30, -6, 600); sparks(-21, 0, 10); }]]);
+  await go(door, 0, 2, 250); sfx('fall'); sparks(0, -4, 12); heroes('shock'); await wait(900);
+  stone.remove(); heroes('cheer');
+  const found = div('foundrow box stones', stoneRow()); area.append(found); sfx('gift'); await caption('shine', 4000); found.remove();
+  // A look at level 2
+  music('farm');
+  door.remove(); heroes('idle'); area.querySelectorAll('.child').forEach(c => c.remove());
+  put(0, 0, '', 'actor', 1).innerHTML = px('tree').replace('<i ', `<i style="--p:${2 * P}px" `);
+  for (const [x, y] of [[-22, -68], [6, -78], [20, -60], [-4, -52], [-18, -46], [14, -44]]) put(x, y, px('fruit'), '', 2);
+  for (const [art, x, y] of [['cow', -80, 0], ['hen', 58, 2], ['dog', 98, 0]]) {
+    put(x, y, '', 'actor', 3).innerHTML = px(art);
+    put(x, y - 34, px('fruit'), 'wish box', 4);
+  }
+  sfx('soft'); await caption('hungry', 4000);
+  win();
+}
+
+// ---------- the farm, level 2 ----------
+// Each scene is a file of its own, farm/<id>.js with farm/<id>.css, and adds itself with farmScene(). How a scene is made: the top of farm/a.js.
+const FARM = ['a', 'b', 'c', 'd', 'door'], farm = {};   // the places in order, and the scenes that are there
+const farmWords = () => FARM.flatMap(id => farm[id]?.words || []);
+function farmScene(id, scene) {
+  for (const k of Object.keys({...scene.LINES, ...scene.BUBBLES})) if (!k.startsWith(id + '-')) throw Error(`farm/${id}.js: the name "${k}" must start with "${id}-"`);
+  // A scene only adds. It never changes a word, a line or a picture that is already there.
+  for (const [name, to] of Object.entries({LINES, BUBBLES, THINGS, ARABIC, SHOWN})) for (const [k, v] of Object.entries(scene[name] || {})) {
+    if (k in to && to[k] !== v) throw Error(`farm/${id}.js: ${name} already has "${k}"`);
+    to[k] = v;
+  }
+  if (scene.fx) document.head.append(Object.assign(document.createElement('script'), {src:`sound/fx-${id}.js`}));
+  farm[id] = scene;
+}
+// Plays a scene of the farm: Zawba'a spoils it, the new words, the puzzle, the words from memory with 2 old ones, the ending, the sentence.
+RUN.farm = async parts => {
+  const {area, level:id, step, win, wait, said, told} = parts, scene = farm[id];
+  swapped = !swapped;
+  const first = swapped ? 1 - me : me, stage = cast(parts, first, 1), kit = {...parts, ...stage, ...wordParts(parts), first, sign:area.querySelector('.sign')};
+  const {sign, heroes, face, fly, arrive, tell, crew, call, learn, recall} = kit;
+  area.classList.add('warm'); sign.hidden = true; heroes('idle'); crew('', first); scene.set?.(kit);
+  if (scene.play) return scene.play(kit);
+  const word = ([w, blind, by]) => async () => { sign.hidden = false; await (blind ? recall : learn)(w, by ? 1 - first : first); };
+  const rounds = (scene.rounds || []).map((round, i, all) => async () => {
+    const keys = i < all.length / 2 ? first : 1 - first;   // they change places in the middle
+    area.classList.add('sliding'); music('puzzle', i + 2); crew('both', keys); await call(keys); await kit.how(scene.how, keys, !i); if (round.tell) tell(round.tell);
+    await scene.round(kit, round, keys, i);
+    area.classList.remove('sliding'); music('puzzle', i + 3); face('grumpy'); fly(118, -34, 500); heroes('cheer'); sfx('right'); await wait(900); heroes('idle');
+  });
+  // As in LAND: the second word comes first from memory, so no word comes twice in a row
+  const again = [1, 0, 2].filter(i => scene.words[i]).map((i, k) => [scene.words[i], 1, k ? 0 : 1]);
+  const queue = [...scene.words.map((w, i) => word([w, 0, i % 2])), ...rounds, ...withOld(again, scene.words, first).map(word)];
+
+  await arrive(id + '-boast'); face('suck'); sfx('suck'); await wait(700); sfx('whirl'); await scene.spoil?.(kit);
+  face('boast'); say('zawbaa-laugh'); heroes('shock'); await wait(1200); heroes('tears'); await wait(1200);
+  face('grumpy'); heroes('idle'); fly(118, -34, 500); music(sceneTune()); tell(id + '-start'); await told();
+  for (const [i, act] of queue.entries()) { await act(); kit.how(); step(i + 1, queue.length + 1); await wait(500); sign.hidden = true; }
+  music(sceneTune()); await scene.end?.(kit);
+  face('shock'); say('zawbaa-scared'); fly(260, -80, 900); heroes('cheer'); sfx('win'); await wait(900); tell(id + '-done'); await Promise.all([said(), wait(3000)]);
+  await sentence(parts, stage, scene.SAY, first, tell, scene.acts); step(1, 1); await wait(600); win();
 };
 
 // Directions: 0 up, 1 right, 2 down, 3 left
@@ -1037,7 +2185,21 @@ RUN.robot = ({area, level, big, on, step, miss, win, wait}) => {
     };
   }
 };
-who();
+// index.html#words: what each child knows. For the parents, no link in the game leads here.
+function wordsPage() {
+  const ORDER = ['weak', 'learning', 'known'];
+  $('who').hidden = true; $('words').hidden = false;
+  $('words').innerHTML = ['Hero', 'Heroine'].map((name, p) => {
+    const rows = oldWords(p, []).map(w => { const m = save.memory[p][w] || {n:0, last:''}; return {w, m, s:m.weak ? 'weak' : m.n >= KNOWN ? 'known' : 'learning'}; })
+      .sort((a, b) => ORDER.indexOf(a.s) - ORDER.indexOf(b.s) || a.w.localeCompare(b.w));
+    return `<section><h2>${name}</h2><p>${[...ORDER].reverse().map(s => `${rows.filter(r => r.s === s).length} ${s}`).join(' · ')}</p>` + (rows.length
+      ? `<table><tr><th>Word</th><th>State</th><th>Days right</th><th>Last from memory</th></tr>${rows.map(r => `<tr class="${r.s}"><td><b>${r.w}</b></td><td>${r.s}</td><td>${r.m.n} of ${KNOWN}</td><td>${r.m.last || 'never'}</td></tr>`).join('')}</table>`
+      : '<p>No words yet.</p>') + '</section>';
+  }).join('');
+}
+addEventListener('hashchange', () => location.reload());
 </script>
+<script src="farm/a.js"></script><script src="farm/b.js"></script><script src="farm/c.js"></script><script src="farm/d.js"></script><script src="farm/door.js"></script>
+<script>if (location.hash === '#words') wordsPage(); else if (location.hash === '#sounds') soundsPage(); else who();</script>
 </body>
 </html>

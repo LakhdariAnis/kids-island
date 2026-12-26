@@ -1,0 +1,26 @@
+/* Scene c of the farm. Every rule starts with .farm-c */
+.farm-c .c-roll .px{position:absolute;bottom:0;translate:-50%} /* the belt and its row: like .actor, but they go over the edge of the screen */
+.farm-c .s-c-belt{background-position-x:calc(var(--f,0)*var(--w)*var(--p)*-1)}
+.farm-c .c-shaky .px{animation:frames .5s steps(3) infinite,c-shaky .16s steps(2) infinite}@keyframes c-shaky{50%{transform:translateX(calc(2*var(--p)))}}
+.farm-c .c-smoke .px{animation-duration:1.1s}
+.farm-c .c-drink .px{rotate:-35deg}
+/* the puzzle */
+.farm-c :is(.c-hole,.c-pot,.c-start){min-height:0;padding:0;box-shadow:none;pointer-events:auto;z-index:6}
+.farm-c :is(.c-hole,.c-pot,.c-start):active{translate:none}
+.farm-c .c-hole{width:calc(28*var(--p));height:calc(32*var(--p));box-sizing:border-box;background:#ffffffb0;border:var(--p) dashed var(--ink)}
+.farm-c .c-hole.full{background:#fff6;border-color:#1b142666}
+.farm-c .c-hole .px{position:absolute;bottom:calc(-1*var(--p));left:50%;translate:-50%}
+.farm-c .c-hole b{position:absolute;inset:0;display:grid;place-items:center;font:400 calc(16*var(--p))/1 Pixel}
+.farm-c .c-hole:hover{background:#fff}
+.farm-c .c-hole.c-bad{background:#ff8a7a;border:calc(2*var(--p)) solid #e0383c}
+.farm-c .c-now{filter:drop-shadow(0 0 calc(2*var(--p)) #fff) brightness(1.15);transform:translateY(calc(-4*var(--p)))}
+.farm-c .c-plate{width:calc(34*var(--p));height:calc(34*var(--p));display:grid;place-items:center;background:#fff;outline:var(--p) solid var(--ink)}
+.farm-c .c-pot{width:calc(24*var(--p));height:calc(24*var(--p));display:grid;place-items:center;background:#fff;outline:var(--p) solid var(--ink)}
+.farm-c .c-start{width:calc(26*var(--p));height:calc(24*var(--p));background:none}
+.farm-c :is(.c-pot,.c-start).on{filter:brightness(1.15)}.farm-c .c-pot.on{background:var(--sun);outline-width:calc(2*var(--p))}
+.farm-c :is(.c-hole,.c-pot,.c-start).ask{animation:hop .8s steps(3) infinite;outline:calc(2*var(--p)) solid var(--fire)}
+.farm-c .c-off{opacity:.55}
+.farm-c .c-hop{animation:c-hop .3s steps(3) 2}@keyframes c-hop{50%{transform:translateY(calc(-5*var(--p)))}}
+.farm-c .c-drop{width:calc(4*var(--p));height:calc(4*var(--p));background:#fff;outline:var(--p) solid #86cdf5;rotate:var(--a);opacity:0;animation:c-drop .7s steps(8) 2}
+@keyframes c-drop{0%{opacity:1}to{opacity:1;transform:translateX(calc(46*var(--p)))}}
+@media(prefers-reduced-motion:reduce){.farm-c :is(.c-shaky .px,.c-hop,.c-drop,.ask){animation:none}}

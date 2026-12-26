@@ -1,0 +1,31 @@
+/* Scene a of the farm. Every rule starts with .farm-a */
+.farm-a .wish .burn{animation-duration:2.4s}
+.farm-a .a-tipped .px{rotate:-90deg}
+/* the dinner. --a: one art pixel, so that a picture can be twice as big */
+.farm-a :is(#area,#how){--a:var(--p)}
+.farm-a .sliding :is(.actor:not(.cloud),.wish){visibility:hidden}
+.farm-a :is(.a-animal,.a-food) .px{position:absolute;bottom:0;translate:-50%}
+.farm-a :is(.a-seat,.a-note,.a-tray,.a-bell){min-height:0;padding:0;display:grid;place-items:center;pointer-events:auto;touch-action:none}
+.farm-a button:is(.a-seat,.a-note,.a-tray,.a-bell):active{translate:none}
+.farm-a .a-seat{width:calc(56*var(--p));height:calc(56*var(--p));background:none;box-shadow:none;z-index:6}
+.farm-a .a-seat.to:hover{background:#ffd43366}
+.farm-a .a-note{width:calc(13*var(--p));height:calc(14*var(--p));background:#fff;box-shadow:0 0 0 calc(var(--p)/2) var(--ink);z-index:7}
+.farm-a #how .a-note{width:calc(16*var(--p));height:calc(16*var(--p))}
+.farm-a #how .a-note .s-battery{--p:calc(var(--a)*.7)}
+.farm-a .a-note>*,.farm-a .a-no>*{grid-area:1/1}
+.farm-a .a-note:hover{background:#fff3b0}
+.farm-a .a-no{display:grid;place-items:center;padding:calc(2*var(--p));background:#ffc9c2}
+.farm-a .a-no .s-a-cross{place-self:end;margin:0 calc(-3*var(--p)) calc(-4*var(--p)) 0}
+.farm-a .a-note.out{background:#ffc9c2}.farm-a .a-note.out .px:first-child{opacity:.6}.farm-a .a-note .s-a-cross{--p:calc(var(--a)*.75)}
+.farm-a .a-tray{width:calc(24*var(--p));height:calc(24*var(--p));z-index:7}
+.farm-a .a-tray:hover{background:#fff3b0}
+.farm-a .a-bell{width:calc(30*var(--p));height:calc(28*var(--p));z-index:7}
+.farm-a .a-bell.ready{background:var(--sun)}
+.farm-a .a-card{width:calc(36*var(--p));height:calc(42*var(--p));translate:-50% -50%;display:grid;place-items:center;background:#8c6bb1}
+.farm-a .a-card kbd{width:calc(18*var(--p));min-width:0;height:calc(18*var(--p));padding:0;font-size:calc(11*var(--p))}
+.farm-a .a-card.open{width:calc(96*var(--p));height:calc(44*var(--p));z-index:8!important;background:#fff;display:flex;align-items:center;justify-content:center;gap:calc(3*var(--p))}
+.farm-a .a-bench{display:flex;align-items:end;gap:calc(2*var(--p));border-bottom:calc(4*var(--p)) solid #e0383c}
+.farm-a .a-bench b{width:calc(22*var(--p));height:calc(22*var(--p));display:grid;place-items:center;background:#5d5a75;color:#fff;font:400 calc(16*var(--p))/1 Pixel}
+.farm-a .a-card.ask kbd{animation:hop .8s steps(3) infinite;background:var(--sun)}
+.farm-a .ask:is(.a-seat,.a-tray,.a-bell){animation:hop .8s steps(3) infinite;outline:calc(2*var(--p)) solid var(--fire)}
+@media(prefers-reduced-motion:reduce){.farm-a .a-card.ask kbd,.farm-a .ask:is(.a-seat,.a-tray,.a-bell){animation:none}}
